@@ -1,5 +1,21 @@
 [
   {
+    "version": "v2319",
+    "date": "2026-11-28",
+    "title": "New SlimeCoin Cosmetics & Dino Body for Dupey",
+    "entries": [
+      "New hats in the SC shop: Petals, Pigtails, and Drills, 200 SC each.",
+      "New weapon skin in the SC shop: Green Leek, 400 SC.",
+      "New Bloom eyes, Flower mouth, and Bloom mouth in the SlimeCoin shop.",
+      "Dupey now eats the Dino Body, like the other boss gear.",
+      "Loch's head stays up at least 22s, then retreats after losing 1/3 of it's max HP or 8s with no hits.",
+      "Fixed SlimeFoot going invisible after you walk away and come back.",
+      "Fixed Electric Ears coming detached at the base when riding a horse.",
+      "Fixed Cinder Wings coming off the slime when riding a horse; the tail flame stays on the tail tip.",
+      "Fixed Plush Capybara showing up as a plain weapon to other players."
+    ]
+  },
+  {
     "version": "v2318",
     "date": "2026-11-26",
     "title": "New Cosmetics, Amulet Split & Fixes",
