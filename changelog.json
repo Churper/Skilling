@@ -1,5 +1,20 @@
 [
   {
+    "version": "v2320",
+    "date": "2026-12-02",
+    "title": "Boss Loot, Pocket Bank & Wisp Bags",
+    "entries": [
+      "The EXP Tracker now shows billions as 1B, 1.25B, and up.",
+      "The Loch Potion tooltip is smaller and easier to read.",
+      "Fixed delays when trying to pick up stuff after a pocket banking with a full inventory.",
+      "Auto-loot, Croc Jaws and Pocket Bank keep up better during fast boss runs.",
+      "Lost Purses are now account-bound.",
+      "Wisp bags can be deleted. Wisps go back to your Bag.",
+      "If you have a Wisperator in your house, you can use Wisp bags anywhere.",
+      "Dupey's stats report script and logging updated."
+    ]
+  },
+  {
     "version": "v2319",
     "date": "2026-11-28",
     "title": "New SlimeCoin Cosmetics & Dino Body for Dupey",
