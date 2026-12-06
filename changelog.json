@@ -1,5 +1,31 @@
 [
   {
+    "version": "v2321",
+    "date": "2026-12-05",
+    "title": "Christmas Event & Prayer Rework",
+    "entries": [
+      "The Ville is snowy and Christmas Island was added with music and a community tree.",
+      "Talk to Elf Slime in the Ville to start the quest. Santa Slime is on Christmas Island.",
+      "Earn up to 10 Christmas Presents a day from gathering (salvaging too) and randomly alongside Slimecoins (bosses too).",
+      "Your first 10 Presents get you a Christmas Ornament to hang up and your choice of first reward.",
+      "Pick rewards in any order for 10 Presents each afterwards. Skins, Cosmetics, and weapon skins.",
+      "Gather throwable Snowballs from Snow Mounds on the island. Up to 6 hours AFK, your best berry bush XP and 3x the Slimecoins and a rare chance at extra Christmas Party Boosts.",
+      "Christmas Party Boost gives all nearby players your message, sleigh bells, 30 seconds of snow and 30 minutes of +50% attack speed and +1 gathering speed.",
+      "Get 3 boosts for hanging your ornament, more from Snow Mounds, or 3 for 10 Presents after buying every reward. Works through Jan 3.",
+      "Bosses get Christmas hats. Snail Slimes get tiny Santa Hats.",
+      "5 ranks per prayer up to Faith 1000, with unlocks every 25 levels through 500.",
+      "Awakening and Avatar add Tempo, Regen scales with max HP, Wrath grows and top Sight ranks lower enemy defense.",
+      "Fixed Fishing levels showing too high after catching a tier 7 or 8 Fish Bucket upgrade during that session.",
+      "Gathering shows catches and XP again after a connection issue and recovery.",
+      "Fixed “Bag full!” when picking up items right after depositing at the regular bank.",
+      "The Sacred Grove stays in the same spot for everyone.",
+      "Fixed the Loch Potion tooltip showing the old long text.",
+      "The Wisp bag’s Wear button fills the bottom row. First Wear starts faster.",
+      "EXP Tracker broadcasts show XP and rates past 1000M.",
+      "Task Board boss cooldown after dying or leaving is 5 seconds, down from 10."
+    ]
+  },
+  {
     "version": "v2320",
     "date": "2026-12-02",
     "title": "Boss Loot, Pocket Bank & Wisp Bags",
