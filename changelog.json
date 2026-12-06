@@ -1,5 +1,22 @@
 [
   {
+    "version": "v2322",
+    "date": "2026-12-06",
+    "title": "Loot Log Containers & Exchange Offer Expiry",
+    "entries": [
+      "The Loot log has a new Containers page: Log Basket, Ore Pouch, Fish Bucket, Frenzy Bag and Wisp Bag. Ones you already own are filled in. Hover one to see how to get it.",
+      "Exchange offers now expire 30 days after you post them (Renew restarts the 30 days).",
+      "Unsold items go back to your Bank and unspent coins to your wallet, and the Exchange Merchant sends a short letter. My Offers shows the time left.",
+      "Christmas Island's statue can be charted for quick travel.",
+      "You can talk to Elf Slime, Santa Slime and the Christmas tree without dismounting.",
+      "Christmas Presents always come with SC now up to the daily cap.",
+      "Prayers are now called: Damage, Crit, Accuracy, Regen, Wrath and Tempo, instead of a different names per rank.",
+      "The DPS calculator opens with your equipped ammo and active buffs, shows your Wisps, and counts Croc Shield, Lion Heart, Kraken Heavy Strike and Christmas Party Boost.",
+      "Entering a boss arena now shows the boss's name in status.",
+      "Smoother framerate in crowds: other players' auras now take less work to draw."
+    ]
+  },
+  {
     "version": "v2321",
     "date": "2026-12-05",
     "title": "Christmas Event & Prayer Rework",
