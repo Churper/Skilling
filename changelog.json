@@ -1,5 +1,13 @@
 [
   {
+    "version": "v2323",
+    "date": "2026-12-06",
+    "title": "Item Action Hotfix",
+    "entries": [
+      "Fixed pickups, harvesting, and trade recovery when your computer clock runs fast."
+    ]
+  },
+  {
     "version": "v2322",
     "date": "2026-12-06",
     "title": "Loot Log Containers & Exchange Offer Expiry",
