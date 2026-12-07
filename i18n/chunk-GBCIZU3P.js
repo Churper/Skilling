@@ -1,1 +1,0 @@
-import{c as s}from"./chunk-7DOEND2P.js";import{t as r}from"./chunk-47PUZJ2A.js";var t=[r,s],i=o=>t.find(n=>n.owns(o))||null;function a(o){for(let n of t)n.registerCatalog(o)}function c(o){for(let n of t)n.configure(o)}function f(){for(let o of t)o.tick()}export{i as a,a as b,c,f as d};

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2323">
+  <link rel="stylesheet" href="./style.css?v=2324">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
@@ -1043,7 +1043,7 @@
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Combat Style Panel</span><span class="stg-hint">Choose when the combat style selector is shown.</span></span><span class="stg-ctrl"><select id="setting-combat-style-panel" class="stg-sel"><option value="always">Always shown</option><option value="combat">During combat</option><option value="hidden">Hidden</option></select></span></div>
           <div class="stg-section-title">Interaction</div>
           <div class="stg-row"><span class="stg-label">Click Horse to Dismount</span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-click-dismount"><span class="stg-tog-track"></span></label></span></div>
-          <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Right-Click Examine</span><span class="stg-hint">Add Examine to item and world context menus</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-right-click-examine" checked><span class="stg-tog-track"></span></label></span></div>
+          <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Right-Click Info</span><span class="stg-hint">What item menus show. Wiki opens the item's wiki page. Off also hides Examine on world objects</span></span><span class="stg-ctrl"><select id="setting-right-click-info" class="stg-sel" aria-label="Right-click info"><option value="examine">Examine</option><option value="wiki">Wiki</option><option value="both">Both</option><option value="off">Off</option></select></span></div>
           <div class="stg-section-title">Companion</div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Pet Gather Animations</span><span class="stg-hint">Companion acts out chopping, mining, and fishing while you gather. Off = it just follows you (still earns the same XP)</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-pet-gather-anims" checked><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Comet Shower Quick-Cast</span><span class="stg-hint">Storm hotkey calls meteors at your cursor instantly. Off = arm the cursor, then click the world to place them. The pet panel button always arms.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-comet-quickcast"><span class="stg-tog-track"></span></label></span></div>
@@ -2022,6 +2022,6 @@
       <div id="changelog-body" class="changelog-body"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2323"></script>
+  <script type="module" src="./main.js?v=2324"></script>
 </body>
 </html>
