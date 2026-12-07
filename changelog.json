@@ -1,5 +1,18 @@
 [
   {
+    "version": "v2324",
+    "date": "2026-12-07",
+    "title": "Wiki Editing & Right-Click Info",
+    "entries": [
+      "Wiki updated for Bait pages, Giant Turtle, Dolphin and Whale, and gifts show the drop tables.",
+      "Ocean gift wiki pages now show their drop tables.",
+      "Right-Click Examine setting can enable a Wiki button in item's right click menus.",
+      "Wiki pages have an Edit button. Edits get sent for review and implementation.",
+      "Fixed gathering snowballs and Bone Skulls gathering stopping at the original timer after extended.",
+      "Guests now show their real names on friend lists, friend requests and their Ville houses instead of \"Slime\"."
+    ]
+  },
+  {
     "version": "v2323",
     "date": "2026-12-06",
     "title": "Item Action Hotfix",
