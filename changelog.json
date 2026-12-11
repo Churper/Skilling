@@ -1,5 +1,13 @@
 [
   {
+    "version": "v2326",
+    "date": "2026-12-10",
+    "title": "Frosty's Isle Hotfix",
+    "entries": [
+      "Removed snowball floating counter."
+    ]
+  },
+  {
     "version": "v2325",
     "date": "2026-12-10",
     "title": "Frosty's Isle & Wiki Updates",
