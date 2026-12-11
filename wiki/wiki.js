@@ -154,6 +154,16 @@
       bad_page: 'This page can\'t take edits.',
       offline: 'No connection. Try again in a moment.',
     };
+    // Suggest: one text box for anything the player wants clarified or added.
+    const SUGGEST_MSG = {
+      sent: 'Sent. Your suggestion is on the review list.',
+      openInGame: 'Open the wiki in game to send suggestions.',
+      not_authenticated: 'Log in to the game to send suggestions.',
+      too_fast: 'Wait a minute between suggestions.',
+      too_short: 'Write a bit more.',
+      too_long: 'Too long. 1,000 characters max.',
+      bad_page: 'This page can\'t take suggestions.',
+    };
     const rootPath = new URL(root || './', location.href).pathname;
     let route = decodeURIComponent(location.pathname).slice(rootPath.length) || 'index.html';
     if (route.endsWith('/')) route += 'index.html';
@@ -180,11 +190,12 @@
     const bar = document.createElement('div');
     bar.className = 'wiki-edit-bar';
     bar.hidden = true;
-    bar.innerHTML = `<div class="wiki-edit-row"><span class="wiki-edit-what"></span><input type="text" maxlength="300" placeholder="What did you change? (optional)" aria-label="What did you change"><button type="button" class="wiki-edit-cancel">Cancel</button><button type="button" class="wiki-edit-send">Send edit</button></div><p class="wiki-edit-status" role="status"></p>`;
+    bar.innerHTML = `<div class="wiki-edit-row"><span class="wiki-edit-what"></span><input type="text" maxlength="300" placeholder="What did you change? (optional)" aria-label="What did you change"><textarea maxlength="1000" rows="2" placeholder="Suggest anything you'd like to see clarified or added" aria-label="Your suggestion" hidden></textarea><button type="button" class="wiki-edit-cancel">Cancel</button><button type="button" class="wiki-edit-send">Send edit</button></div><p class="wiki-edit-status" role="status"></p>`;
     document.body.append(bar);
-    const [what, reason, cancel, send, status] = ['.wiki-edit-what', 'input', '.wiki-edit-cancel', '.wiki-edit-send', '.wiki-edit-status'].map(s => bar.querySelector(s));
+    const [what, reason, note, cancel, send, status] = ['.wiki-edit-what', 'input', 'textarea', '.wiki-edit-cancel', '.wiki-edit-send', '.wiki-edit-status'].map(s => bar.querySelector(s));
+    const suggestButton = document.querySelector('[data-suggest-page]');
     const setStatus = (msg, cls = '') => { status.textContent = msg; status.className = `wiki-edit-status ${cls}`; };
-    let editing = null, pending = null, timer = 0, hideTimer = 0;
+    let editing = null, suggesting = false, pending = null, timer = 0, hideTimer = 0;
 
     // Only wording is typeable. Numbers, links, tables, lists of facts and the
     // side box come from the game, so they stay locked.
@@ -224,7 +235,7 @@
     // The originals keep their sort and filter handlers, so the player types on
     // copies that are swapped back when editing ends.
     function start(label, blocks, anchor) {
-      if (editing || !hasProse(blocks)) return;
+      if (editing || suggesting || !hasProse(blocks)) return;
       clearTimeout(hideTimer);
       const areas = [];
       const copies = blocks.map(block => {
@@ -245,6 +256,8 @@
       document.documentElement.classList.add('wiki-editing');
       document.body.classList.add('wiki-editing');
       pageButton.disabled = true;
+      if (suggestButton) suggestButton.disabled = true;
+      reason.hidden = false; note.hidden = true; send.textContent = 'Send edit';
       what.textContent = label; reason.value = ''; send.disabled = false;
       bar.classList.remove('done'); bar.hidden = false;
       fitBar();
@@ -259,12 +272,35 @@
       document.documentElement.classList.remove('wiki-editing');
       document.body.classList.remove('wiki-editing');
       pageButton.disabled = false;
+      if (suggestButton) suggestButton.disabled = false;
+    }
+    function startSuggest() {
+      if (editing || suggesting) return;
+      clearTimeout(hideTimer);
+      suggesting = true;
+      document.documentElement.classList.add('wiki-suggesting');
+      document.body.classList.add('wiki-suggesting');
+      pageButton.disabled = suggestButton.disabled = true;
+      reason.hidden = true; note.hidden = false; note.value = '';
+      what.textContent = 'Suggest'; send.textContent = 'Send'; send.disabled = false;
+      bar.classList.remove('done'); bar.hidden = false;
+      fitBar();
+      setStatus('');
+      note.focus();
+    }
+    function stopSuggest() {
+      if (!suggesting) return;
+      suggesting = false;
+      document.documentElement.classList.remove('wiki-suggesting');
+      document.body.classList.remove('wiki-suggesting');
+      pageButton.disabled = suggestButton.disabled = false;
     }
     // The bar sits above the site header; the page moves down by its height.
     const fitBar = () => document.documentElement.style.setProperty('--edit-bar', `${bar.hidden ? 0 : bar.offsetHeight}px`);
     if (typeof ResizeObserver === 'function') new ResizeObserver(fitBar).observe(bar);
     const pageTitle = document.querySelector('.page-heading h1')?.textContent.trim() || document.title;
     pageButton.addEventListener('click', () => start(`Editing: ${pageTitle}`, [...article.querySelectorAll('.infobox'), ...bodyEl.children], ''));
+    suggestButton?.addEventListener('click', startSuggest);
     bodyEl.querySelectorAll('h2[id]').forEach(h2 => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'edit-section'; button.textContent = 'edit';
@@ -315,20 +351,32 @@
       if (area && selectionTouchesLocked(area)) { e.preventDefault(); lockedNote(); }
     }, true);
     document.addEventListener('drop', e => { if (e.target.closest?.('.wiki-edit-copy')) e.preventDefault(); }, true);
-    cancel.addEventListener('click', () => { stop(); bar.hidden = true; fitBar(); });
+    cancel.addEventListener('click', () => { stop(); stopSuggest(); bar.hidden = true; fitBar(); });
 
     window.addEventListener('message', e => {
       if (e.origin !== location.origin) return;
       const d = e.data;
-      if (!d || d.type !== 'sv-wiki-edit-result' || d.id !== pending) return;
+      if (!d || (d.type !== 'sv-wiki-edit-result' && d.type !== 'sv-wiki-suggestion-result') || d.id !== pending) return;
       pending = null; clearTimeout(timer); send.disabled = false;
-      if (!d.ok) { setStatus(MSG[d.error] || MSG.failed, 'err'); return; }
-      stop();
+      const msg = suggesting ? { ...MSG, ...SUGGEST_MSG } : MSG;
+      if (!d.ok) { setStatus(msg[d.error] || MSG.failed, 'err'); return; }
+      stop(); stopSuggest();
       bar.classList.add('done');
-      setStatus(MSG.sent + (typeof d.remaining === 'number' && d.remaining > 0 ? ` ${MSG.sentMore.replace('{n}', d.remaining)}` : ''), 'ok');
+      setStatus(msg.sent + (typeof d.remaining === 'number' && d.remaining > 0 ? ` ${MSG.sentMore.replace('{n}', d.remaining)}` : ''), 'ok');
       hideTimer = setTimeout(() => { bar.hidden = true; fitBar(); }, 6000);
     });
     send.addEventListener('click', () => {
+      if (suggesting) {
+        if (window.self === window.top) { setStatus(SUGGEST_MSG.openInGame, 'err'); return; }
+        const body = note.value.trim();
+        if (body.length < 5) { setStatus(SUGGEST_MSG.too_short, 'err'); return; }
+        if (body.length > 1000) { setStatus(SUGGEST_MSG.too_long, 'err'); return; }
+        pending = `s${Math.random().toString(36).slice(2)}`;
+        send.disabled = true; setStatus(MSG.sending);
+        window.parent.postMessage({ type: 'sv-wiki-suggestion', id: pending, page: route, body }, location.origin);
+        timer = setTimeout(() => { if (pending) { pending = null; send.disabled = false; setStatus(MSG.noReply, 'err'); } }, 10000);
+        return;
+      }
       if (!editing) return;
       if (window.self === window.top) { setStatus(MSG.openInGame, 'err'); return; }
       const proposed = textOf(editing.copies);

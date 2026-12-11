@@ -1,5 +1,23 @@
 [
   {
+    "version": "v2325",
+    "date": "2026-12-10",
+    "title": "Frosty's Isle & Wiki Updates",
+    "entries": [
+      "Sell Snowballs to Frosty Slime on Frosty's Isle for 10 each and build the Snowslime",
+      "Earn Genie Lamps for XP in a skill of your choice.",
+      "Christmas Party Boost now sorts into the bank's Potions tab.",
+      "Party Boost messages now show in chat.",
+      "Fortune Potion wiki page lists every item it affects.",
+      "Pressing Z to close and reopen the wiki keeps your page.",
+      "Prism Wisp now says gathering rare drop chance, so it is not mistaken for Luck.",
+      "Prism Wisp wiki page lists every rare drop it affects.",
+      "Wiki Suggest button next to Edit: suggest anything you want clarified or added.",
+      "Moved the Ghost Jellyfish fishing spot on Ghost Shore.",
+      "Fixed a relay error that fired right after every restart."
+    ]
+  },
+  {
     "version": "v2324",
     "date": "2026-12-07",
     "title": "Wiki Editing & Right-Click Info",
