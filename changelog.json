@@ -1,5 +1,15 @@
 [
   {
+    "version": "v2327",
+    "date": "2026-12-10",
+    "title": "Snowslime Helpers Board",
+    "entries": [
+      "New Snowslime Helpers board on Frosty's Isle.",
+      "Fixed getting knocked off mount when riding to Frosty's Isle.",
+      "Moved the Glass Catfish, Gummy Starfish and Holo Crab fishing spots."
+    ]
+  },
+  {
     "version": "v2326",
     "date": "2026-12-10",
     "title": "Frosty's Isle Hotfix",
