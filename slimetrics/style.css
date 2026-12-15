@@ -155,7 +155,7 @@ main { padding: 6px 0 80px; }
 .st-footer-nav span { color: var(--line-strong); }
 
 /* ---------- card ---------- */
-.st-card {
+.st-card, .loot-groups {
   background: var(--bg-elev1);
   border: 1px solid var(--line);
   border-radius: var(--rad);
@@ -163,7 +163,7 @@ main { padding: 6px 0 80px; }
   position: relative;
   margin-bottom: 16px;
 }
-.st-card-h, .st-card-head {
+.st-card-h, .st-card-head, .loot-groups h2 {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--line);
@@ -814,10 +814,12 @@ main { padding: 6px 0 80px; }
 .loot-meter progress::-webkit-progress-value { background: var(--meter); border-radius: 8px; }
 .loot-meter progress::-moz-progress-bar { background: var(--meter); }
 .loot-back { display: inline-block; margin-bottom: 16px; }
-.loot-groups h2 { font-size: 19px; margin: 24px 0 6px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.loot-groups { overflow: hidden; }
+.loot-groups section + section { border-top: 1px solid var(--line); }
+.loot-groups h2 { font-size: 19px; margin: 0; background: var(--bg-elev2); }
 .loot-groups h2 a { color: var(--fg); }
 .loot-groups ul {
-  list-style: none; padding: 0; margin: 0; display: grid;
+  list-style: none; padding: 8px 20px; margin: 0; display: grid;
   grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 6px 12px;
 }
 .loot-groups li {
@@ -825,14 +827,15 @@ main { padding: 6px 0 80px; }
   column-gap: 10px; padding: 7px 0; font-size: 15px;
 }
 .loot-groups img { object-fit: contain; grid-row: span 2; }
-.loot-groups span { align-self: end; }
+.loot-groups span { align-self: end; overflow-wrap: anywhere; }
 .loot-groups small { font: 12px var(--font-num); align-self: start; color: var(--slime-2); }
 .loot-groups .no-loot, .loot-groups .no-loot small { color: var(--fg-dim); }
 .loot-groups .no-loot img { opacity: .42; filter: grayscale(1); }
 @media (max-width: 560px) {
   .loot-meter { font-size: 12px; }
   .loot-board progress, .loot-groups progress { display: none; }
-  .loot-groups ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loot-groups h2 { padding: 10px 12px; }
+  .loot-groups ul { padding: 6px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .loot-groups li { grid-template-columns: 34px 1fr; column-gap: 6px; font-size: 13px; }
   .loot-groups img { width: 34px; height: 34px; }
 }

@@ -1,5 +1,19 @@
 [
   {
+    "version": "v2330",
+    "date": "2026-12-15",
+    "title": "Treasure Scrolls and Fixes",
+    "entries": [
+      "Treasure Scrolls give more NPC visits and challenges.",
+      "Treasure maps show more accurate trees and rocks.",
+      "Fixed Treasure Caskets getting stuck.",
+      "Loot Log popups no longer spoil casket rewards.",
+      "Fixed Snail Trail jitter.",
+      "Fixed glass skins turning solid after leaving a house.",
+      "Auras no longer shrink your slime in signatures."
+    ]
+  },
+  {
     "version": "v2329",
     "date": "2026-12-15",
     "title": "Treasure Map Fixes",
