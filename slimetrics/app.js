@@ -15,6 +15,7 @@
 import { mountHeader, mountFooter, escapeHtml } from "./lib/nav.js";
 import { renderHome }       from "./pages/home.js";
 import { renderPlayer }     from "./pages/player.js";
+import { renderLootLog }    from "./pages/loot.js";
 import { renderHiscores }   from "./pages/hiscores.js";
 import { renderGainers }    from "./pages/gainers.js";
 import { renderRecords }    from "./pages/records.js";
@@ -27,6 +28,7 @@ const ROUTES = {
   server:   renderServer,
   player:   renderPlayer,
   hiscores: renderHiscores,
+  loot:     renderLootLog,
   gainers:  renderGainers,
   records:  renderRecords,
   players:  renderPlayers,

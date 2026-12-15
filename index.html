@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2327">
+  <link rel="stylesheet" href="./style.css?v=2328">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
@@ -698,7 +698,8 @@
               <option value="hunting">&#x1F43E; Hunting</option>
             </select>
             <select class="ui-lb-cat-select" id="lb-select-boss">
-              <option value="" disabled selected>Boss KC</option>
+              <option value="" disabled selected>Activities</option>
+              <option value="treasure_scrolls">&#x1F4DC; Treasure Scrolls</option>
               <option value="boss_kc">&#x1F451; Total Boss KC</option>
               <option value="snake_kc">&#x1F40D; Snake</option>
               <option value="golem_kc">&#x1FAA8; Golem</option>
@@ -730,7 +731,7 @@
             <button type="button" id="ui-emote-favorites-toggle" class="ui-emote-fav-toggle" title="Favorites" aria-label="Favorites" aria-pressed="false">★</button>
             <input id="ui-emote-search" class="ui-emote-search" type="search" placeholder="Search emoji..." autocomplete="off" spellcheck="false">
           </div>
-          <div id="ui-emote-list"></div>
+          <div id="ui-emote-list" class="ui-scroll-thin"></div>
         </div>
         <div class="ui-emote-view" data-emote-view-panel="pets" hidden>
           <div id="ui-pets-panel"></div>
@@ -805,9 +806,9 @@
       <div id="ui-combat-panel-title"></div>
       <div class="ui-combat-panel-resize" data-resize="se" aria-hidden="true"></div>
       <div id="ui-combat-styles">
-        <button type="button" class="ui-combat-btn is-active" data-combat-style="melee" title="Melee"><img src="icons/combat_melee.png" alt="Melee" style="pointer-events:none;display:block;width:75%;height:75%;object-fit:contain;margin:auto"></button>
-        <button type="button" class="ui-combat-btn" data-combat-style="bow" title="Bow"><img src="icons/combat_bow.png" alt="Bow" style="pointer-events:none;display:block;width:75%;height:75%;object-fit:contain;margin:auto"></button>
-        <button type="button" class="ui-combat-btn" data-combat-style="mage" title="Mage"><img src="icons/combat_mage.png" alt="Mage" style="pointer-events:none;display:block;width:75%;height:75%;object-fit:contain;margin:auto"></button>
+        <button type="button" class="ui-combat-btn is-active" data-combat-style="melee" title="Melee"><img src="icons/curve_sword.svg" alt="Melee" style="pointer-events:none;display:block;width:75%;height:75%;object-fit:contain;margin:auto"></button>
+        <button type="button" class="ui-combat-btn" data-combat-style="bow" title="Bow"><img src="icons/curve_bow.svg" alt="Bow" style="pointer-events:none;display:block;width:75%;height:75%;object-fit:contain;margin:auto"></button>
+        <button type="button" class="ui-combat-btn" data-combat-style="mage" title="Mage"><img src="icons/curve_magic.svg" alt="Mage" style="pointer-events:none;display:block;width:75%;height:75%;object-fit:contain;margin:auto"></button>
       </div>
     </div>
   </div>
@@ -864,7 +865,10 @@
       <div class="stg-body">
         <!-- Profile -->
         <div class="stg-pane" data-stg-pane="profile">
-          <div class="stg-pane-head"><h3>Profile</h3></div>
+          <div class="stg-pane-head">
+            <h3>Profile</h3>
+            <button type="button" id="setting-whatsnew-btn" data-search="patch notes changelog what's new updates" aria-haspopup="dialog" aria-controls="changelog-modal">Patch Notes</button>
+          </div>
           <div class="stg-row"><span class="stg-label">Name</span><span class="stg-ctrl"><input type="text" id="setting-name" class="stg-txt" maxlength="16" placeholder="Slime1234" spellcheck="false" autocomplete="off"></span></div>
           <div class="stg-row"><span class="stg-label">Language</span><span class="stg-ctrl"><select id="setting-language" class="stg-sel"><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option><option value="ja">日本語</option><option value="zh">中文</option></select></span></div>
           <div class="stg-row"><span class="stg-label">Font</span><span class="stg-ctrl"><select id="setting-ui-font" class="stg-sel"><option value="game">Slimeville</option><option value="system">Device default</option></select></span></div>
@@ -1333,6 +1337,7 @@
       <div id="ui-boat-tabs" class="ui-horse-tabs">
         <button type="button" class="ui-horse-tab is-active" data-boat-tab="boat">Boat</button>
         <button type="button" class="ui-horse-tab" data-boat-tab="addons">Add-ons</button>
+        <button type="button" class="ui-horse-tab" data-boat-tab="trims">Trims</button>
       </div>
       <div class="ui-boat-preview-wrap" style="position:relative;width:340px;max-width:calc(100% - 24px);margin:8px auto 4px">
         <canvas id="ui-boat-canvas" width="340" height="220" style="display:block;width:100%;background:linear-gradient(180deg,#0a1828 0%,#1a3a55 60%,#0f2540 100%);border-radius:10px;border:1px solid rgba(122,240,255,0.3);box-shadow:inset 0 0 30px rgba(0,0,0,0.5)"></canvas>
@@ -2013,15 +2018,15 @@
       }
     }
   </script>
-  <div id="changelog-modal" class="changelog-modal" hidden role="dialog" aria-modal="true" aria-label="What's New">
+  <div id="changelog-modal" class="changelog-modal" hidden role="dialog" tabindex="-1" aria-modal="true" aria-label="What's New">
     <div class="changelog-card">
       <div class="changelog-head">
         <span class="changelog-title">📜 What's New</span>
         <button type="button" id="changelog-close" class="changelog-close" aria-label="Close">&times;</button>
       </div>
-      <div id="changelog-body" class="changelog-body"></div>
+      <div id="changelog-body" class="changelog-body ui-scroll-thin" tabindex="0"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2327"></script>
+  <script type="module" src="./main.js?v=2328"></script>
 </body>
 </html>
