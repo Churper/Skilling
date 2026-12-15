@@ -1,5 +1,18 @@
 [
   {
+    "version": "v2329",
+    "date": "2026-12-15",
+    "title": "Treasure Map Fixes",
+    "entries": [
+      "Fixed the minimap showing old island coasts, lakes and pins after an update.",
+      "Bag tooltips disappear when you open the map or a Treasure Scroll.",
+      "Treasure maps draw faster and reopen instantly during the same hunt.",
+      "Treasure Scrolls only mention the red needle on compass clues.",
+      "Treasure maps show boulders, ores and mushroom trees more clearly.",
+      "You can dig farther from the X on a treasure map."
+    ]
+  },
+  {
     "version": "v2328",
     "date": "2026-12-15",
     "title": "Treasure Scrolls",
