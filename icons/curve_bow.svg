@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g transform="translate(4.513 -8.608) scale(1.0030)"><g transform="translate(0 1.7)"><g color="#a6dc65" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-38 50 50) translate(1 0)"><path d="M32 9L25 50 32 91" fill="none" stroke="#235b37" stroke-width="3.6"/><path d="M9 50H74" fill="none" stroke="#235b37" stroke-width="7"/><path d="M72 38L96 50 72 62 75 50Z" fill="#235b37"/><path d="M-2 40H10L20 50 10 60H-2L6 50Z" fill="#235b37"/></g></g></g><g color="#a6dc65" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-38 50 50) translate(1 0)"><path d="M32 9L25 50 32 91" fill="none" stroke="#529548" stroke-width="3.6"/>
+<path fill="#337d40" d="M28.5 9C28 4 34 3 36 8C40 18 64 16 64 50C64 83 40 82 36 92C34 97 27 95 28.5 89C32 74 53 76 53 50C53 24 32 26 28.5 9Z"/>
+<path fill="#60ab4b" d="M28.5 9C28 4 34 3 36 8C40 18 64 16 64 50C64 76 38 78 34 89C32 93 28 92 28.5 89C32 74 56 73 56 48C56 19 32 25 28.5 9Z"/>
+
+
+<path d="M9 50H74" fill="none" stroke="#409c50" stroke-width="7"/>
+<path d="M9 50H75V53H9Z" fill="#257945"/>
+<path d="M72 38L96 50 72 62 75 50Z M-2 40H10L20 50 10 60H-2L6 50Z" fill="#70b54b"/>
+<path d="M75 50H96L72 62ZM6 50H20L10 60H-2Z" fill="#369348"/>
+</g></g></g></svg>

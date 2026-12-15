@@ -143,10 +143,7 @@ function renderHero(o) {
           ${rank > 0 ? `<div class="st-hero-rank-chip">#${nf(rank)}</div>` : ""}
         </div>
         ${o._formerName ? `<div class="st-hero-aka" style="font-size:11px;color:var(--ui-ink-3);margin-top:-2px">previously seen as <code>${escapeHtml(o._formerName)}</code></div>` : ""}
-        <div class="st-hero-sub">Total Level <strong>${nf(totalLvl)}</strong> · Total XP <strong>${nf(o.total_xp || 0)}</strong></div>
-        ${o.boss_kills?.snail_boss > 0 ? `<div class="st-hero-sub">🐌 Snail Boss kills <strong>${nf(o.boss_kills.snail_boss)}</strong></div>` : ""}
-        ${o.boss_kills?.hippo_boss > 0 ? `<div class="st-hero-sub">🦛 Hippy kills <strong>${nf(o.boss_kills.hippo_boss)}</strong></div>` : ""}
-        ${[['dino_boss','Dino kills'],['lion_boss','Lion kills'],['slimefoot','SlimeFoot completions']].map(([key,label])=>o.boss_kills?.[key]>0?`<div class="st-hero-sub">${label} <strong>${nf(o.boss_kills[key])}</strong></div>`:'').join('')}
+        <div class="st-hero-sub">Total Level <strong>${nf(totalLvl)}</strong> · Total XP <strong>${nf(o.total_xp || 0)}</strong>${o.loot_log ? ` · <a href="#loot?name=${encodeURIComponent(o.name)}">Loot Log <strong>${nf(o.loot_log.collected)}/${nf(o.loot_log.total)}</strong></a>` : ""}${o.treasure_scrolls > 0 ? ` · <a href="#hiscores?skill=treasure_scrolls">Treasure Scrolls <strong>${nf(o.treasure_scrolls)}</strong></a>` : ""}</div>
         <div class="st-hero-meta">
           <span>First tracked ${dateLabel(o.first_tracked)}</span>
           <span>Last checked ${timeAgo(o.last_snapshot)}</span>

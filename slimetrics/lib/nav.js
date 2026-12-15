@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { href: "#home",     label: "Home" },
   { href: "#server",   label: "Server" },
   { href: "#hiscores", label: "Hiscores" },
+  { href: "#loot",     label: "Loot Log" },
   { href: "#gainers",  label: "Gainers" },
   { href: "#records",  label: "Records" },
   { href: "#players",  label: "Players" },
@@ -41,6 +42,12 @@ export function mountHeader(currentPage) {
       </div>
     </div>
   `;
+  const nav = host.querySelector(".st-nav");
+  const active = nav.querySelector(".is-active");
+  if (active && nav.scrollWidth > nav.clientWidth) {
+    nav.scrollLeft = active.getBoundingClientRect().left - nav.getBoundingClientRect().left
+      - (nav.clientWidth - active.offsetWidth) / 2;
+  }
   _wireSearch();
 }
 

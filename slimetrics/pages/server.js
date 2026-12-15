@@ -66,7 +66,7 @@ function paint($page, { overview, chart, heatmap, bosses, islands, welcome, sign
       <div class="srv-stat-grid" style="margin-top:14px">
         ${statCard("XP Today", nfShort(o.xp_today), "across all slimes", "var(--slime)")}
         ${statCard("Levels Up Today", nf(o.levels_today), "summed gains", "#7dffc1")}
-        ${statCard("Bosses Killed Today", nf(o.bosses_today), bosses ? `<span class="num">${nf(compactBossRows(bosses).length)}</span> in ticker` : "ticker unavailable", "#ff6b9d")}
+        ${statCard("Bosses Killed Today", nf(o.bosses_today), bosses ? `<span class="num">${nf(compactBossRows(bosses).filter(r => r.boss !== "treasure_scroll" && r.boss !== "slimefoot").length)}</span> in ticker` : "ticker unavailable", "#ff6b9d")}
         ${statCard("Islands Charted Today", nf(o.islands_today), "first-time discoveries", "#79c7ff")}
       </div>
 
@@ -88,7 +88,7 @@ function paint($page, { overview, chart, heatmap, bosses, islands, welcome, sign
       <div class="grid-2" style="margin-top:14px">
         <div class="st-card srv-boss-card">
           <div class="st-card-head">
-            <div class="st-card-title">Recent Boss Activity</div>
+            <div class="st-card-title">Recent Bosses &amp; Treasure Scrolls</div>
             <div class="eyebrow">last 24h</div>
           </div>
           ${renderBossList(bosses)}
@@ -684,15 +684,21 @@ function compactBossRows(rows, maxRows = 12) {
 function renderBossList(rows) {
   if (rows == null) return PANEL_FAILED;
   const compact = compactBossRows(rows);
-  if (!compact.length) return `<div class="st-empty">No boss activity yet today.</div>`;
-  return compact.map(r => `
+  if (!compact.length) return `<div class="st-empty">No recent activity.</div>`;
+  return compact.map(r => {
+    const scroll = r.boss === "treasure_scroll";
+    const action = scroll
+      ? (r.count === 1 ? "completed a <b>Treasure Scroll</b>" : `completed <b>${nf(r.count)} Treasure Scrolls</b>`)
+      : `${r.boss === "slimefoot" ? "completed" : "killed"} <b>${escapeHtml(prettyBoss(r.boss))}</b>${r.count > 1 ? ` <b>×${nf(r.count)}</b>` : ""}`;
+    return `
     <div class="srv-feed-row">
-      <div class="srv-feed-icon is-boss">${bossSpriteHtml(r.boss, "is-feed")}</div>
+      <div class="srv-feed-icon is-boss">${scroll ? "📜" : bossSpriteHtml(r.boss, "is-feed")}</div>
       <div class="srv-feed-body">
-        <div class="srv-feed-line">${accountMark(r)}<a href="#player?name=${encodeURIComponent(r.name)}">${escapeHtml(r.name)}</a> ${r.boss === "slimefoot" ? "completed" : "killed"} <b>${escapeHtml(prettyBoss(r.boss))}</b>${r.count > 1 ? ` <b>×${nf(r.count)}</b>` : ""}</div>
+        <div class="srv-feed-line">${accountMark(r)}<a href="#player?name=${encodeURIComponent(r.name)}">${escapeHtml(r.name)}</a> ${action}</div>
         <div class="srv-feed-meta">${timeAgo(Number(r.t) * 1000)}${r.count > 1 && Number(r.firstT) !== Number(r.t) ? ` · since ${timeAgo(Number(r.firstT) * 1000)}` : ""}</div>
       </div>
-    </div>`).join("");
+    </div>`;
+  }).join("");
 }
 
 function compactIslandRows(rows, maxRows = 12) {

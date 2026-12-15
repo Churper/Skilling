@@ -34,6 +34,7 @@ const BOSS_KC_BY_ID = Object.fromEntries(BOSS_KCS.map(b => [b.id, b]));
 function isBossKc(id) { return !!BOSS_KC_BY_ID[id]; }
 function hiscoreLabel(id) {
   if (id === "overall") return "Total level leaderboard";
+  if (id === "treasure_scrolls") return "Treasure Scrolls completed";
   if (isBossKc(id)) return `${BOSS_KC_BY_ID[id].label} KC leaderboard`;
   return `${skillLabel(id)} XP leaderboard`;
 }
@@ -68,6 +69,7 @@ function paint($page, state, res) {
         ${filterRow("Category", [
           { id: "overall", label: "Overall", icon: "📊" },
           ...SKILLS.map(s => ({ id: s.id, label: s.label, icon: s.icon })),
+          { id: "treasure_scrolls", label: "Treasure Scrolls", icon: "📜" },
           ...BOSS_KCS.map(b => ({ id: b.id, label: b.label, iconHtml: categoryIcon(b) }))
         ], state.skill, "data-skill")}
         ${filterRow("Account", ACCOUNT_TYPES, state.type, "data-type")}
@@ -100,9 +102,10 @@ function renderTable(rows, state) {
       </tbody>
     </table>`;
   }
-  if (isBossKc(state.skill)) {
+  const scrolls = state.skill === "treasure_scrolls";
+  if (scrolls || isBossKc(state.skill)) {
     return `<table class="st-table">
-      <thead><tr><th>Rank</th><th>Slime</th><th class="num">KC</th></tr></thead>
+      <thead><tr><th>Rank</th><th>Slime</th><th class="num">${scrolls ? "Completed" : "KC"}</th></tr></thead>
       <tbody>${rows.map(r => {
         const rank = Number(r.rk);
         const cls = rank === 1 ? "rank-r1" : rank === 2 ? "rank-r2" : rank === 3 ? "rank-r3" : "";
@@ -110,7 +113,7 @@ function renderTable(rows, state) {
         <tr onclick="location.hash='${playerHash(r.name)}'">
           <td class="rank-cell ${cls}">#${nf(rank)}</td>
           <td>${accountMark(r)}<a href="#player?name=${encodeURIComponent(r.name)}">${escapeHtml(r.name)}</a></td>
-          <td class="num">${nf(r.kc_val || 0)}</td>
+          <td class="num">${nf((scrolls ? r.completed : r.kc_val) || 0)}</td>
         </tr>`;
       }).join("")}
       </tbody>

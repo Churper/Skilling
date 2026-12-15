@@ -93,13 +93,24 @@ export function bustCache() {
 export const api = {
   home:         ()                                   => rpc("slimetrics_home", {}, { ttlMs: 180_000 }),
   search:       (q, limit = 12)                      => rpc("slimetrics_player_search", { p_query: q, p_limit: limit }, { ttlMs: 15_000 }),
+  lootScores: (source, type, offset, limit) => rpc("slimetrics_loot_hiscores",
+    { p_source: source || null, p_type: type, p_offset: offset, p_limit: limit }, { ttlMs: 300_000 }),
+  playerLoot: name => rpc("slimetrics_player_loot", { p_name: name }, { ttlMs: 120_000 }),
   overview:     (name)                               => rpc("slimetrics_player_overview", { p_name: name }, { ttlMs: 30_000 }),
   gains:        (name, period)                       => rpc("slimetrics_player_gains", { p_name: name, p_period: period }, { ttlMs: 30_000 }),
   chart:        (name, skill, period)                => rpc("slimetrics_player_chart", { p_name: name, p_skill: skill, p_period: period }, { ttlMs: 60_000 }),
   heatmap:      (name)                               => rpc("slimetrics_player_heatmap", { p_name: name }, { ttlMs: 60_000 }),
   /* Leaderboards derive from the ~3h snapshot cadence, so a few minutes of
      cache is invisible to users and cuts repeat DB hits hard. */
-  hiscores:     (skill, type, offset = 0, limit = 50)=> ["snail_kc","hippo_kc","dino_kc","lion_kc","slimefoot_kc"].includes(skill) ? rpc("slimetrics_"+skill.slice(0,-3)+"_hiscores", { p_type: type, p_offset: offset, p_limit: limit }, { ttlMs: 300_000 }) : rpc("slimetrics_hiscores", { p_skill: skill, p_type: type, p_offset: offset, p_limit: limit }, { ttlMs: 300_000 }),
+  hiscores(skill, type, offset = 0, limit = 50) {
+    const params = { p_type: type, p_offset: offset, p_limit: limit };
+    const cache = { ttlMs: 300_000 };
+    if (skill === "treasure_scrolls") return rpc("slimetrics_treasure_scrolls_hiscores", params, cache);
+    if (["snail_kc","hippo_kc","dino_kc","lion_kc","slimefoot_kc"].includes(skill)) {
+      return rpc("slimetrics_" + skill.slice(0,-3) + "_hiscores", params, cache);
+    }
+    return rpc("slimetrics_hiscores", { p_skill: skill, ...params }, cache);
+  },
   gainers:      (period, skill, type, limit = 50)    => rpc("slimetrics_gainers", { p_period: period, p_skill: skill, p_type: type, p_limit: limit }, { ttlMs: 300_000 }),
   records:      (skill, type, limit = 50)            => rpc("slimetrics_records", { p_skill: skill, p_type: type, p_limit: limit }, { ttlMs: 600_000 }),
   highlights:   (limit = 12)                         => rpc("slimetrics_recent_highlights", { p_limit: limit }, { ttlMs: 30_000 }),
