@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2330">
+  <link rel="stylesheet" href="./style.css?v=2331">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
@@ -994,6 +994,7 @@
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Zoom On Map Edge</span><span class="stg-hint">Rest the zoom controls straddling the border, like the compass buttons</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-minimap-zoom-edge"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Swap Zoom + / -</span><span class="stg-hint">Reverse the + and - order (and slider direction)</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-minimap-zoom-swap"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Compass Buttons</span><span class="stg-hint">Show the N / E / S / W buttons around the minimap</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-minimap-compass" checked><span class="stg-tog-track"></span></label></span></div>
+          <div class="stg-row" data-search="treasure scroll compass pin"><span class="stg-label-block"><label class="stg-label" for="setting-treasure-compass">Treasure Compass</label><span class="stg-hint">Keep the compass on screen during compass clues.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-treasure-compass"><span class="stg-tog-track"></span></label></span></div>
           <button type="button" id="setting-reset-ui" class="stg-reset-btn">Reset UI to Default</button>
         </div>
         <!-- Camera -->
@@ -1030,6 +1031,7 @@
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Pop-out Channel Chat</span><span class="stg-hint">Right-click the chat channel dropdown to pop out a floating, draggable chat window for one channel (Clan, DMs, etc). Keeps your main chat as-is</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-classic-chat-popout"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Level-Up Broadcasts</span><span class="stg-hint">Choose where player congrats messages appear locally</span></span><span class="stg-ctrl"><select id="setting-levelup-broadcasts" class="stg-sel"><option value="all">Chat + Screen</option><option value="screen">Screen Only</option><option value="chat">Chat Only</option><option value="off">Off</option></select></span></div>
           <div class="stg-row" data-search="dino body triple yield gathering messages"><span class="stg-label-block"><label class="stg-label" for="setting-dino-body-messages">Dino Body Messages</label><span class="stg-hint" id="dino-body-messages-hint">Show a chat message when your Dino Body gives you extra materials.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-dino-body-messages" aria-describedby="dino-body-messages-hint" checked><span class="stg-tog-track"></span></label></span></div>
+          <div class="stg-row" data-search="loot gathering treasure boosts haul magnet"><span class="stg-label-block"><label class="stg-label" for="setting-treasure-boost-messages">Treasure Boost Messages</label><span class="stg-hint">Show extra loot from treasure boosts in chat.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-treasure-boost-messages" checked><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Game Updates In Chat</span><span class="stg-hint">Mirror inventory status updates into the Game chat channel</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-chat-game-updates"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">New Line Per Update</span><span class="stg-hint">Each game update posts its own line; repeats collapse into ×N. Needs Game Updates In Chat</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-chat-status-log"><span class="stg-tog-track"></span></label></span></div>
         </div>
@@ -2027,6 +2029,6 @@
       <div id="changelog-body" class="changelog-body ui-scroll-thin" tabindex="0"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2330"></script>
+  <script type="module" src="./main.js?v=2331"></script>
 </body>
 </html>

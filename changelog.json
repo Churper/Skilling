@@ -1,5 +1,21 @@
 [
   {
+    "version": "v2331",
+    "date": "2026-12-15",
+    "title": "Treasure Scrolls and Slimelets",
+    "entries": [
+      "Tap the compass to pin it. Follow the red needle and dig when it spins.",
+      "Walk with a treasure map open or right-click it to pin a smaller version of it.",
+      "Shipwrecks only show at their location on the map.",
+      "Fixed casket skins showing item icons on the map.",
+      "Paintbrushes keep your Slimelet's size. Pet broadcasts show a bigger portrait.",
+      "Slimelets line up with their shadows in the Pet Garden menu.",
+      "Turn off Treasure Boost Messages in Chat settings.",
+      "Smoother scrolling and hovering in the emoji panel.",
+      "Gathering speed boosts give 1.5× speed at snow mounds."
+    ]
+  },
+  {
     "version": "v2330",
     "date": "2026-12-15",
     "title": "Treasure Scrolls and Fixes",
