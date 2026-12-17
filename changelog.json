@@ -1,5 +1,27 @@
 [
   {
+    "version": "v2332",
+    "date": "2026-12-17",
+    "title": "NPC Homes, Auras and Loch Bay",
+    "entries": [
+      "All 10 NPC homes got remade interiors and exteriors.",
+      "The Fisherman’s map pin leads to him outside his house.",
+      "Fixed the door to leave the Fisherman's house and other NPC homes.",
+      "Sparkle, Flame, Leaf, Crystal, Berry, Cooking, Melee, Bow, and Faith auras got new looks.",
+      "Ask your skill master “Got anything for me” for both aura and cape rewards.",
+      "Loch Bay has new looks for trees, rocks, berry bushes, and loot pile.",
+      "Fixed the Loch Ness Slime's tail folding in on itself during a slap.",
+      "Fixed Loch Slime Isle's trees, fishing spots and boss showing from too far away.",
+      "The treasure compass matches the minimap instead of your direction. A thin needle shows which way you face.",
+      "Hover over a shipwreck or its map icon to see time left.",
+      "Fixed a bug where one player entering a cave could stop everyone gathering at the same resource.",
+      "Fixed meteor clickboxes.",
+      "Broadcasts show (t) for silver trim, (g) for gold trim and (r) for a Rare Ribbon.",
+      "Fixed the emoji highlight spilling into the next slot.",
+      "Fixed the Pet Garden showing one word per line when you have no Paintbrushes."
+    ]
+  },
+  {
     "version": "v2331",
     "date": "2026-12-15",
     "title": "Treasure Scrolls and Slimelets",
