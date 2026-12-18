@@ -1849,6 +1849,65 @@ function drawDino(ctx) {
   rect(ctx,21,14,2,2,'#fff7db');px(ctx,23,18,'#777c70');
 }
 
+function drawPenguin(ctx) {
+  const ink='#171a32',blue='#35466b',light='#526b94',ice='#d0def0',white='#fff9e4';
+  const gold='#f3a12e',honey='#b8551c';
+  ellipse(ctx,32,59,23,3,'rgba(0,0,0,.42)');
+  for(const x of [19,38]){
+    ellipse(ctx,x,56,10,5,ink);ellipse(ctx,x,56,9,4,honey);
+    ellipse(ctx,x-1,55,8,3,gold);line(ctx,x-6,56,x-4,54,'#ffdf79');
+  }
+  lineW(ctx,17,27,7,42,ink,8);lineW(ctx,17,27,7,41,blue,5);
+  ellipse(ctx,32,36,21,20,ink);ellipse(ctx,32,36,19,19,blue);
+  ellipse(ctx,29,22,18,18,ink);ellipse(ctx,29,22,16,16,blue);
+  ellipse(ctx,28,15,13,8,light);ellipse(ctx,31,19,14,11,blue);
+  ellipse(ctx,28,39,15,16,ice);ellipse(ctx,26,37,14,15,white);
+  for(const x of [19,32]){
+    ellipse(ctx,x,23,8,10,white);
+    rect(ctx,x-4,20,6,5,ink);rect(ctx,x-3,19,4,7,ink);
+    rect(ctx,x-3,20,2,2,'#ffffff');px(ctx,x,24,'#9289a6');
+  }
+  rect(ctx,13,27,4,2,'#f4b697');rect(ctx,33,27,5,2,'#f4b697');
+  pixelPolygon(ctx,ink,[[13,28],[22,23],[31,28],[26,33],[20,33]]);
+  pixelPolygon(ctx,honey,[[15,28],[28,27],[26,32],[20,32]]);
+  pixelPolygon(ctx,gold,[[14,28],[22,24],[29,28],[25,30],[19,30]]);
+  rect(ctx,20,26,5,1,'#ffe295');
+  pixelPolygon(ctx,ink,[[44,24],[51,27],[60,42],[58,46],[52,46],[44,39],[41,32]]);
+  pixelPolygon(ctx,blue,[[43,24],[49,27],[58,41],[56,44],[52,43],[43,35]]);
+  lineW(ctx,49,29,56,40,light,2);
+}
+
+function drawPanda(ctx) {
+  const ink='#191622',fur='#36323f',grey='#55505c',white='#fff5d8',shade='#d6c6af';
+  const paw=(x,y)=>{
+    ellipse(ctx,x,y,8,7,ink);ellipse(ctx,x,y-1,7,6,fur);
+    for(const dx of [-5,-2,1])rect(ctx,x+dx,y+3,2,2,shade);
+  };
+  ellipse(ctx,33,57,26,3,'rgba(0,0,0,.44)');
+  paw(25,49);paw(49,48);
+  ellipse(ctx,38,33,24,19,ink);ellipse(ctx,38,32,22,17,shade);
+  ellipse(ctx,38,28,20,13,white);
+  ellipse(ctx,34,33,14,19,fur);
+  ellipse(ctx,52,41,9,12,ink);ellipse(ctx,52,41,7,11,fur);
+  paw(51,51);paw(31,53);
+  for(const [x,y] of [[11,16],[34,14]]){
+    disc(ctx,x,y,8,ink);disc(ctx,x,y,6,grey);disc(ctx,x,y+1,4,fur);
+  }
+  ellipse(ctx,21,28,19,17,ink);ellipse(ctx,21,28,18,16,shade);
+  ellipse(ctx,20,26,17,15,white);
+  for(const [x,side] of [[11,-1],[27,1]]){
+    ellipse(ctx,x,27,6,6,fur);ellipse(ctx,x-side*2,24,5,5,fur);
+    disc(ctx,x-side,26,4,ink);rect(ctx,x-side-2,24,2,2,'#fff');
+    px(ctx,x-side+1,28,'#817083');
+  }
+  ellipse(ctx,18,35,9,6,shade);ellipse(ctx,18,34,8,6,'#fffaec');
+  ellipse(ctx,18,32,3,2,ink);px(ctx,17,31,grey);
+  line(ctx,18,34,18,35,ink);
+  for(const x of [16,20]){
+    line(ctx,x-1,36,x+1,36,ink);px(ctx,x-2,35,ink);px(ctx,x+2,35,ink);
+  }
+}
+
 function drawLion(ctx) {
   const ink='#553220', dark='#794027', rust='#a14f2b', copper='#c16a35', amber='#e0944b';
   const tawny='#ce9044', gold='#edb75e', light='#ffcf7e', cream='#ffe3ab', nose='#74402e';
@@ -1936,6 +1995,8 @@ function drawSlimeFoot(ctx) {
 
 export const BOSS_SPRITES = {
   dino_boss: { label: 'Dino', draw: drawDino },
+  penguin_boss: { label: 'Penguin', draw: drawPenguin },
+  panda_boss: { label: 'Panda', draw: drawPanda },
   lion_boss: { label: 'Lion', draw: drawLion },
   slimefoot: { label: 'SlimeFoot', draw: drawSlimeFoot },
   hippo_boss: { label: 'Hippy', draw: drawHippo },
@@ -1970,6 +2031,7 @@ export const BOSS_SPRITES = {
 };
 
 const KC_TO_BOSS_KEY = {
+  penguin_kc:'penguin_boss',panda_kc:'panda_boss',
   dino_kc:'dino_boss',lion_kc:'lion_boss',slimefoot_kc:'slimefoot',
   snail_kc: 'snail_boss',
   hippo_kc: 'hippo_boss',

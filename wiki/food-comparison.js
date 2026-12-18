@@ -15,7 +15,7 @@ for (const comparison of document.querySelectorAll('[data-food-comparison]')) {
     const maxHp = Number.isFinite(parsedHp) ? Math.max(1, Math.min(1e9, Math.floor(parsedHp || 100))) : 100;
     for (const cell of comparison.querySelectorAll('[data-food-heal]')) {
       const amount = Number(cell.dataset.base) + Math.floor(maxHp * Number(cell.dataset.percent));
-      cell.textContent = amount > 0 ? amount.toLocaleString('en-US') + ' HP' : 'Not edible';
+      cell.textContent = amount > 0 || Number(cell.dataset.percent) > 0 ? amount.toLocaleString('en-US') + ' HP' : 'Not edible';
       cell.closest('td').dataset.sortValue = String(amount);
     }
     const active = table.querySelector('thead th[aria-sort="ascending"],thead th[aria-sort="descending"]');

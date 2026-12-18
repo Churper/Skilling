@@ -106,7 +106,7 @@ export const api = {
     const params = { p_type: type, p_offset: offset, p_limit: limit };
     const cache = { ttlMs: 300_000 };
     if (skill === "treasure_scrolls") return rpc("slimetrics_treasure_scrolls_hiscores", params, cache);
-    if (["snail_kc","hippo_kc","dino_kc","lion_kc","slimefoot_kc"].includes(skill)) {
+    if (["snail_kc","hippo_kc","dino_kc","lion_kc","penguin_kc","panda_kc","slimefoot_kc"].includes(skill)) {
       return rpc("slimetrics_" + skill.slice(0,-3) + "_hiscores", params, cache);
     }
     return rpc("slimetrics_hiscores", { p_skill: skill, ...params }, cache);
