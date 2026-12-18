@@ -1,5 +1,14 @@
 [
   {
+    "version": "v2334",
+    "date": "2026-12-18",
+    "title": "Icicle Upgrades",
+    "entries": [
+      "Replace an attached Icicle with a higher-rarity one.",
+      "Fixed missing Icicles and Bamboo Bowstrings in item broadcasts."
+    ]
+  },
+  {
     "version": "v2333",
     "date": "2026-12-18",
     "title": "Penguin, Panda and Combat",
