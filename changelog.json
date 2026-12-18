@@ -1,5 +1,35 @@
 [
   {
+    "version": "v2333",
+    "date": "2026-12-18",
+    "title": "Penguin, Panda and Combat",
+    "entries": [
+      "New bosses: Penguin and Panda. Track both bosses on the highscores and Slimetrics.",
+      "Icicles attach to swords, Bamboo Bowstrings to bows.",
+      "Panda drops 5,000 Bamboo Charm charges at a flat 1/20. Get +1 Bamboo per chop.",
+      "Panda drops a Bamboo Jug at 1/50. Store 2 to 7 potion stacks. Hippo scroll can still sip them.",
+      "Use Penguin Lure at the Port to get +25% Message Bottle chance, even at shipwrecks.",
+      "Changed boss scroll XP and level requirements.",
+      "Each Hitpoints level gives 3 HP. Skele’s skulls deal 9x his basic hit.",
+      "Boss ATT sets damage. DEF sets your chance to hit. Reordered the Task Board.",
+      "Platebodies and shields give most of your DEF. Each SP adds 3.2% DEF.",
+      "Life Steal gives each hit a chance to restore 1% of your max HP.",
+      "Food healing amounts rebalanced.",
+      "PvP accuracy and Crypt enemy HP use your best combat style, Hitpoints and Faith.",
+      "Croc’s green shots fly straight toward you in a lower arc up close.",
+      "The Reef Shield now blocks Kraken ink bolts too.",
+      "Kraken’s bonus reads “5% chance of a 10x strike”.",
+      "Slimelets can gather Bamboo, fit twice the berries and essence, and gather 600+ logs, ores and fish at Storm speed.",
+      "Feed spare Treasure Casket cosmetics, Rare Ribbons and Reef Shield pieces to Dupey.",
+      "Haul Magnet gives one extra loot roll per haul, including at shipwrecks.",
+      "Prospector’s Compass gives 40 cut gems over 25 mining hits. Boost counters update as you gather.",
+      "Fixed missing slimelet paint in chat.",
+      "Fixed clicks delaying salvage hauls.",
+      "Fixed Loch retreating before your last hit counted.",
+      "Fixed device clocks throwing off timers and task reroll costs."
+    ]
+  },
+  {
     "version": "v2332",
     "date": "2026-12-17",
     "title": "NPC Homes, Auras and Loch Bay",

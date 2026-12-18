@@ -52,6 +52,6 @@
   minimumCoins+=coins;averageCoins+=average;
   if(remaining===null)maximumCoins=null;else if(maximumCoins!==null)maximumCoins+=coins*remaining;
  }
- const bonus=data.bonuses[item.tier][target];
+ const bonus=data.bonuses[item.key][target];
  return{current,target,cap,rows,minimumCoins,averageCoins,maximumCoins,scrolls,ancientCoins:scrolls/data.scroll.outputQty*data.scroll.price,targetAtk:bonus.atk,targetDef:bonus.def,guarantee:data.ladder[current]?.guarantee_rolls||0};
 });

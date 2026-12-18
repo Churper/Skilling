@@ -57,24 +57,19 @@
   const _xpCache={};function xpForLevel(lv){if(lv<=1)return 0;if(_xpCache[lv])return _xpCache[lv];const r=_rawForLv(lv);return _xpCache[lv]=Math.floor(34*(r-1)*(r-1))}
   document.querySelectorAll('#xp-tier-strip [data-xp-lv]').forEach(row=>{row.querySelector('.tier-name').textContent=xpForLevel(+row.dataset.xpLv).toLocaleString()+' XP';});
   function gatherRate(lv){var t=Math.min(lv/200,1);return Math.max(2,100-100*(0.02+0.48*Math.pow(1-t,1.5)))}
-  /* Hitpoints display model - SINGLE SOURCE OF TRUTH for every HP number in
-     this guide (the graph below + the HP-scaling tier strip, refilled from
-     maxHp() at load). Mirror of docs/main.js: rawMaxHp = _rawPlayerMaxHp()
-     (internal HP curve), HP_DISPLAY_SCALE = COMBAT_TUNING.numberScale. EVERY
-     combat number on the HUD - your HP, hits dealt/taken, enemy HP - is shown
-     at this 0.10 scale, so the guide MUST apply it or it prints 10x the real HP
-     (the "1410 at Lv 141" bug). Lockstep-guarded by scripts/check_guide_hp_sync.mjs. */
-  const HP_DISPLAY_SCALE=0.10;
-  function rawMaxHp(lv){return lv<=140?lv*10:Math.floor(1400+(lv-140)*15+Math.pow(lv-140,2)*0.8);}
-  function maxHp(lv){return Math.max(1,Math.floor(rawMaxHp(lv)*HP_DISPLAY_SCALE));}
+  /* Hitpoints display model: the graph and the HP tier strip are filled from
+     maxHp() at load. Mirror of COMBAT_RULES.hpPerLevel in docs/game/systems/combatMath.js;
+     scripts/check_guide_hp_sync.mjs keeps them in step. */
+  const HP_PER_LEVEL=3;
+  function maxHp(lv){return HP_PER_LEVEL*lv;}
   (function fillHpDoc(){
     var perLv=maxHp(2)-maxHp(1);
     var note=document.getElementById('hp-scaling-note');
-    if(note) note.innerHTML='Levels 1&ndash;140: <strong>'+perLv+' HP per level</strong> (linear). After 140, HP ramps up quadratically - higher levels give significantly more HP per level.';
+    if(note) note.innerHTML='<strong>'+perLv+' HP per Hitpoints level</strong>, the same at every level.';
     document.querySelectorAll('#hp-tier-strip .tier-item[data-hp-lv]').forEach(function(el){
       var lv=+el.getAttribute('data-hp-lv');
       var nm=el.querySelector('.tier-name'); if(nm) nm.textContent=maxHp(lv).toLocaleString()+' HP';
-      var mt=el.querySelector('.tier-meta[data-hp-auto]'); if(mt){var d=maxHp(lv)-maxHp(lv-1); mt.textContent=(lv<=140?'':'~')+d+'/lv';}
+      var mt=el.querySelector('.tier-meta[data-hp-auto]'); if(mt){var d=maxHp(lv)-maxHp(lv-1); mt.textContent=d+'/lv';}
     });
   })();
   function burnChance(lv){return Math.max(1,Math.round(30*Math.pow(0.985,lv)))}
