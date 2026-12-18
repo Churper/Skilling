@@ -1,5 +1,13 @@
 [
   {
+    "version": "v2336",
+    "date": "2026-12-18",
+    "title": "Panda HP and Stomp",
+    "entries": [
+      "Panda has 1.5M HP, down from 5M. Gold leaves give you 2.6 seconds to dodge Stomp."
+    ]
+  },
+  {
     "version": "v2335",
     "date": "2026-12-18",
     "title": "Icicles and Bamboo Charms",
