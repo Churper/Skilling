@@ -1,5 +1,13 @@
 [
   {
+    "version": "v2338",
+    "date": "2026-12-18",
+    "title": "Faster Gear Pickups",
+    "entries": [
+      "Gear pickups are faster and Croc Jaws shows salvage materials right away while you keep looting."
+    ]
+  },
+  {
     "version": "v2337",
     "date": "2026-12-18",
     "title": "Croc Jaws and Pocket Bank",
