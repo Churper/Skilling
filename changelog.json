@@ -1,5 +1,13 @@
 [
   {
+    "version": "v2337",
+    "date": "2026-12-18",
+    "title": "Croc Jaws and Pocket Bank",
+    "entries": [
+      "Croc Jaws salvages faster. Fixed false “Bag full” messages after Pocket Banking."
+    ]
+  },
+  {
     "version": "v2336",
     "date": "2026-12-18",
     "title": "Panda HP and Stomp",
