@@ -1,0 +1,27 @@
+/* Shared by the standalone and in-game guides. Leave room for translated item names. */
+html:has(#tab-food.active){scroll-behavior:auto}
+#tab-food.active{animation:none}
+#tab-food .tier-strip{display:block;border:1px solid var(--border);border-radius:0;background:var(--bg-surface)}
+#tab-food .tier-item{flex-wrap:wrap;border:0;border-radius:0;transform:none}
+#tab-food .tier-item + .tier-item{border-top:1px solid var(--border)}
+#tab-food .tier-name{min-width:0;flex:1 1 9rem;overflow-wrap:anywhere}
+#tab-food .tier-detail{max-width:100%;align-items:baseline}
+#tab-food .tier-detail span{background:none;border-radius:0;padding:0;color:var(--ink-2);overflow-wrap:anywhere}
+#tab-food .tier-detail span.tag-red{color:#ff9e94}
+#tab-food .tier-detail span.tag-green{color:#82e6a4}
+#tab-food .tier-detail span.tag-blue{color:#7acaff}
+#tab-food .tier-detail span.tag-purple{color:#d6adff}
+#tab-food .tier-detail span.tag-gold{color:var(--gold)}
+#tab-food .tier-meta{white-space:normal;max-width:62%}
+#tab-food .tier-badge,#tab-food .tier-swatch,#tab-food .tip{border-radius:0}
+#tab-food .tip{display:block}
+#tab-food .food-grid{border-radius:0}
+#tab-food .food-name{overflow-wrap:anywhere}
+#tab-food .food-heal{white-space:normal;text-align:right;max-width:45%}
+#tab-food .food-nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin:0 0 14px}
+#tab-food .food-nav a{color:var(--accent);text-underline-offset:3px}
+#tab-food .food-nav a:hover{color:var(--ink-1)}
+@media(max-width:600px){
+  #tab-food .tier-meta{max-width:100%}
+  #tab-food .tier-detail{flex:1 1 100%}
+}

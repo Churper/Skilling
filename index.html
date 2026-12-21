@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2338">
+  <link rel="stylesheet" href="./style.css?v=2339">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
@@ -758,11 +758,14 @@
         <div id="ui-worn-quick-host" class="ui-worn-quick-host"></div>
         <div class="ui-worn-view" data-worn-view-panel="stats">
           <div class="ui-worn-pot-section">
-            <div class="ui-worn-pot-header">
-              <span class="ui-worn-stat">Atk: <b id="ui-worn-atk">0</b></span>
+            <div class="ui-worn-pot-header" tabindex="0" aria-describedby="ui-worn-attacks">
+              <span class="ui-worn-stat"><span id="ui-worn-style">Melee</span> Atk: <b id="ui-worn-atk">0</b></span>
               <span class="ui-worn-stat">Def: <b id="ui-worn-def">0</b></span>
             </div>
-            <div id="ui-worn-pot-summary" class="ui-worn-pot-summary"></div>
+            <div class="ui-worn-pot-summary">
+              <div id="ui-worn-attacks"></div>
+              <div id="ui-worn-pot-summary"></div>
+            </div>
           </div>
         </div>
         <div class="ui-worn-view" data-worn-view-panel="skins" hidden>
@@ -2031,6 +2034,6 @@
       <div id="changelog-body" class="changelog-body ui-scroll-thin" tabindex="0"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2338"></script>
+  <script type="module" src="./main.js?v=2339"></script>
 </body>
 </html>

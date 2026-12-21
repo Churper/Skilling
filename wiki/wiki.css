@@ -103,7 +103,7 @@
 .guide-article .sp-calc input[type=range]{width:100%}
 .guide-article .sp-calc-out{padding:14px 0;border-bottom:1px solid var(--line);color:var(--gold)}
 .guide-article .sp-stat{white-space:nowrap}
-@media(max-width:700px){.guide-article .guide-illustration{max-width:90px;margin-left:12px}.guide-article .wiki-table{min-width:480px}.guide-article .graph-tab{padding:9px}.guide-article .graph-canvas{height:230px}}
+@media(max-width:700px){.guide-article .guide-illustration{max-width:90px;margin-left:12px}.guide-article .wiki-table:has(tr > :nth-child(4)){min-width:480px}.guide-article .graph-tab{padding:9px}.guide-article .graph-canvas{height:230px}}
 
 /* Compact article portraits and unboxed property values. */
 .infobox-art{min-height:0;padding:8px 12px}.boss-art.portrait{width:160px;height:160px}.infobox .item-icon.portrait{width:112px;height:112px}

@@ -6,6 +6,7 @@
    URL format:
      #home
      #player?name=Burga5
+     #loot?name=Burga5&source=Snake%20Boss&view=missing
      #hiscores?skill=fishing&type=sapling&page=2
      #gainers?period=1w&skill=mining&type=all
      #records?skill=overall&type=all
@@ -39,15 +40,10 @@ const $host = document.getElementById("page-content");
 
 function parseHash() {
   const raw = (location.hash || "#home").slice(1);
-  const [route, query] = raw.split("?");
-  const params = {};
-  if (query) {
-    for (const kv of query.split("&")) {
-      const [k, v] = kv.split("=");
-      if (k) params[k] = decodeURIComponent(v || "");
-    }
-  }
-  return { route: route || "home", params };
+  const split = raw.indexOf("?");
+  const route = split < 0 ? raw : raw.slice(0, split);
+  const query = split < 0 ? "" : raw.slice(split + 1);
+  return { route: route || "home", params: Object.fromEntries(new URLSearchParams(query)) };
 }
 
 function route() {
@@ -55,11 +51,14 @@ function route() {
   mountHeader(name);
   mountFooter();
   const fn = ROUTES[name] || renderHome;
-  $host.innerHTML = `<div class="st-loading">Loading…</div>`;
-  /* Pages are async — let them clear the loading state when ready. */
-  Promise.resolve().then(() => fn($host, params)).catch(err => {
+  // Every navigation gets a separate render target. An older, slower
+  // request can only replace the contents of its detached page.
+  const page = document.createElement("div");
+  page.innerHTML = `<div class="st-loading">Loading…</div>`;
+  $host.replaceChildren(page);
+  Promise.resolve().then(() => fn(page, params)).catch(err => {
     console.warn("[slimetrics] route failed:", err);
-    $host.innerHTML = `<div class="st-error">Failed to render: ${escapeHtml(err?.message || err)}</div>`;
+    page.innerHTML = `<div class="st-error">Failed to render: ${escapeHtml(err?.message || err)}</div>`;
   });
   window.scrollTo(0, 0);
 }

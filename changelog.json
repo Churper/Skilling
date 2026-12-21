@@ -1,5 +1,29 @@
 [
   {
+    "version": "v2339",
+    "date": "2026-12-20",
+    "title": "Bee and Wizard remodels, banking and Loot Logs",
+    "entries": [
+      "New Bee model, smoother flight and clearer sting animations.",
+      "New Wizard model and animations.",
+      "Fixed Snake’s attack speed changing with FPS.",
+      "Party fixes for boss attacks and animations.",
+      "Arrows and spells keep their weapon bonus if you switch styles mid-flight.",
+      "Equip, bank or salvage gear as soon as you pick it up.",
+      "Fixed missed clicks after deposits and withdrawals.",
+      "Pocket Bank accepts back-to-back deposits.",
+      "Open Treasure Caskets in quick succession.",
+      "Potion clicks register sooner in the Bag and Bamboo Jug.",
+      "Fixed adding and removing Snail Cape imbues.",
+      "Added Loot Logs directly to player profiles on Slimetrics.",
+      "Added missing Indonesian translations and guide sections.",
+      "Corrected healing values and potion effects in all five guides.",
+      "Updated wiki item sources, recipes and drop rates.",
+      "Performance and memory improvements in crowded areas and boss fights.",
+      "Various menu and mobile layout fixes."
+    ]
+  },
+  {
     "version": "v2338",
     "date": "2026-12-18",
     "title": "Faster Gear Pickups",

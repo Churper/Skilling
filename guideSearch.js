@@ -101,12 +101,13 @@
         const card = element.closest(".card");
         if (card && !card.querySelector(atomicSelector)) return;
       }
-      const text = clean(element.textContent);
+      const cells = element.cells && Array.from(element.cells, cell => clean(cell.textContent));
+      const text = cells ? cells.join(" ") : clean(element.textContent);
       if (text.length < 3) return;
       let title = clean(element.querySelector(".faq-q,.boss-name,.mob-name,.svc-name,.food-name,.skill-name,.tier-name,h2,h3,strong")?.textContent);
       const table = element.closest(".guide-table");
       const tableContext = table ? clean(`${table.caption?.textContent || ""} ${table.tHead?.textContent || ""}`) : "";
-      if (table) title = Array.from(element.cells || []).map(cell => clean(cell.textContent)).find(cell => /\p{Letter}/u.test(cell)) || text;
+      if (table && cells) title = clean(element.querySelector("th[scope=row] > a:first-child")?.textContent) || cells.find(cell => /\p{Letter}/u.test(cell)) || text;
       if (!title) title = text.split(/[.!?。！？]/, 1)[0].slice(0, 90);
       entries.push({ element, tabName, section, title, text, search: normalize(`${section} ${tableContext} ${title} ${text}`) });
     });

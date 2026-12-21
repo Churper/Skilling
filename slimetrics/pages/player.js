@@ -1,4 +1,5 @@
 import { escapeHtml } from "../lib/nav.js";
+import { lootLink } from "./loot.js";
 import { api, bustCache } from "../lib/api.js";
 import { nf, nfSigned, nfShort, dateLabel, timeAgo } from "../lib/format.js";
 import { SKILLS, skillIcon, skillLabel, skillColor } from "../lib/skills.js";
@@ -6,18 +7,8 @@ import { xpToLevelForSkill, levelProgressForSkill } from "../lib/progression.js"
 import { PERIODS, SUPABASE_URL, accountMark, accountKind } from "../lib/config.js";
 import { lineChart, donutChart, heatmap } from "../lib/chart.js";
 
-let _state = {
-  name: null,
-  overview: null,
-  gains: {},
-  chart: { skill: "overall", period: "1w", data: null },
-  rankChart: null,
-  heat: null,
-  period: "1w",
-  focusSkill: "overall",
-};
-
 export async function renderPlayer($page, params = {}) {
+  $page.innerHTML = '<div class="st-loading">Loading profile…</div>';
   const NAME = (params.name || "").trim();
   if (!NAME) {
     $page.innerHTML = `
@@ -29,14 +20,14 @@ export async function renderPlayer($page, params = {}) {
     return;
   }
 
-  /* Reset state for new player. */
-  _state = {
-    name: NAME, overview: null, gains: {}, chart: { skill: "overall", period: "1w", data: null },
+  const _state = {
+    overview: null, gains: {}, chart: null,
     rankChart: null, heat: null, period: "1w", focusSkill: "overall",
   };
 
   try {
     const overview = await api.overview(NAME);
+    if (!$page.isConnected) return;
     if (!overview?.ok) {
       $page.innerHTML = `<main><div class="shell"><div class="st-error">Player not found: ${escapeHtml(NAME)}. <a href="#home">← Home</a></div></div></main>`;
       return;
@@ -48,40 +39,47 @@ export async function renderPlayer($page, params = {}) {
       overview._formerName = NAME;
     }
     _state.overview = overview;
-    /* allSettled: overview above already gated "player not found", so these
-       four only decorate the page. A single slow read (the edge cache answers
-       503 when Supabase is briefly slow) must not blank a player profile —
-       each renderer below already falls back on null ("Chart unavailable"). */
-    const [gains, chart, heat, rankChart] = (await Promise.allSettled([
-      api.gains(NAME, _state.period),
-      api.chart(NAME, _state.focusSkill, _state.period),
-      api.heatmap(NAME),
-      /* Rank chart always uses daily resolution — rank changes slowly so
-         hourly is overkill. Fixed period = 'all' shows the full history. */
-      api.chart(NAME, "overall", "all"),
-    ])).map(r => (r.status === "fulfilled" ? r.value : null));
-    _state.gains[_state.period] = gains;
-    _state.chart = { skill: _state.focusSkill, period: _state.period, data: chart };
-    _state.heat = heat;
-    _state.rankChart = rankChart;
-    paint($page);
+    // Keep the profile, Loot Log and Update Now available independently of
+    // chart latency. Never replace the portrait or buttons on filter changes.
+    $page.innerHTML = `<div class="shell">
+      ${renderHero(overview, _state)}
+      ${renderHighlights(overview)}
+      <div class="st-profile-panels"><div class="st-loading">Loading charts…</div></div>
+    </div>`;
+    const panels = $page.querySelector(".st-profile-panels");
+    let heat, rank;
+    let revision = 0;
+    async function loadPanels() {
+      const id = ++revision;
+      const { period, focusSkill } = _state;
+      panels.setAttribute("aria-busy", "true");
+      const results = await Promise.allSettled([
+        Object.hasOwn(_state.gains, period) ? _state.gains[period] : api.gains(NAME, period),
+        api.chart(NAME, focusSkill, period),
+        heat ??= api.heatmap(NAME),
+        rank ??= api.chart(NAME, "overall", "all"), // Daily resolution across all periods.
+      ]);
+      if (!$page.isConnected || id !== revision) return;
+      // One unavailable panel should not prevent the rest from rendering.
+      [_state.gains[period], _state.chart, _state.heat, _state.rankChart] =
+        results.map(r => r.status === "fulfilled" ? r.value : null);
+      paintPanels(panels, _state);
+      panels.removeAttribute("aria-busy");
+    }
+    wire($page, NAME, _state, loadPanels);
+    await loadPanels();
   } catch (e) {
     $page.innerHTML = `<main><div class="shell"><div class="st-error">Failed to load: ${escapeHtml(e.message || String(e))}</div></div></main>`;
   }
 }
 
-function paint($page) {
-  const o = _state.overview;
-  const NAME = _state.name;
-  $page.innerHTML = `
-    <div class="shell">
-      ${renderHero(o)}
-      ${renderHighlights(o)}
+function paintPanels(panels, _state) {
+  panels.innerHTML = `
       <div class="st-grid-3" style="margin-top:18px">
         <div class="st-card st-card-headless st-heat-card">
           <div class="st-card-body">
             <span class="st-heat-tag">past 60 days</span>
-            ${renderHeat()}
+            ${renderHeat(_state)}
           </div>
         </div>
         <div class="st-card">
@@ -89,25 +87,23 @@ function paint($page) {
             <div class="st-card-title">${escapeHtml(_state.focusSkill === "overall" ? "Overall XP" : skillLabel(_state.focusSkill) + " XP")}</div>
             <span class="muted right">${escapeHtml(periodLabel(_state.period))}</span>
           </div>
-          <div class="st-card-body">${renderChart()}</div>
+          <div class="st-card-body">${renderChart(_state)}</div>
         </div>
         <div class="st-card">
           <div class="st-card-head">
             <div class="st-card-title">Rank Over Time</div>
             <span class="muted right">past year</span>
           </div>
-          <div class="st-card-body">${renderRankChart()}</div>
+          <div class="st-card-body">${renderRankChart(_state)}</div>
         </div>
       </div>
       <div class="st-card st-card-headless" style="margin-top:18px">
-        ${renderSkillTable()}
+        ${renderSkillTable(_state)}
       </div>
-    </div>
   `;
-  wire($page, NAME);
 }
 
-function renderHero(o) {
+function renderHero(o, _state) {
   const totalLvl = o.total_level || 0;
   const rank = o.overall_rank || 0;
   /* Pick a stable color seed from the player name so avatars feel personal. */
@@ -126,13 +122,16 @@ function renderHero(o) {
     : null;
   const avatarInner = portraitUrl
     ? `<img class="st-hero-portrait" src="${portraitUrl}" alt="" loading="lazy"
-         onerror="this.onerror=null;this.style.display='none';var f=document.getElementById('st-hero-portrait-fb');if(f)f.style.display='block'">
-       <div id="st-hero-portrait-fb" style="display:none;width:100%;height:100%">${slimeAvatar(c1, c2, c3)}</div>`
+         onerror="this.onerror=null;this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='block'">
+       <div style="display:none;width:100%;height:100%">${slimeAvatar(c1, c2, c3)}</div>`
     : slimeAvatar(c1, c2, c3);
   return `
     <div class="st-hero">
-      <div class="st-seg st-hero-pills" id="st-period-pills">
-        ${PERIODS.map(p => `<button class="st-cell ${p.id === _state.period ? "is-active" : ""}" data-period="${p.id}"><span>${escapeHtml(p.label)}</span></button>`).join("")}
+      <div class="st-profile-tools">
+        <div class="st-seg" id="st-period-pills">
+          ${PERIODS.map(p => `<button class="st-cell ${p.id === _state.period ? "is-active" : ""}" data-period="${p.id}"><span>${escapeHtml(p.label)}</span></button>`).join("")}
+        </div>
+        ${o.loot_log === null ? "" : `<div class="st-seg"><a class="st-cell st-profile-loot" href="${lootLink({ name: o.name })}">Loot Log${o.loot_log ? ` <strong>${nf(o.loot_log.collected)}/${nf(o.loot_log.total)}</strong>` : ""}</a></div>`}
       </div>
       <div class="st-hero-avatar">
         ${avatarInner}
@@ -143,7 +142,7 @@ function renderHero(o) {
           ${rank > 0 ? `<div class="st-hero-rank-chip">#${nf(rank)}</div>` : ""}
         </div>
         ${o._formerName ? `<div class="st-hero-aka" style="font-size:11px;color:var(--ui-ink-3);margin-top:-2px">previously seen as <code>${escapeHtml(o._formerName)}</code></div>` : ""}
-        <div class="st-hero-sub">Total Level <strong>${nf(totalLvl)}</strong> · Total XP <strong>${nf(o.total_xp || 0)}</strong>${o.loot_log ? ` · <a href="#loot?name=${encodeURIComponent(o.name)}">Loot Log <strong>${nf(o.loot_log.collected)}/${nf(o.loot_log.total)}</strong></a>` : ""}${o.treasure_scrolls > 0 ? ` · <a href="#hiscores?skill=treasure_scrolls">Treasure Scrolls <strong>${nf(o.treasure_scrolls)}</strong></a>` : ""}</div>
+        <div class="st-hero-sub">Total Level <strong>${nf(totalLvl)}</strong> · Total XP <strong>${nf(o.total_xp || 0)}</strong>${o.treasure_scrolls > 0 ? ` · <a href="#hiscores?skill=treasure_scrolls">Treasure Scrolls <strong>${nf(o.treasure_scrolls)}</strong></a>` : ""}</div>
         <div class="st-hero-meta">
           <span>First tracked ${dateLabel(o.first_tracked)}</span>
           <span>Last checked ${timeAgo(o.last_snapshot)}</span>
@@ -194,7 +193,7 @@ function renderHighlights(o) {
       <div class="st-card-body">
         <div class="st-highlights">
           <div class="st-highlight-stats">
-            <div class="st-highlight-stat"><div class="big">#${nf(o.overall_rank || 0)}</div><div class="lbl">Overall ranking</div></div>
+            <div class="st-highlight-stat"><div class="big">${o.overall_rank > 0 ? "#" + nf(o.overall_rank) : "Unranked"}</div><div class="lbl">Overall ranking</div></div>
             <div class="st-highlight-stat"><div class="big">${nf(o.total_level || 0)}</div><div class="lbl">Total level</div></div>
             <div class="st-highlight-stat"><div class="big">${nf(o.data_points || 0)}</div><div class="lbl">Datapoints tracked</div></div>
           </div>
@@ -205,20 +204,7 @@ function renderHighlights(o) {
   `;
 }
 
-function renderTabs() {
-  return `
-    <div class="st-card" style="margin-top:18px">
-      <div class="st-card-head">
-        <div class="st-card-title">Time Period</div>
-        <div class="st-pills right" id="st-period-pills">
-          ${PERIODS.map(p => `<button class="st-pill ${p.id === _state.period ? "is-active" : ""}" data-period="${p.id}">${escapeHtml(p.label)}</button>`).join("")}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderSkillTable() {
+function renderSkillTable(_state) {
   const o = _state.overview;
   const gains = _state.gains[_state.period];
   const skillDelta = gains?.skill_delta || {};
@@ -260,8 +246,8 @@ function renderSkillTable() {
   </table>`;
 }
 
-function renderChart() {
-  const c = _state.chart.data;
+function renderChart(_state) {
+  const c = _state.chart;
   if (!c?.ok) return `<div class="st-empty">Chart unavailable.</div>`;
   const points = (c.points || []).map(p => ({ t: p.t, v: p.xp }));
   const color = _state.focusSkill === "overall" ? "#50e878" : skillColor(_state.focusSkill);
@@ -270,7 +256,7 @@ function renderChart() {
   return lineChart(points, { color, width: 380, height: 220 });
 }
 
-function renderRankChart() {
+function renderRankChart(_state) {
   const c = _state.rankChart;
   if (!c?.ok) return `<div class="st-empty">Rank history unavailable.</div>`;
   const _RANK_W = 380, _RANK_H = 220;
@@ -303,7 +289,7 @@ function renderRankChart() {
   return svg;
 }
 
-function renderHeat() {
+function renderHeat(_state) {
   const h = _state.heat;
   if (!h?.ok) return `<div class="st-empty">Heatmap unavailable.</div>`;
   /* Rectangular cells (wider than tall) push the SVG aspect to ~1.6:1 so
@@ -314,32 +300,19 @@ function renderHeat() {
 
 function periodLabel(id) { return PERIODS.find(p => p.id === id)?.label || id; }
 
-function wire($page, NAME) {
-  $page.querySelectorAll("#st-period-pills .st-cell").forEach(b => {
-    b.addEventListener("click", async () => {
-      const p = b.dataset.period;
-      if (!p || p === _state.period) return;
-      _state.period = p;
-      if (!_state.gains[p]) {
-        b.disabled = true;
-        const [g, c] = await Promise.all([api.gains(NAME, p), api.chart(NAME, _state.focusSkill, p)]);
-        _state.gains[p] = g;
-        _state.chart = { skill: _state.focusSkill, period: p, data: c };
-        b.disabled = false;
-      } else {
-        _state.chart = { ..._state.chart, period: p, data: await api.chart(NAME, _state.focusSkill, p) };
-      }
-      paint($page);
-    });
-  });
-  $page.querySelectorAll("[data-skill]").forEach(row => {
-    row.addEventListener("click", async () => {
-      const sk = row.dataset.skill;
-      if (sk === _state.focusSkill) return;
-      _state.focusSkill = sk;
-      _state.chart = { skill: sk, period: _state.period, data: await api.chart(NAME, sk, _state.period) };
-      paint($page);
-    });
+function wire($page, NAME, _state, loadPanels) {
+  $page.addEventListener("click", event => {
+    const control = event.target.closest("#st-period-pills [data-period], tr[data-skill]");
+    if (!control) return;
+    const {period, skill} = control.dataset;
+    if (period && period !== _state.period) {
+      _state.period = period;
+      for (const b of $page.querySelectorAll("#st-period-pills [data-period]"))
+        b.classList.toggle("is-active", b === control);
+    } else if (skill && skill !== _state.focusSkill) {
+      _state.focusSkill = skill;
+    } else return;
+    loadPanels();
   });
   const btn = $page.querySelector("#st-update");
   if (btn) btn.addEventListener("click", async () => {
@@ -348,7 +321,7 @@ function wire($page, NAME) {
     if (r?.ok && r.snapshotted) {
       btn.textContent = "Snapshot taken - reloading";
       bustCache();
-      setTimeout(() => location.reload(), 600);
+      setTimeout(() => { if ($page.isConnected) location.reload(); }, 600);
     } else if (r?.ok && r.throttled_secs) {
       btn.textContent = `Wait ${r.throttled_secs}s…`;
       setTimeout(() => { btn.textContent = "Update Now"; btn.disabled = false; }, Math.max(2000, r.throttled_secs * 1000));
