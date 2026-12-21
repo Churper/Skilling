@@ -1,6 +1,6 @@
 /* Slimetrics API — thin wrappers over Supabase RPCs.
    Uses fetch directly; no @supabase/supabase-js needed (saves ~50KB).
-   All RPCs are unauthenticated reads, so we only need URL + anon key. */
+   Viewing a profile or log uses public reads. Update Now is an explicit write. */
 
 import { RPC_ORIGIN, SUPABASE_ANON_KEY } from "./config.js";
 
@@ -22,6 +22,16 @@ const HEADERS = {
 const _cache = new Map();   // key → { ts, data, expiry }
 const _inflight = new Map();
 const _SS_PREFIX = "st:rpc:";
+const LOOT_RPC = "slimetrics_player_loot";
+const OVERVIEW_RPC = "slimetrics_player_overview";
+const LOOT_TTL = 120_000;
+// The server resolves player names case-insensitively. Keep each spelling
+// on the same cache entry without changing the name sent to the server.
+function cacheKey(name, args) {
+  const keyed = name === LOOT_RPC || name === OVERVIEW_RPC
+    ? {p_name:args.p_name.toLowerCase()} : args;
+  return name + "|" + JSON.stringify(keyed);
+}
 
 function _ssGet(key) {
   try {
@@ -44,7 +54,7 @@ function _ssSet(key, ent) {
    the database cloud_save uses. See audits/HANDOFF_SLIMETRICS_RECENT_BOSSES_503_2026_08_01.md
    §5.1 before re-adding one. */
 async function rpc(name, args = {}, { ttlMs = 60_000 } = {}) {
-  const key = name + "|" + JSON.stringify(args);
+  const key = cacheKey(name, args);
   const now = Date.now();
   let hit = _cache.get(key);
   if ((!hit || hit.expiry <= now) && ttlMs > 0) {
@@ -67,6 +77,11 @@ async function rpc(name, args = {}, { ttlMs = 60_000 } = {}) {
       if (!res.ok) throw new Error(`${name} ${res.status} [${res.headers.get("x-edge-cache") || "?"}]`);
       const data = await res.json();
       if (ttlMs > 0) {
+        // An exclusion can arrive while this older public log is in flight.
+        const latest = name === LOOT_RPC && _cache.get(key);
+        if (latest?.withheld && latest.expiry > Date.now()) return latest.data;
+        if (name === OVERVIEW_RPC && data?.ok && data.loot_log !== undefined)
+          syncLootVisibility(args, data.loot_log, now);
         const ent = { ts: now, data, expiry: now + ttlMs };
         _cache.set(key, ent);
         _ssSet(key, ent);
@@ -90,13 +105,28 @@ export function bustCache() {
   } catch {}
 }
 
+// The overview can be fresher than the two-minute log cache. An explicit
+// null replaces a previously public reply in memory and on same-tab reload.
+// Older overviews missing this field say nothing about visibility.
+function syncLootVisibility(args, summary, ts) {
+  const key = cacheKey(LOOT_RPC, args);
+  if (summary === null) {
+    const entry = {ts, expiry:ts + LOOT_TTL, data:{ok:false}, withheld:true};
+    _cache.set(key, entry);
+    _ssSet(key, entry);
+  } else if ((_cache.get(key) || _ssGet(key))?.withheld) {
+    _cache.delete(key);
+    try { sessionStorage.removeItem(_SS_PREFIX + key); } catch {}
+  }
+}
+
 export const api = {
   home:         ()                                   => rpc("slimetrics_home", {}, { ttlMs: 180_000 }),
   search:       (q, limit = 12)                      => rpc("slimetrics_player_search", { p_query: q, p_limit: limit }, { ttlMs: 15_000 }),
   lootScores: (source, type, offset, limit) => rpc("slimetrics_loot_hiscores",
     { p_source: source || null, p_type: type, p_offset: offset, p_limit: limit }, { ttlMs: 300_000 }),
-  playerLoot: name => rpc("slimetrics_player_loot", { p_name: name }, { ttlMs: 120_000 }),
-  overview:     (name)                               => rpc("slimetrics_player_overview", { p_name: name }, { ttlMs: 30_000 }),
+  playerLoot: name => rpc(LOOT_RPC, { p_name: name }, { ttlMs: LOOT_TTL }),
+  overview: name => rpc(OVERVIEW_RPC, { p_name: name }, { ttlMs: 30_000 }),
   gains:        (name, period)                       => rpc("slimetrics_player_gains", { p_name: name, p_period: period }, { ttlMs: 30_000 }),
   chart:        (name, skill, period)                => rpc("slimetrics_player_chart", { p_name: name, p_skill: skill, p_period: period }, { ttlMs: 60_000 }),
   heatmap:      (name)                               => rpc("slimetrics_player_heatmap", { p_name: name }, { ttlMs: 60_000 }),

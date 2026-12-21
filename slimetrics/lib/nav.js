@@ -57,7 +57,14 @@ function _wireSearch() {
   if (!input || !results) return;
   let activeIdx = -1;
   let items = [];
-  function close() { results.hidden = true; activeIdx = -1; }
+  let searchId = 0;
+  function close() {
+    clearTimeout(_searchDebounce);
+    searchId++;
+    results.hidden = true;
+    activeIdx = -1;
+    items = [];
+  }
   function go(name) {
     if (!name) return;
     location.hash = `#player?name=${encodeURIComponent(name)}`;
@@ -74,16 +81,18 @@ function _wireSearch() {
   }
   input.addEventListener("input", () => {
     const q = input.value.trim();
-    clearTimeout(_searchDebounce);
-    if (q.length < 1) { close(); return; }
+    close();
+    if (!q) return;
+    const id = searchId;
     _searchDebounce = setTimeout(async () => {
+      if (!input.isConnected) return;
       const rows = await api.search(q, 8).catch(() => []);
-      render(rows);
+      if (id === searchId && input === document.activeElement) render(rows);
     }, 150);
   });
   input.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { close(); input.blur(); return; }
-    if (!items.length) {
+    if (results.hidden || !items.length) {
       if (e.key === "Enter" && input.value.trim()) go(input.value.trim());
       return;
     }

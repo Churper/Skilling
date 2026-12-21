@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SlimeVille Wiki & Guide - Skills, Bosses, Equipment, Recipes</title>
-<meta name="description" content="SlimeVille game guide. All 13 skills, XP tables, boss strategies, equipment tiers, cooking recipes, SlimePower, trading, housing, and more.">
+<meta name="description" content="SlimeVille game guide. All 14 skills, XP tables, boss strategies, equipment tiers, cooking recipes, SlimePower, trading, housing, and more.">
 <meta name="guide-version" content="2026-10-02 guide refresh">
 <link rel="canonical" href="https://slimeville.online/guide.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
   --radius-sm:6px;
 }
 html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--border-glow) transparent}
-/* Themed scrollbars — the guide renders inside an in-game iframe, so the OS
+/* Themed scrollbars - the guide renders inside an in-game iframe, so the OS
    default bar read as a raw browser window bolted into the UI. */
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -69,6 +69,9 @@ body.embedded{background:var(--bg-deep)}
   font-family:var(--font-display);font-size:20px;font-weight:700;
   color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin:0;
 }
+.guide-wiki-title{color:inherit;text-decoration:none}
+.guide-wiki-title:hover,.guide-wiki-title:focus-visible{text-decoration:underline}
+@media(max-width:480px){.wiki-header h1{font-size:15px;letter-spacing:.5px}}
 .wiki-header h1 span{color:var(--ink-3);font-weight:400;font-size:13px;margin-left:8px;letter-spacing:2px}
 
 /* ═══════════════ TABS ═══════════════ */
@@ -85,7 +88,7 @@ body.embedded{background:var(--bg-deep)}
   font-family:var(--font-body);
   background:transparent;border:none;border-bottom:3px solid transparent;
   padding:10px 18px 8px;color:var(--ink-3);font-size:.88rem;font-weight:500;
-  cursor:pointer;transition:all .2s;white-space:nowrap;
+  cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap;
   position:relative;
 }
 .tab-btn:hover{color:var(--ink-2)}
@@ -97,6 +100,12 @@ body.embedded{background:var(--bg-deep)}
 /* ═══════════════ CONTENT ═══════════════ */
 .tab-content{display:none;max-width:820px;margin:0 auto;padding:24px 16px 60px}
 .tab-content.active{display:block}
+#tab-islands :is(.card,.sec-icon,.tier-strip,.tier-swatch){border-radius:0}
+#sec-sailing-tasks + .card .tier-swatch{width:10px;height:10px;border:0;box-shadow:none}
+@media(max-width:600px){
+  #sec-sailing-tasks + .card .tier-item{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 10px}
+  #sec-sailing-tasks + .card .tier-meta{grid-column:2;white-space:normal}
+}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 /* ═══════════════ SECTION HEADER ═══════════════ */
@@ -357,7 +366,7 @@ body.embedded{background:var(--bg-deep)}
 .food-icon img{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle}
 .food-name{font-weight:500;font-size:.82rem;color:var(--ink-1);flex:1}
 .food-heal{
-  font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap;
+  font-size:.78rem;font-weight:700;color:var(--accent);
   padding:2px 0;font-variant-numeric:tabular-nums;
 }
 
@@ -558,12 +567,13 @@ table.star-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:.
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<link href="guideFood.css" rel="stylesheet">
 </head>
 <body>
 
 <!-- ═══ HEADER ═══ -->
 <div class="wiki-header">
-  <h1>SlimeVille<span>Wiki</span></h1>
+  <h1><a href="wiki/index.html" class="guide-wiki-title">Slimeville Wiki <span aria-hidden="true">↗</span></a></h1>
   <a href="https://discord.gg/4up2AueW3f" target="_blank" title="Discord" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#7289da;text-decoration:none;opacity:0.7;transition:opacity 0.15s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'"><svg width="22" height="17" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0045.4.2a.2.2 0 00-.2.1 40.8 40.8 0 00-1.8 3.7 54 54 0 00-16.2 0A37.4 37.4 0 0025.4.3a.2.2 0 00-.2-.1A58.4 58.4 0 0010.5 4.9a.2.2 0 00-.1.1C1.5 18.7-.9 32.2.3 45.5v.2a58.9 58.9 0 0017.7 9 .2.2 0 00.3-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.8 38.8 0 01-5.5-2.7.2.2 0 01 0-.4l1.1-.9a.2.2 0 01.2 0 42 42 0 0035.6 0 .2.2 0 01.2 0l1.1.9a.2.2 0 010 .4 36.4 36.4 0 01-5.5 2.7.2.2 0 00-.1.3 47.2 47.2 0 003.6 5.9.2.2 0 00.3.1A58.7 58.7 0 0070.4 45.7v-.2c1.4-15-2.3-28-9.8-39.6a.2.2 0 00-.1-.1zM23.7 37.3c-3.4 0-6.3-3.2-6.3-7s2.8-7 6.3-7 6.4 3.1 6.3 7-2.8 7-6.3 7zm23.2 0c-3.4 0-6.3-3.2-6.3-7s2.8-7 6.3-7 6.4 3.1 6.3 7-2.8 7-6.3 7z"/></svg></a>
   <a href="./" target="_top" id="guide-play-btn" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);padding:6px 16px;background:#4a9fd4;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;font-family:'Nunito',sans-serif;">Play</a>
   <script>if(window.self!==window.top)document.getElementById('guide-play-btn').style.display='none';</script>
@@ -954,15 +964,15 @@ table.star-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:.
   <div class="tip"><p>Gathering and tools: Level 1500 · 3.1x · 8,000,000,000c. Equipment: Level 1500 · 372 ATK · 107 DEF.</p><p>Cloud Puffer: Dedicated PvP cave fishing only; level-600+ fish never appear at ordinary spots.</p></div>
   <h3>Farming: Free seeds</h3>
   <div class="tier-strip"><div class="tier-item"><span class="tier-name">Plasma Pickle</span><div class="tier-detail"><span>Level 1250</span><span>130 / 65 min (base / Rich+ compost)</span><span>165,000 XP</span><span>Yield 47–61</span><span>Compost 125</span></div></div><div class="tier-item"><span class="tier-name">Puff Peach</span><div class="tier-detail"><span>Level 1500</span><span>140 / 70 min (base / Rich+ compost)</span><span>210,000 XP</span><span>Yield 49–63</span><span>Compost 150</span></div></div><div class="tier-item"><span class="tier-name">Fusion Fig</span><div class="tier-detail"><span>Level 1750</span><span>145 / 72.5 min (base / Rich+ compost)</span><span>255,000 XP</span><span>Yield 51–65</span><span>Compost 175</span></div></div><div class="tier-item"><span class="tier-name">Antimatter Acorn</span><div class="tier-detail"><span>Level 2000</span><span>150 / 75 min (base / Rich+ compost)</span><span>300,000 XP</span><span>Yield 53–67</span><span>Compost 200</span></div></div></div>
-  <h3>Healing</h3><div class="tier-strip"><div class="tier-item"><span class="tier-name">Cloudberry</span><span>776 HP</span></div><div class="tier-item"><span class="tier-name">Cloudberry Bowl</span><span>2,280 HP</span></div><div class="tier-item"><span class="tier-name">Cloud Pear</span><span>3,760 HP</span></div><div class="tier-item"><span class="tier-name">Cloud Pear Jelly</span><span>8,670 HP</span></div><div class="tier-item"><span class="tier-name">Cooked Cloud Puffer</span><span>4,440 HP</span></div><div class="tier-item"><span class="tier-name">Plasma Pickle</span><span>640 HP</span></div><div class="tier-item"><span class="tier-name">Puff Peach</span><span>800 HP</span></div></div>
+  <h3>Healing</h3><div class="tier-strip"><div class="tier-item"><span class="tier-name">Cloudberry</span><span>76 HP</span></div><div class="tier-item"><span class="tier-name">Cloudberry Bowl</span><span>222 HP</span></div><div class="tier-item"><span class="tier-name">Cloud Pear</span><span>302 HP</span></div><div class="tier-item"><span class="tier-name">Cloud Pear Jelly</span><span>1,890 HP</span></div><div class="tier-item"><span class="tier-name">Cooked Cloud Puffer</span><span>529 HP</span></div><div class="tier-item"><span class="tier-name">Plasma Pickle</span><span>252 HP</span></div><div class="tier-item"><span class="tier-name">Puff Peach</span><span>302 HP</span></div></div>
 <div class="sec-head"><div class="sec-icon purple">✦</div><div><h2>Fusion</h2></div></div>
   <div class="tip"><p>Gathering and tools: Level 1750 · 3.2x · 12,000,000,000c. Equipment: Level 1750 · 387 ATK · 128 DEF.</p><p>Fusion Squid: Dedicated PvP cave fishing only; level-600+ fish never appear at ordinary spots.</p></div>
   <div class="tier-strip"><div class="tier-item"><span class="tier-name">Fusion Wood</span><span>54,000c</span></div><div class="tier-item"><span class="tier-name">Fusionstone</span><span>53,000c</span></div><div class="tier-item"><span class="tier-name">Fusion Berry</span><span>40c</span></div><div class="tier-item"><span class="tier-name">Fusion Squid</span><span>54,000c</span></div></div>
-  <h3>Healing</h3><div class="tier-strip"><div class="tier-item"><span class="tier-name">Fusion Berry</span><span>896 HP</span></div><div class="tier-item"><span class="tier-name">Fusion Berry Bowl</span><span>2,640 HP</span></div><div class="tier-item"><span class="tier-name">Fusion Fuji</span><span>4,980 HP</span></div><div class="tier-item"><span class="tier-name">Fusion Fuji Jelly</span><span>13,100 HP</span></div><div class="tier-item"><span class="tier-name">Cooked Fusion Squid</span><span>6,600 HP</span></div></div>
+  <h3>Healing</h3><div class="tier-strip"><div class="tier-item"><span class="tier-name">Fusion Berry</span><span>88 HP</span></div><div class="tier-item"><span class="tier-name">Fusion Berry Bowl</span><span>272 HP</span></div><div class="tier-item"><span class="tier-name">Fusion Fuji</span><span>352 HP</span></div><div class="tier-item"><span class="tier-name">Fusion Fuji Jelly</span><span>2,265 HP</span></div><div class="tier-item"><span class="tier-name">Cooked Fusion Squid</span><span>616 HP</span></div></div>
 <div class="sec-head"><div class="sec-icon purple">✦</div><div><h2>Antimatter</h2></div></div>
   <div class="tip"><p>Gathering and tools: Level 2000 · 3.3x · 16,000,000,000c. Equipment: Level 2000 · 402 ATK · 154 DEF.</p><p>Antimatter Turtle: Dedicated PvP cave fishing only; level-600+ fish never appear at ordinary spots.</p></div>
   <div class="tier-strip"><div class="tier-item"><span class="tier-name">Antimatter Wood</span><span>70,000c</span></div><div class="tier-item"><span class="tier-name">Antimatter</span><span>69,000c</span></div><div class="tier-item"><span class="tier-name">Antimatter Berry</span><span>45c</span></div><div class="tier-item"><span class="tier-name">Antimatter Turtle</span><span>70,000c</span></div></div>
-  <h3>Healing</h3><div class="tier-strip"><div class="tier-item"><span class="tier-name">Antimatter Berry</span><span>1,036 HP</span></div><div class="tier-item"><span class="tier-name">Antimatter Berry Bowl</span><span>3,060 HP</span></div><div class="tier-item"><span class="tier-name">Antimatter Apricot</span><span>6,600 HP</span></div><div class="tier-item"><span class="tier-name">Antimatter Apricot Jelly</span><span>19,800 HP</span></div><div class="tier-item"><span class="tier-name">Cooked Antimatter Turtle</span><span>9,800 HP</span></div></div>
+  <h3>Healing</h3><div class="tier-strip"><div class="tier-item"><span class="tier-name">Antimatter Berry</span><span>101 HP</span></div><div class="tier-item"><span class="tier-name">Antimatter Berry Bowl</span><span>322 HP</span></div><div class="tier-item"><span class="tier-name">Antimatter Apricot</span><span>402 HP</span></div><div class="tier-item"><span class="tier-name">Antimatter Apricot Jelly</span><span>2,640 HP</span></div><div class="tier-item"><span class="tier-name">Cooked Antimatter Turtle</span><span>704 HP</span></div></div>
 <!-- AUTOGEN:cloud-tier END -->
 </div>
 
@@ -982,9 +992,10 @@ table.star-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:.
   <div class="sec-head"><div class="sec-icon" style="background:rgba(255,200,80,.1);border-color:rgba(255,200,80,.2)">&#x1F4D0;</div><div><h2>Combat Formulas</h2><p>How damage and speed actually work</p></div></div>
   <div class="card">
     <p style="margin-top:0"><strong style="color:#ffc870">Damage you deal:</strong> <code>random(1 .. 15 + floor(ATK &times; 0.5) + floor(styleLevel &times; 1.5))</code>, then prayers, potions, overload/comet buffs, arrows or spellstones, Prismatic, Damage, Boss Damage, and crits multiply it. Displayed hits use the combat number scale, so raw formula values are larger than the on-screen splats.</p>
-    <p><strong style="color:#7af0ff">Damage you take:</strong> <code>max(1, incoming &minus; DEF)</code>. <strong>DEF is flat damage resistance now</strong> - each armor piece subtracts its DEF value directly from incoming hits (Tin 1, Copper 2, ..., Celestial 12, up to Astral 30). No hidden percentage scaling. Stars on armor add a bit more DR. Some boss attacks have armor pen and only count 30&ndash;50% of your DR.</p>
+  <!-- AUTOGEN:armor-formula START -->
+  <p><strong style="color:#7af0ff">Armour reduction</strong> <code>DEF ÷ (DEF + 4 × attacker level)</code>. Armour blocks up to 60% of a hit. Use the boss’s ATT for its attack level. True damage bypasses armour.</p>
+  <!-- AUTOGEN:armor-formula END -->
     <p><strong style="color:#ffc870">Attack speed:</strong> baked into the weapon tier - <strong>+10% per tier</strong> for the matching style. Base intervals are Melee 1.10s, Bow 1.30s, and Mage 1.50s before tier speed. Astral weapons divide that by 2.50x, then Swiftness, Comet Shower, and <strong>Tempo</strong> apply on top. Final repeat delay floors at 0.12s.</p>
-    <p style="margin-top:8px;font-size:12px;color:#9bb">TL;DR: levels and gear tier are now the primary DPS scalers. Stars and potentials are flavor on top, not the difference between &ldquo;0 dmg&rdquo; and &ldquo;turbo god.&rdquo;</p>
   </div>
 
   <div class="sec-head" id="sec-combat"><div class="sec-icon red">&#x1F5E1;&#xFE0F;</div><div><h2>Combat Styles</h2></div></div>
@@ -1068,19 +1079,28 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
   </div>
   <!-- AUTOGEN:bosses END -->
 
-    <div class="warn">Dragon fire breath <strong>ignores armor</strong>. Bring lots of food!</div>
+    <div class="warn">Leave the Dragon’s fire breath and burning ground. Staying in the flames can set you on fire.</div>
   <div class="sec-head" id="sec-kraken"><div class="sec-icon">🦑</div><div><h2>Kraken encounter</h2><p>An ocean event fought from your boat</p></div></div>
   <div class="card">
     <ol class="guide-steps">
-      <li><strong>Summon at the Sacrificial Pool on the mainland.</strong> The offering needs 3 Ocean Bait, 2 Pearls, 6 accepted gems and 30 frenzy points. The pool shows accepted items and what you have. Frenzy drops use their washer-charge values; Kraken fish count triple here.</li>
-      <li><strong>Follow the event alert and sail out.</strong> Prepare a boat, food and combat supplies before the Kraken surfaces. This is a summoned ocean event with a shared timer, separate from Summon Bell bosses.</li>
-      <li><strong>Break all four tentacles, then attack the exposed head.</strong> Your tentacle and head progress is personal: other players cannot complete your fight for you. Keep landing attacks while steering out of marked attacks and ink hazards.</li>
-      <li><strong>Finish the head before the event ends.</strong> Rewards are awarded for your completed kill; being nearby or only damaging a tentacle does not earn completion loot. Finishing your fight leaves the event available to other players until its timer ends.</li>
+      <li><strong>Use the mainland Sacrificial Pool.</strong> Bring 3 Ocean Bait, 2 Pearls, 6 accepted gems and 30 frenzy points. Each frenzy item gives its washer charge value. Kraken fish count triple.</li>
+      <li><strong>Sail to the event marker.</strong> The timer is shared. Summon Bells cannot start this event.</li>
+      <li><strong>Break all four tentacles and defeat the head before time runs out.</strong> Steer clear of ink and marked attacks. Each player fights their own tentacles and head.</li>
     </ol>
   </div>
 
-  <div class="tip">Bring <strong>10+ food</strong>, buff potions, and your best gear. Bosses can be fought in a party!</div>
-  <div class="tip">&#x1F4A1; <strong>Luck stat</strong> from Washing Machine increases equipment and potion drop chances!</div>
+  <p>Defeating the head earns one set of rewards. Each rare item rolls separately. Luck and Fortune do not affect these rolls.</p>
+  <!-- AUTOGEN:kraken-rewards START -->
+  <div class="guide-table-wrap" tabindex="0" role="region" aria-label="Kraken rewards"><table class="guide-table"><caption>Kraken rewards</caption><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Chance</th></tr></thead><tbody>
+    <tr><th scope="row"><a href="wiki/items/coal.html">Coal</a></th><td>1,000–6,000</td><td>Always</td></tr>
+    <tr><th scope="row"><a href="wiki/items/dolphin-gift.html">Dolphin Gift</a> + <a href="wiki/items/whale-gift.html">Whale Gift</a></th><td>10–20 total, split at random</td><td>Always</td></tr>
+    <tr><th scope="row"><a href="wiki/items/pirate-bandana.html">Pirate Bandana</a></th><td>1</td><td>1 / 20</td></tr>
+    <tr><th scope="row"><a href="wiki/items/kraken-eyepatch.html">Kraken Eyepatch</a></th><td>1</td><td>1 / 30</td></tr>
+    <tr><th scope="row"><a href="wiki/items/kraken-paintbrush.html">Kraken Paintbrush</a></th><td>1</td><td>1 / 35</td></tr>
+    <tr><th scope="row"><a href="wiki/items/krakens-tentacle.html">Kraken's Tentacle</a></th><td>1</td><td>1 / 40</td></tr>
+    <tr><th scope="row"><a href="wiki/items/kraken-crown.html">Kraken Crown</a></th><td>1</td><td>1 / 50</td></tr>
+  </tbody></table></div>
+  <!-- AUTOGEN:kraken-rewards END -->
 
   <!-- CAVE DENS -->
   <div class="sec-head"><div class="sec-icon red">&#x1F409;</div><div><h2>Cave Dragon Dens</h2><p>Endgame cave bosses &amp; mini-bosses - massive HP, unique hides</p></div></div>
@@ -1111,8 +1131,10 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     </div>
   </div>
 
-  <div class="sec-head"><div class="sec-icon purple">&#x2728;</div><div><h2>Equipment Tiers</h2><p>25 tiers from Tin to Antimatter • base sword ATK and body DEF</p></div></div>
-  <div class="tip">DEF is now <strong>flat damage reduction</strong> - each armor piece subtracts its DEF directly from incoming damage (min 1). No percentage scaling. Easier to balance, easier to reason about.</div>
+  <div class="sec-head"><div class="sec-icon purple">&#x2728;</div><div><h2>Equipment Tiers</h2><p>29 tiers from Tin to Holo • base sword ATK and body DEF</p></div></div>
+  <!-- AUTOGEN:armor-example START -->
+  <div class="tip">Against a level 100 attacker, 100 DEF reduces a hit of 100 to 80 before other modifiers. Some slimes ignore half your DEF.</div>
+  <!-- AUTOGEN:armor-example END -->
 
   <!-- AUTOGEN:equipment-tiers START -->
   <div class="tier-strip" data-equip-tiers>
@@ -1321,11 +1343,11 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
 <!-- ═══ FOOD ═════════════════════════════ -->
 <!-- ═══════════════════════════════════════ -->
 <div class="tab-content" id="tab-food">
-
+<nav class="food-nav"><a href="#sec-cooking">Cooking</a><a href="#sec-bonfire">Bonfire</a><a href="#sec-healing-food">Food healing</a><a href="#sec-potions">Potions</a></nav>
   <div class="card illust-card">
     <div class="illust" style="background:linear-gradient(135deg,rgba(255,180,80,.1),rgba(255,107,107,.06))">&#x1F373;</div>
     <div>
-      <p>Use a <strong>Campfire</strong> with raw food in your bag. Costs <strong>3 logs</strong> per cook. Burn chance decreases with cooking level. Click food in your bag to eat and restore HP.</p>
+      <p>Building a Campfire takes 3 logs. The list shows the base burn chance for each raw food. At Cooking level 29, all raw food has a 5% burn chance on a Campfire. At level 88, nothing burns on a Bonfire.</p>
     </div>
   </div>
 
@@ -1351,35 +1373,35 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Anglerfish → Cooked Anglerfish</span><div class="tier-detail"><span>1,650 xp</span><span>5% burn</span><span class="tag tag-purple">98 HP</span></div></div>
     <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Humphead → Cooked Humphead</span><div class="tier-detail"><span>2,000 xp</span><span>4% burn</span><span class="tag tag-purple">112 HP</span></div></div>
     <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Mandarin Fish → Cooked Mandarin Fish</span><div class="tier-detail"><span>2,500 xp</span><span>3% burn</span><span class="tag tag-purple">126 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Oarfish → Cooked Oarfish</span><div class="tier-detail"><span>2,750 xp</span><span>4% burn</span><span class="tag tag-purple">117 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Koi → Cooked Koi</span><div class="tier-detail"><span>3,200 xp</span><span>3% burn</span><span class="tag tag-purple">144 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Gulper Eel → Cooked Gulper Eel</span><div class="tier-detail"><span>3,450 xp</span><span>3% burn</span><span class="tag tag-purple">135 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Oarfish → Cooked Oarfish</span><div class="tier-detail"><span>2,750 xp</span><span>3.5% burn</span><span class="tag tag-purple">117 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Koi → Cooked Koi</span><div class="tier-detail"><span>3,200 xp</span><span>2.5% burn</span><span class="tag tag-purple">144 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Gulper Eel → Cooked Gulper Eel</span><div class="tier-detail"><span>3,450 xp</span><span>2.8% burn</span><span class="tag tag-purple">135 HP</span></div></div>
     <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Betta → Cooked Betta</span><div class="tier-detail"><span>4,000 xp</span><span>2% burn</span><span class="tag tag-purple">161 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Anglerking → Cooked Anglerking</span><div class="tier-detail"><span>4,200 xp</span><span>2% burn</span><span class="tag tag-purple">152 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Parrot Fish → Cooked Parrot Fish</span><div class="tier-detail"><span>4,800 xp</span><span>2% burn</span><span class="tag tag-purple">170 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Prime Cut → Seared Prime Cut</span><div class="tier-detail"><span>5,000 xp</span><span>1% burn</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Anglerking → Cooked Anglerking</span><div class="tier-detail"><span>4,200 xp</span><span>2.2% burn</span><span class="tag tag-purple">152 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Parrot Fish → Cooked Parrot Fish</span><div class="tier-detail"><span>4,800 xp</span><span>1.5% burn</span><span class="tag tag-purple">170 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Prime Cut → Seared Prime Cut</span><div class="tier-detail"><span>5,000 xp</span><span>1% burn</span><span class="tag tag-green">15% max HP</span></div></div>
     <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Bluefish → Cooked Bluefish</span><div class="tier-detail"><span>5,600 xp</span><span>1% burn</span><span class="tag tag-purple">179 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Trophy Cowfish → Cowfish Delicacy</span><div class="tier-detail"><span>6,000 xp</span><span>1% burn</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Ribeye → Cooked Ribeye</span><div class="tier-detail"><span>6,500 xp</span><span>1% burn</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Tenderloin → Cooked Tenderloin</span><div class="tier-detail"><span>8,000 xp</span><span>1% burn</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Storm Shark → Cooked Storm Shark</span><div class="tier-detail"><span>60,000 xp</span><span>1% burn</span><span class="tag tag-purple">214 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Kelp Dragon → Cooked Kelp Dragon</span><div class="tier-detail"><span>72,000 xp</span><span>1% burn</span><span class="tag tag-purple">248 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Sludge Blob → Cooked Sludge Blob</span><div class="tier-detail"><span>85,000 xp</span><span>1% burn</span><span class="tag tag-gold">284 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Prism Sailfish → Cooked Prism Sailfish</span><div class="tier-detail"><span>98,000 xp</span><span>1% burn</span><span class="tag tag-gold">319 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Infinity Whale → Cooked Infinity Whale</span><div class="tier-detail"><span>116,000 xp</span><span>1% burn</span><span class="tag tag-gold">354 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Plasma Eel → Cooked Plasma Eel</span><div class="tier-detail"><span>175,500 xp</span><span>0% burn</span><span class="tag tag-gold">441 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Cloud Puffer → Cooked Cloud Puffer</span><div class="tier-detail"><span>217,800 xp</span><span>0% burn</span><span class="tag tag-gold">529 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Fusion Squid → Cooked Fusion Squid</span><div class="tier-detail"><span>260,700 xp</span><span>0% burn</span><span class="tag tag-gold">616 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Antimatter Turtle → Cooked Antimatter Turtle</span><div class="tier-detail"><span>304,700 xp</span><span>0% burn</span><span class="tag tag-gold">704 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Ghost Jellyfish → Cooked Ghost Jellyfish</span><div class="tier-detail"><span>392,700 xp</span><span>0% burn</span><span class="tag tag-gold">791 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Glass Catfish → Cooked Glass Catfish</span><div class="tier-detail"><span>480,700 xp</span><span>0% burn</span><span class="tag tag-gold">879 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Gummy Starfish → Cooked Gummy Starfish</span><div class="tier-detail"><span>568,700 xp</span><span>0% burn</span><span class="tag tag-gold">966 HP</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Holo Crab → Cooked Holo Crab</span><div class="tier-detail"><span>656,700 xp</span><span>0% burn</span><span class="tag tag-gold">1,054 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Trophy Cowfish → Cowfish Delicacy</span><div class="tier-detail"><span>6,000 xp</span><span>0.5% burn</span><span class="tag tag-green">15% max HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Ribeye → Cooked Ribeye</span><div class="tier-detail"><span>6,500 xp</span><span>0.8% burn</span><span class="tag tag-green">15% max HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#e0a060"></span><span class="tier-name">Tenderloin → Cooked Tenderloin</span><div class="tier-detail"><span>8,000 xp</span><span>0.6% burn</span><span class="tag tag-green">15% max HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Storm Shark → Cooked Storm Shark</span><div class="tier-detail"><span>60,000 xp</span><span>0.9% burn</span><span class="tag tag-purple">214 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#b070d0"></span><span class="tier-name">Kelp Dragon → Cooked Kelp Dragon</span><div class="tier-detail"><span>72,000 xp</span><span>0.8% burn</span><span class="tag tag-purple">248 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Sludge Blob → Cooked Sludge Blob</span><div class="tier-detail"><span>85,000 xp</span><span>0.7% burn</span><span class="tag tag-gold">284 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Prism Sailfish → Cooked Prism Sailfish</span><div class="tier-detail"><span>98,000 xp</span><span>0.6% burn</span><span class="tag tag-gold">319 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Infinity Whale → Cooked Infinity Whale</span><div class="tier-detail"><span>116,000 xp</span><span>0.5% burn</span><span class="tag tag-gold">354 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Plasma Eel → Cooked Plasma Eel</span><div class="tier-detail"><span>175,500 xp</span><span>0.25% burn</span><span class="tag tag-gold">441 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Cloud Puffer → Cooked Cloud Puffer</span><div class="tier-detail"><span>217,800 xp</span><span>0.25% burn</span><span class="tag tag-gold">529 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Fusion Squid → Cooked Fusion Squid</span><div class="tier-detail"><span>260,700 xp</span><span>0.25% burn</span><span class="tag tag-gold">616 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Antimatter Turtle → Cooked Antimatter Turtle</span><div class="tier-detail"><span>304,700 xp</span><span>0.25% burn</span><span class="tag tag-gold">704 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Ghost Jellyfish → Cooked Ghost Jellyfish</span><div class="tier-detail"><span>392,700 xp</span><span>0.25% burn</span><span class="tag tag-gold">791 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Glass Catfish → Cooked Glass Catfish</span><div class="tier-detail"><span>480,700 xp</span><span>0.25% burn</span><span class="tag tag-gold">879 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Gummy Starfish → Cooked Gummy Starfish</span><div class="tier-detail"><span>568,700 xp</span><span>0.25% burn</span><span class="tag tag-gold">966 HP</span></div></div>
+    <div class="tier-item"><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Holo Crab → Cooked Holo Crab</span><div class="tier-detail"><span>656,700 xp</span><span>0.25% burn</span><span class="tag tag-gold">1,054 HP</span></div></div>
   </div>
   <!-- AUTOGEN:cooking END -->
-    <div class="sec-head" id="sec-bonfire"><div class="sec-icon gold">&#x1F525;</div><div><h2>Bonfire Recipes</h2><p>Combine ingredients at the bonfire for powerful dishes</p></div></div>
+    <div class="sec-head" id="sec-bonfire"><div class="sec-icon gold">&#x1F525;</div><div><h2>Bonfire Recipes</h2><p>Recipes, ingredients and Cooking XP</p></div></div>
 
-  <div class="tip">&#x1F4A1; <strong>Modular Ingredients:</strong> Recipes use categories - any <strong>Cooked Fish</strong>, <strong>Fruit</strong>, or <strong>Vegetable</strong> works. Higher-tier ingredients give <strong>bonus XP</strong> (+12% per tier). Low-tier items fall off at higher recipe levels.</div>
+  <div class="tip">Each ingredient must meet the recipe’s minimum tier. When you can choose ingredients, their tiers and quantities set the XP reward between 70% and 120% of base XP.</div>
 
   <!-- AUTOGEN:bonfire START -->
   <div class="tier-strip">
@@ -1464,11 +1486,11 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     <div class="tier-item" style="border-color:rgba(240,200,50,.2)"><span class="tier-badge tag-gold">Lv 3000</span><span class="tier-swatch" style="background:#f0c050"></span><span class="tier-name">Holo Yam Pie</span><div class="tier-detail"><span>2× Holo Yam + 1× Berry</span><span>8,000 xp</span><span class="tag tag-gold">2,709 HP</span></div></div>
   </div>
   <!-- AUTOGEN:bonfire END -->
-    <div class="tip">&#x1F4A1; <strong>Tip:</strong> The bonfire uses your lowest-tier eligible ingredients first. Dishes sell for 2-3x the raw ingredient value - always worth cooking!</div>
+    <div class="tip">&#x1F4A1; <strong>Tip:</strong> The bonfire uses the lowest eligible tier first. Compare <a href="wiki/topics/money-making.html">ingredient costs and dish prices</a> before selling.</div>
 
   <div class="sec-head" id="sec-healing-food"><div class="sec-icon">&#x2764;&#xFE0F;</div><div><h2>All Healing Food</h2><p>Click food in your bag to eat it</p></div></div>
 
-  <div class="tip">&#x1F4A1; <strong>Quick Food Slot:</strong> By default, drag food/potions onto the <kbd>Q</kbd> slot below your inventory and press <kbd>Q</kbd> to use them instantly. You can change Quick Eat in Settings &rarr; Keybinds.</div>
+  <div class="tip">Drag a food or potion from your Bag to the <kbd>Q</kbd> slot. Press <kbd>Q</kbd> to use it. Change Quick Eat in Settings → Keybinds.</div>
 
   <!-- AUTOGEN:all-food START -->
   <div class="food-grid">
@@ -1655,111 +1677,113 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     <div class="food-item" data-icon="Cloudberry Bowl"><span class="food-icon"></span><span class="food-name">Cloudberry Bowl</span><span class="food-heal">222</span></div>
     <div class="food-item" data-icon="Banana Bread"><span class="food-icon"></span><span class="food-name">Banana Bread</span><span class="food-heal">240</span></div>
     <div class="food-item" data-icon="Cooked Kelp Dragon"><span class="food-icon"></span><span class="food-name">Cooked Kelp Dragon</span><span class="food-heal">248</span></div>
-    <div class="food-item" data-icon="Ocean Emperor" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Ocean Emperor</span><span class="food-heal" style="color:var(--gold)">252</span></div>
-    <div class="food-item" data-icon="Plasma Plum" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Plasma Plum</span><span class="food-heal" style="color:var(--gold)">252</span></div>
-    <div class="food-item" data-icon="Plasma Pickle" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Plasma Pickle</span><span class="food-heal" style="color:var(--gold)">252</span></div>
-    <div class="food-item" data-icon="Dragonfruit Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Dragonfruit Jelly</span><span class="food-heal" style="color:var(--gold)">255</span></div>
-    <div class="food-item" data-icon="Fusion Berry Bowl" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Fusion Berry Bowl</span><span class="food-heal" style="color:var(--gold)">272</span></div>
-    <div class="food-item" data-icon="Tropical Feast" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Tropical Feast</span><span class="food-heal" style="color:var(--gold)">280</span></div>
-    <div class="food-item" data-icon="Cooked Sludge Blob" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Sludge Blob</span><span class="food-heal" style="color:var(--gold)">284</span></div>
-    <div class="food-item" data-icon="Cloud Pear" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cloud Pear</span><span class="food-heal" style="color:var(--gold)">302</span></div>
-    <div class="food-item" data-icon="Puff Peach" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Puff Peach</span><span class="food-heal" style="color:var(--gold)">302</span></div>
-    <div class="food-item" data-icon="Magma Cherry Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Magma Cherry Jelly</span><span class="food-heal" style="color:var(--gold)">315</span></div>
-    <div class="food-item" data-icon="Cooked Prism Sailfish" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Prism Sailfish</span><span class="food-heal" style="color:var(--gold)">319</span></div>
-    <div class="food-item" data-icon="Sweet Feast" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Sweet Feast</span><span class="food-heal" style="color:var(--gold)">320</span></div>
-    <div class="food-item" data-icon="Antimatter Berry Bowl" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Antimatter Berry Bowl</span><span class="food-heal" style="color:var(--gold)">322</span></div>
-    <div class="food-item" data-icon="Fusion Fuji" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Fusion Fuji</span><span class="food-heal" style="color:var(--gold)">352</span></div>
-    <div class="food-item" data-icon="Fusion Fig" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Fusion Fig</span><span class="food-heal" style="color:var(--gold)">352</span></div>
-    <div class="food-item" data-icon="Cooked Infinity Whale" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Infinity Whale</span><span class="food-heal" style="color:var(--gold)">354</span></div>
-    <div class="food-item" data-icon="Glacier Plum Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Glacier Plum Jelly</span><span class="food-heal" style="color:var(--gold)">360</span></div>
-    <div class="food-item" data-icon="Grand Farmer Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Grand Farmer Pie</span><span class="food-heal" style="color:var(--gold)">369</span></div>
-    <div class="food-item" data-icon="Abyssal Feast" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Abyssal Feast</span><span class="food-heal" style="color:var(--gold)">372</span></div>
-    <div class="food-item" data-icon="Ghost Berry Bowl" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Ghost Berry Bowl</span><span class="food-heal" style="color:var(--gold)">372</span></div>
-    <div class="food-item" data-icon="Royal Stew" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Royal Stew</span><span class="food-heal" style="color:var(--gold)">400</span></div>
-    <div class="food-item" data-icon="Antimatter Apricot" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Antimatter Apricot</span><span class="food-heal" style="color:var(--gold)">402</span></div>
-    <div class="food-item" data-icon="Antimatter Acorn" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Antimatter Acorn</span><span class="food-heal" style="color:var(--gold)">402</span></div>
-    <div class="food-item" data-icon="Void Lime Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Void Lime Jelly</span><span class="food-heal" style="color:var(--gold)">405</span></div>
-    <div class="food-item" data-icon="Glass Berry Bowl" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Glass Berry Bowl</span><span class="food-heal" style="color:var(--gold)">422</span></div>
-    <div class="food-item" data-icon="Dragon Delight" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Dragon Delight</span><span class="food-heal" style="color:var(--gold)">440 + 6% max HP</span></div>
-    <div class="food-item" data-icon="Cooked Plasma Eel" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Plasma Eel</span><span class="food-heal" style="color:var(--gold)">441</span></div>
-    <div class="food-item" data-icon="Sun Peach Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Sun Peach Jelly</span><span class="food-heal" style="color:var(--gold)">450</span></div>
-    <div class="food-item" data-icon="Ghost Melon" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Ghost Melon</span><span class="food-heal" style="color:var(--gold)">452</span></div>
-    <div class="food-item" data-icon="Ghost Tangerine" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Ghost Tangerine</span><span class="food-heal" style="color:var(--gold)">452</span></div>
-    <div class="food-item" data-icon="Gummy Berry Bowl" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Gummy Berry Bowl</span><span class="food-heal" style="color:var(--gold)">472</span></div>
-    <div class="food-item" data-icon="Nebula Pear Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Nebula Pear Jelly</span><span class="food-heal" style="color:var(--gold)">495</span></div>
-    <div class="food-item" data-icon="Glass Grapes" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Glass Grapes</span><span class="food-heal" style="color:var(--gold)">502</span></div>
-    <div class="food-item" data-icon="Glass Olive" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Glass Olive</span><span class="food-heal" style="color:var(--gold)">502</span></div>
-    <div class="food-item" data-icon="Holo Berry Bowl" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Holo Berry Bowl</span><span class="food-heal" style="color:var(--gold)">522</span></div>
-    <div class="food-item" data-icon="Cooked Cloud Puffer" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Cloud Puffer</span><span class="food-heal" style="color:var(--gold)">529</span></div>
-    <div class="food-item" data-icon="Bloom Berry Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Bloom Berry Jelly</span><span class="food-heal" style="color:var(--gold)">540</span></div>
-    <div class="food-item" data-icon="Gummy Bean" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Gummy Bean</span><span class="food-heal" style="color:var(--gold)">552</span></div>
-    <div class="food-item" data-icon="Magma Cherry Sorbet" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Magma Cherry Sorbet</span><span class="food-heal" style="color:var(--gold)">560 + 7% max HP</span></div>
-    <div class="food-item" data-icon="Astral Fig Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Astral Fig Jelly</span><span class="food-heal" style="color:var(--gold)">585</span></div>
-    <div class="food-item" data-icon="Holo Honeydew" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Holo Honeydew</span><span class="food-heal" style="color:var(--gold)">602</span></div>
-    <div class="food-item" data-icon="Holo Yam" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Holo Yam</span><span class="food-heal" style="color:var(--gold)">602</span></div>
-    <div class="food-item" data-icon="Cooked Fusion Squid" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Fusion Squid</span><span class="food-heal" style="color:var(--gold)">616</span></div>
-    <div class="food-item" data-icon="Storm Guava Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Storm Guava Jelly</span><span class="food-heal" style="color:var(--gold)">660</span></div>
-    <div class="food-item" data-icon="Glacier Plum Slush" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Glacier Plum Slush</span><span class="food-heal" style="color:var(--gold)">700 + 8% max HP</span></div>
-    <div class="food-item" data-icon="Cooked Antimatter Turtle" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Antimatter Turtle</span><span class="food-heal" style="color:var(--gold)">704</span></div>
-    <div class="food-item" data-icon="Leviathan Mango Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Leviathan Mango Jelly</span><span class="food-heal" style="color:var(--gold)">765</span></div>
-    <div class="food-item" data-icon="Cooked Ghost Jellyfish" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Ghost Jellyfish</span><span class="food-heal" style="color:var(--gold)">791</span></div>
-    <div class="food-item" data-icon="Titan Feast" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Titan Feast</span><span class="food-heal" style="color:var(--gold)">792</span></div>
-    <div class="food-item" data-icon="Void Lime Tart" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Void Lime Tart</span><span class="food-heal" style="color:var(--gold)">860 + 8% max HP</span></div>
-    <div class="food-item" data-icon="Cooked Glass Catfish" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Glass Catfish</span><span class="food-heal" style="color:var(--gold)">879</span></div>
-    <div class="food-item" data-icon="Sludge Papaya Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Sludge Papaya Jelly</span><span class="food-heal" style="color:var(--gold)">885</span></div>
-    <div class="food-item" data-icon="Deluxe Farmer Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Deluxe Farmer Pie</span><span class="food-heal" style="color:var(--gold)">909</span></div>
-    <div class="food-item" data-icon="Cooked Gummy Starfish" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Gummy Starfish</span><span class="food-heal" style="color:var(--gold)">966</span></div>
-    <div class="food-item" data-icon="Prism Kiwi Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Prism Kiwi Jelly</span><span class="food-heal" style="color:var(--gold)">1,005</span></div>
-    <div class="food-item" data-icon="Sun Peach Cobbler" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Sun Peach Cobbler</span><span class="food-heal" style="color:var(--gold)">1,040 + 9% max HP</span></div>
-    <div class="food-item" data-icon="Cooked Holo Crab" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cooked Holo Crab</span><span class="food-heal" style="color:var(--gold)">1,054</span></div>
-    <div class="food-item" data-icon="Plasma Pickle Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Plasma Pickle Pie</span><span class="food-heal" style="color:var(--gold)">1,134</span></div>
-    <div class="food-item" data-icon="Infinity Plum Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Infinity Plum Jelly</span><span class="food-heal" style="color:var(--gold)">1,140</span></div>
-    <div class="food-item" data-icon="Nebula Pear Crumble" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Nebula Pear Crumble</span><span class="food-heal" style="color:var(--gold)">1,240 + 9% max HP</span></div>
-    <div class="food-item" data-icon="Puff Peach Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Puff Peach Pie</span><span class="food-heal" style="color:var(--gold)">1,359</span></div>
-    <div class="food-item" data-icon="Bloom Berry Compote" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Bloom Berry Compote</span><span class="food-heal" style="color:var(--gold)">1,460 + 10% max HP</span></div>
-    <div class="food-item" data-icon="Plasma Plum Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Plasma Plum Jelly</span><span class="food-heal" style="color:var(--gold)">1,485</span></div>
-    <div class="food-item" data-icon="Fusion Fig Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Fusion Fig Pie</span><span class="food-heal" style="color:var(--gold)">1,584</span></div>
-    <div class="food-item" data-icon="Astral Fig Galette" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Astral Fig Galette</span><span class="food-heal" style="color:var(--gold)">1,700 + 10% max HP</span></div>
-    <div class="food-item" data-icon="Antimatter Acorn Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Antimatter Acorn Pie</span><span class="food-heal" style="color:var(--gold)">1,809</span></div>
-    <div class="food-item" data-icon="Cloud Pear Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Cloud Pear Jelly</span><span class="food-heal" style="color:var(--gold)">1,890</span></div>
-    <div class="food-item" data-icon="Storm Guava Tart" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Storm Guava Tart</span><span class="food-heal" style="color:var(--gold)">1,960 + 11% max HP</span></div>
-    <div class="food-item" data-icon="Ghost Tangerine Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Ghost Tangerine Pie</span><span class="food-heal" style="color:var(--gold)">2,034</span></div>
-    <div class="food-item" data-icon="Glass Olive Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Glass Olive Pie</span><span class="food-heal" style="color:var(--gold)">2,259</span></div>
-    <div class="food-item" data-icon="Fusion Fuji Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Fusion Fuji Jelly</span><span class="food-heal" style="color:var(--gold)">2,265</span></div>
-    <div class="food-item" data-icon="Leviathan Mango Sorbet" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Leviathan Mango Sorbet</span><span class="food-heal" style="color:var(--gold)">2,300 + 12% max HP</span></div>
-    <div class="food-item" data-icon="Gummy Bean Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Gummy Bean Pie</span><span class="food-heal" style="color:var(--gold)">2,484</span></div>
-    <div class="food-item" data-icon="Antimatter Apricot Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Antimatter Apricot Jelly</span><span class="food-heal" style="color:var(--gold)">2,640</span></div>
-    <div class="food-item" data-icon="Sludge Papaya Pudding" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Sludge Papaya Pudding</span><span class="food-heal" style="color:var(--gold)">2,700 + 13% max HP</span></div>
-    <div class="food-item" data-icon="Holo Yam Pie" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Holo Yam Pie</span><span class="food-heal" style="color:var(--gold)">2,709</span></div>
-    <div class="food-item" data-icon="Ghost Melon Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Ghost Melon Jelly</span><span class="food-heal" style="color:var(--gold)">3,015</span></div>
-    <div class="food-item" data-icon="Prism Kiwi Parfait" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Prism Kiwi Parfait</span><span class="food-heal" style="color:var(--gold)">3,200 + 14% max HP</span></div>
-    <div class="food-item" data-icon="Glass Grapes Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Glass Grapes Jelly</span><span class="food-heal" style="color:var(--gold)">3,390</span></div>
-    <div class="food-item" data-icon="Gummy Raspberry Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Gummy Raspberry Jelly</span><span class="food-heal" style="color:var(--gold)">3,765</span></div>
-    <div class="food-item" data-icon="Infinity Plum Galette" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Infinity Plum Galette</span><span class="food-heal" style="color:var(--gold)">3,800 + 15% max HP</span></div>
-    <div class="food-item" data-icon="Holo Honeydew Jelly" style="border-color:rgba(212,168,48,.2)"><span class="food-icon"></span><span class="food-name">Holo Honeydew Jelly</span><span class="food-heal" style="color:var(--gold)">4,140</span></div>
+    <div class="food-item" data-icon="Ocean Emperor"><span class="food-icon"></span><span class="food-name">Ocean Emperor</span><span class="food-heal" style="color:var(--gold)">252</span></div>
+    <div class="food-item" data-icon="Plasma Plum"><span class="food-icon"></span><span class="food-name">Plasma Plum</span><span class="food-heal" style="color:var(--gold)">252</span></div>
+    <div class="food-item" data-icon="Plasma Pickle"><span class="food-icon"></span><span class="food-name">Plasma Pickle</span><span class="food-heal" style="color:var(--gold)">252</span></div>
+    <div class="food-item" data-icon="Dragonfruit Jelly"><span class="food-icon"></span><span class="food-name">Dragonfruit Jelly</span><span class="food-heal" style="color:var(--gold)">255</span></div>
+    <div class="food-item" data-icon="Fusion Berry Bowl"><span class="food-icon"></span><span class="food-name">Fusion Berry Bowl</span><span class="food-heal" style="color:var(--gold)">272</span></div>
+    <div class="food-item" data-icon="Tropical Feast"><span class="food-icon"></span><span class="food-name">Tropical Feast</span><span class="food-heal" style="color:var(--gold)">280</span></div>
+    <div class="food-item" data-icon="Cooked Sludge Blob"><span class="food-icon"></span><span class="food-name">Cooked Sludge Blob</span><span class="food-heal" style="color:var(--gold)">284</span></div>
+    <div class="food-item" data-icon="Cloud Pear"><span class="food-icon"></span><span class="food-name">Cloud Pear</span><span class="food-heal" style="color:var(--gold)">302</span></div>
+    <div class="food-item" data-icon="Puff Peach"><span class="food-icon"></span><span class="food-name">Puff Peach</span><span class="food-heal" style="color:var(--gold)">302</span></div>
+    <div class="food-item" data-icon="Magma Cherry Jelly"><span class="food-icon"></span><span class="food-name">Magma Cherry Jelly</span><span class="food-heal" style="color:var(--gold)">315</span></div>
+    <div class="food-item" data-icon="Cooked Prism Sailfish"><span class="food-icon"></span><span class="food-name">Cooked Prism Sailfish</span><span class="food-heal" style="color:var(--gold)">319</span></div>
+    <div class="food-item" data-icon="Sweet Feast"><span class="food-icon"></span><span class="food-name">Sweet Feast</span><span class="food-heal" style="color:var(--gold)">320</span></div>
+    <div class="food-item" data-icon="Antimatter Berry Bowl"><span class="food-icon"></span><span class="food-name">Antimatter Berry Bowl</span><span class="food-heal" style="color:var(--gold)">322</span></div>
+    <div class="food-item" data-icon="Fusion Fuji"><span class="food-icon"></span><span class="food-name">Fusion Fuji</span><span class="food-heal" style="color:var(--gold)">352</span></div>
+    <div class="food-item" data-icon="Fusion Fig"><span class="food-icon"></span><span class="food-name">Fusion Fig</span><span class="food-heal" style="color:var(--gold)">352</span></div>
+    <div class="food-item" data-icon="Cooked Infinity Whale"><span class="food-icon"></span><span class="food-name">Cooked Infinity Whale</span><span class="food-heal" style="color:var(--gold)">354</span></div>
+    <div class="food-item" data-icon="Glacier Plum Jelly"><span class="food-icon"></span><span class="food-name">Glacier Plum Jelly</span><span class="food-heal" style="color:var(--gold)">360</span></div>
+    <div class="food-item" data-icon="Grand Farmer Pie"><span class="food-icon"></span><span class="food-name">Grand Farmer Pie</span><span class="food-heal" style="color:var(--gold)">369</span></div>
+    <div class="food-item" data-icon="Abyssal Feast"><span class="food-icon"></span><span class="food-name">Abyssal Feast</span><span class="food-heal" style="color:var(--gold)">372</span></div>
+    <div class="food-item" data-icon="Ghost Berry Bowl"><span class="food-icon"></span><span class="food-name">Ghost Berry Bowl</span><span class="food-heal" style="color:var(--gold)">372</span></div>
+    <div class="food-item" data-icon="Royal Stew"><span class="food-icon"></span><span class="food-name">Royal Stew</span><span class="food-heal" style="color:var(--gold)">400</span></div>
+    <div class="food-item" data-icon="Antimatter Apricot"><span class="food-icon"></span><span class="food-name">Antimatter Apricot</span><span class="food-heal" style="color:var(--gold)">402</span></div>
+    <div class="food-item" data-icon="Antimatter Acorn"><span class="food-icon"></span><span class="food-name">Antimatter Acorn</span><span class="food-heal" style="color:var(--gold)">402</span></div>
+    <div class="food-item" data-icon="Void Lime Jelly"><span class="food-icon"></span><span class="food-name">Void Lime Jelly</span><span class="food-heal" style="color:var(--gold)">405</span></div>
+    <div class="food-item" data-icon="Glass Berry Bowl"><span class="food-icon"></span><span class="food-name">Glass Berry Bowl</span><span class="food-heal" style="color:var(--gold)">422</span></div>
+    <div class="food-item" data-icon="Dragon Delight"><span class="food-icon"></span><span class="food-name">Dragon Delight</span><span class="food-heal" style="color:var(--gold)">440 + 6% max HP</span></div>
+    <div class="food-item" data-icon="Cooked Plasma Eel"><span class="food-icon"></span><span class="food-name">Cooked Plasma Eel</span><span class="food-heal" style="color:var(--gold)">441</span></div>
+    <div class="food-item" data-icon="Sun Peach Jelly"><span class="food-icon"></span><span class="food-name">Sun Peach Jelly</span><span class="food-heal" style="color:var(--gold)">450</span></div>
+    <div class="food-item" data-icon="Ghost Melon"><span class="food-icon"></span><span class="food-name">Ghost Melon</span><span class="food-heal" style="color:var(--gold)">452</span></div>
+    <div class="food-item" data-icon="Ghost Tangerine"><span class="food-icon"></span><span class="food-name">Ghost Tangerine</span><span class="food-heal" style="color:var(--gold)">452</span></div>
+    <div class="food-item" data-icon="Gummy Berry Bowl"><span class="food-icon"></span><span class="food-name">Gummy Berry Bowl</span><span class="food-heal" style="color:var(--gold)">472</span></div>
+    <div class="food-item" data-icon="Nebula Pear Jelly"><span class="food-icon"></span><span class="food-name">Nebula Pear Jelly</span><span class="food-heal" style="color:var(--gold)">495</span></div>
+    <div class="food-item" data-icon="Glass Grapes"><span class="food-icon"></span><span class="food-name">Glass Grapes</span><span class="food-heal" style="color:var(--gold)">502</span></div>
+    <div class="food-item" data-icon="Glass Olive"><span class="food-icon"></span><span class="food-name">Glass Olive</span><span class="food-heal" style="color:var(--gold)">502</span></div>
+    <div class="food-item" data-icon="Holo Berry Bowl"><span class="food-icon"></span><span class="food-name">Holo Berry Bowl</span><span class="food-heal" style="color:var(--gold)">522</span></div>
+    <div class="food-item" data-icon="Cooked Cloud Puffer"><span class="food-icon"></span><span class="food-name">Cooked Cloud Puffer</span><span class="food-heal" style="color:var(--gold)">529</span></div>
+    <div class="food-item" data-icon="Bloom Berry Jelly"><span class="food-icon"></span><span class="food-name">Bloom Berry Jelly</span><span class="food-heal" style="color:var(--gold)">540</span></div>
+    <div class="food-item" data-icon="Gummy Bean"><span class="food-icon"></span><span class="food-name">Gummy Bean</span><span class="food-heal" style="color:var(--gold)">552</span></div>
+    <div class="food-item" data-icon="Magma Cherry Sorbet"><span class="food-icon"></span><span class="food-name">Magma Cherry Sorbet</span><span class="food-heal" style="color:var(--gold)">560 + 7% max HP</span></div>
+    <div class="food-item" data-icon="Astral Fig Jelly"><span class="food-icon"></span><span class="food-name">Astral Fig Jelly</span><span class="food-heal" style="color:var(--gold)">585</span></div>
+    <div class="food-item" data-icon="Holo Honeydew"><span class="food-icon"></span><span class="food-name">Holo Honeydew</span><span class="food-heal" style="color:var(--gold)">602</span></div>
+    <div class="food-item" data-icon="Holo Yam"><span class="food-icon"></span><span class="food-name">Holo Yam</span><span class="food-heal" style="color:var(--gold)">602</span></div>
+    <div class="food-item" data-icon="Cooked Fusion Squid"><span class="food-icon"></span><span class="food-name">Cooked Fusion Squid</span><span class="food-heal" style="color:var(--gold)">616</span></div>
+    <div class="food-item" data-icon="Storm Guava Jelly"><span class="food-icon"></span><span class="food-name">Storm Guava Jelly</span><span class="food-heal" style="color:var(--gold)">660</span></div>
+    <div class="food-item" data-icon="Glacier Plum Slush"><span class="food-icon"></span><span class="food-name">Glacier Plum Slush</span><span class="food-heal" style="color:var(--gold)">700 + 8% max HP</span></div>
+    <div class="food-item" data-icon="Cooked Antimatter Turtle"><span class="food-icon"></span><span class="food-name">Cooked Antimatter Turtle</span><span class="food-heal" style="color:var(--gold)">704</span></div>
+    <div class="food-item" data-icon="Leviathan Mango Jelly"><span class="food-icon"></span><span class="food-name">Leviathan Mango Jelly</span><span class="food-heal" style="color:var(--gold)">765</span></div>
+    <div class="food-item" data-icon="Cooked Ghost Jellyfish"><span class="food-icon"></span><span class="food-name">Cooked Ghost Jellyfish</span><span class="food-heal" style="color:var(--gold)">791</span></div>
+    <div class="food-item" data-icon="Titan Feast"><span class="food-icon"></span><span class="food-name">Titan Feast</span><span class="food-heal" style="color:var(--gold)">792</span></div>
+    <div class="food-item" data-icon="Void Lime Tart"><span class="food-icon"></span><span class="food-name">Void Lime Tart</span><span class="food-heal" style="color:var(--gold)">860 + 8% max HP</span></div>
+    <div class="food-item" data-icon="Cooked Glass Catfish"><span class="food-icon"></span><span class="food-name">Cooked Glass Catfish</span><span class="food-heal" style="color:var(--gold)">879</span></div>
+    <div class="food-item" data-icon="Sludge Papaya Jelly"><span class="food-icon"></span><span class="food-name">Sludge Papaya Jelly</span><span class="food-heal" style="color:var(--gold)">885</span></div>
+    <div class="food-item" data-icon="Deluxe Farmer Pie"><span class="food-icon"></span><span class="food-name">Deluxe Farmer Pie</span><span class="food-heal" style="color:var(--gold)">909</span></div>
+    <div class="food-item" data-icon="Cooked Gummy Starfish"><span class="food-icon"></span><span class="food-name">Cooked Gummy Starfish</span><span class="food-heal" style="color:var(--gold)">966</span></div>
+    <div class="food-item" data-icon="Prism Kiwi Jelly"><span class="food-icon"></span><span class="food-name">Prism Kiwi Jelly</span><span class="food-heal" style="color:var(--gold)">1,005</span></div>
+    <div class="food-item" data-icon="Sun Peach Cobbler"><span class="food-icon"></span><span class="food-name">Sun Peach Cobbler</span><span class="food-heal" style="color:var(--gold)">1,040 + 9% max HP</span></div>
+    <div class="food-item" data-icon="Cooked Holo Crab"><span class="food-icon"></span><span class="food-name">Cooked Holo Crab</span><span class="food-heal" style="color:var(--gold)">1,054</span></div>
+    <div class="food-item" data-icon="Plasma Pickle Pie"><span class="food-icon"></span><span class="food-name">Plasma Pickle Pie</span><span class="food-heal" style="color:var(--gold)">1,134</span></div>
+    <div class="food-item" data-icon="Infinity Plum Jelly"><span class="food-icon"></span><span class="food-name">Infinity Plum Jelly</span><span class="food-heal" style="color:var(--gold)">1,140</span></div>
+    <div class="food-item" data-icon="Nebula Pear Crumble"><span class="food-icon"></span><span class="food-name">Nebula Pear Crumble</span><span class="food-heal" style="color:var(--gold)">1,240 + 9% max HP</span></div>
+    <div class="food-item" data-icon="Puff Peach Pie"><span class="food-icon"></span><span class="food-name">Puff Peach Pie</span><span class="food-heal" style="color:var(--gold)">1,359</span></div>
+    <div class="food-item" data-icon="Bloom Berry Compote"><span class="food-icon"></span><span class="food-name">Bloom Berry Compote</span><span class="food-heal" style="color:var(--gold)">1,460 + 10% max HP</span></div>
+    <div class="food-item" data-icon="Plasma Plum Jelly"><span class="food-icon"></span><span class="food-name">Plasma Plum Jelly</span><span class="food-heal" style="color:var(--gold)">1,485</span></div>
+    <div class="food-item" data-icon="Fusion Fig Pie"><span class="food-icon"></span><span class="food-name">Fusion Fig Pie</span><span class="food-heal" style="color:var(--gold)">1,584</span></div>
+    <div class="food-item" data-icon="Astral Fig Galette"><span class="food-icon"></span><span class="food-name">Astral Fig Galette</span><span class="food-heal" style="color:var(--gold)">1,700 + 10% max HP</span></div>
+    <div class="food-item" data-icon="Antimatter Acorn Pie"><span class="food-icon"></span><span class="food-name">Antimatter Acorn Pie</span><span class="food-heal" style="color:var(--gold)">1,809</span></div>
+    <div class="food-item" data-icon="Cloud Pear Jelly"><span class="food-icon"></span><span class="food-name">Cloud Pear Jelly</span><span class="food-heal" style="color:var(--gold)">1,890</span></div>
+    <div class="food-item" data-icon="Storm Guava Tart"><span class="food-icon"></span><span class="food-name">Storm Guava Tart</span><span class="food-heal" style="color:var(--gold)">1,960 + 11% max HP</span></div>
+    <div class="food-item" data-icon="Ghost Tangerine Pie"><span class="food-icon"></span><span class="food-name">Ghost Tangerine Pie</span><span class="food-heal" style="color:var(--gold)">2,034</span></div>
+    <div class="food-item" data-icon="Glass Olive Pie"><span class="food-icon"></span><span class="food-name">Glass Olive Pie</span><span class="food-heal" style="color:var(--gold)">2,259</span></div>
+    <div class="food-item" data-icon="Fusion Fuji Jelly"><span class="food-icon"></span><span class="food-name">Fusion Fuji Jelly</span><span class="food-heal" style="color:var(--gold)">2,265</span></div>
+    <div class="food-item" data-icon="Leviathan Mango Sorbet"><span class="food-icon"></span><span class="food-name">Leviathan Mango Sorbet</span><span class="food-heal" style="color:var(--gold)">2,300 + 12% max HP</span></div>
+    <div class="food-item" data-icon="Gummy Bean Pie"><span class="food-icon"></span><span class="food-name">Gummy Bean Pie</span><span class="food-heal" style="color:var(--gold)">2,484</span></div>
+    <div class="food-item" data-icon="Antimatter Apricot Jelly"><span class="food-icon"></span><span class="food-name">Antimatter Apricot Jelly</span><span class="food-heal" style="color:var(--gold)">2,640</span></div>
+    <div class="food-item" data-icon="Sludge Papaya Pudding"><span class="food-icon"></span><span class="food-name">Sludge Papaya Pudding</span><span class="food-heal" style="color:var(--gold)">2,700 + 13% max HP</span></div>
+    <div class="food-item" data-icon="Holo Yam Pie"><span class="food-icon"></span><span class="food-name">Holo Yam Pie</span><span class="food-heal" style="color:var(--gold)">2,709</span></div>
+    <div class="food-item" data-icon="Ghost Melon Jelly"><span class="food-icon"></span><span class="food-name">Ghost Melon Jelly</span><span class="food-heal" style="color:var(--gold)">3,015</span></div>
+    <div class="food-item" data-icon="Prism Kiwi Parfait"><span class="food-icon"></span><span class="food-name">Prism Kiwi Parfait</span><span class="food-heal" style="color:var(--gold)">3,200 + 14% max HP</span></div>
+    <div class="food-item" data-icon="Glass Grapes Jelly"><span class="food-icon"></span><span class="food-name">Glass Grapes Jelly</span><span class="food-heal" style="color:var(--gold)">3,390</span></div>
+    <div class="food-item" data-icon="Gummy Raspberry Jelly"><span class="food-icon"></span><span class="food-name">Gummy Raspberry Jelly</span><span class="food-heal" style="color:var(--gold)">3,765</span></div>
+    <div class="food-item" data-icon="Infinity Plum Galette"><span class="food-icon"></span><span class="food-name">Infinity Plum Galette</span><span class="food-heal" style="color:var(--gold)">3,800 + 15% max HP</span></div>
+    <div class="food-item" data-icon="Holo Honeydew Jelly"><span class="food-icon"></span><span class="food-name">Holo Honeydew Jelly</span><span class="food-heal" style="color:var(--gold)">4,140</span></div>
   </div>
-  <div class="tip">Showing all 265 healing foods, lowest → highest. Values use the current combat-scale heal amounts. Cook raw fish/meat and craft bonfire dishes to climb this list.</div>
+  <div class="tip">Base healing for 265 foods before the Hitpoints Cape bonus. Healing stops at full HP.</div>
   <!-- AUTOGEN:all-food END -->
-    <div class="sec-head"><div class="sec-icon purple">&#x2697;&#xFE0F;</div><div><h2>Potions</h2><p>Healing, boss drops, and SlimeCoin consumables</p></div></div>
+    <div class="sec-head" id="sec-potions"><div class="sec-icon purple">&#x2697;&#xFE0F;</div><div><h2>Potions</h2><p>Healing, boss drops, and SlimeCoin consumables</p></div></div>
 
   <!-- AUTOGEN:potions START -->
+  <div class="tip">At 300 max HP, an Enhanced Health Potion restores up to 190 HP. Quick Eat and Auto Eat use potions in your Bag. Open the Bamboo Jug to drink stored potions.</div>
   <div class="tier-strip">
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">❤️</span><span class="tier-name">Health Potion</span><div class="tier-detail"><span class="tag-red">Heals 20 HP</span><span>General Store 5c</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💧</span><span class="tier-name">Mana Potion</span><div class="tier-detail"><span class="tag-blue">No effect yet</span><span>No current source</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">❤️</span><span class="tier-name">Lifesteal Potion</span><div class="tier-detail"><span class="tag-blue">+5% Lifesteal • 5min</span><span>Snail Boss 30%</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🛡️</span><span class="tier-name">Defense Potion</span><div class="tier-detail"><span class="tag-blue">+10% Defense • 5min</span><span>Panda Boss 30% • Hippy 30%</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">⚡</span><span class="tier-name">Swiftness Potion</span><div class="tier-detail"><span class="tag-blue">+20% Swiftness • 5min</span><span>Snail Boss 30% • Frost Yeti 30%</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💪</span><span class="tier-name">Power Potion</span><div class="tier-detail"><span class="tag-red">+15% Power • 5min</span><span>Slime Daddy 30% • Dragon 35%</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💀</span><span class="tier-name">Slayer Potion</span><div class="tier-detail"><span class="tag-red">+25% Slayer • 5min</span><span>Lion Boss 35% • Rock Golem 30%</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🌀</span><span class="tier-name">Tempo Potion</span><div class="tier-detail"><span class="tag-purple">+3 Tempo • 5min</span><span>Snake Boss 30%</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🎯</span><span class="tier-name">Accuracy Potion</span><div class="tier-detail"><span class="tag-gold">+10% Accuracy • 5min</span><span>Penguin Boss 30% • Dino Boss 30% • Alien Overlord 35%</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">📖</span><span class="tier-name">Experience Potion</span><div class="tier-detail"><span class="tag-green">2x XP • 30min</span><span>SlimeCoin Shop 10 SC</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">⛏️</span><span class="tier-name">Gather Potion</span><div class="tier-detail"><span class="tag-green">2x Gather • 30min</span><span>SlimeCoin Shop 10 SC</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🚀</span><span class="tier-name">Gathering Speed Potion</span><div class="tier-detail"><span class="tag-blue">+1% +1 Gather Speed • 30min</span><span>No current source</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🦕</span><span class="tier-name">Loch Potion</span><div class="tier-detail"><span class="tag-blue">+100% XP & Gather • 30min</span><span>No current source</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💎</span><span class="tier-name">Fortune Potion</span><div class="tier-detail"><span class="tag-gold">50% 2x Drops • 30min</span><span>SlimeCoin Shop 10 SC</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">♻️</span><span class="tier-name">Reclaim Potion</span><div class="tier-detail"><span class="tag-green">50% ammo save • 30min</span><span>Skele Boss 1% • Giant Rat 1% • Spider Queen 1% • Dark Wizard 1% • Bee 1% • Snail Boss 1/90 • Swamp Frog 1/80 • Crocodile 1/90</span></div></div>
-    <div class="tier-item"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🦆</span><span class="tier-name">Lucky Duck</span><div class="tier-detail"><span class="tag-blue">+200% 200% Luck • 10min</span><span>Crocodile 1/75</span></div></div>
+    <div class="tier-item" data-icon="Health Potion"><span class="tier-swatch">❤️</span><span class="tier-name">Health Potion</span><div class="tier-detail"><span class="tag-red">20 HP</span><span>General Store 5c</span></div></div>
+    <div class="tier-item" data-icon="Enhanced Health Potion"><span class="tier-swatch">❤️</span><span class="tier-name">Enhanced Health Potion</span><div class="tier-detail"><span class="tag-red">100 HP + 30% max HP</span><span>Bird Nest + Health Potion</span></div></div>
+    <div class="tier-item" data-icon="Mana Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💧</span><span class="tier-name">Mana Potion</span><div class="tier-detail"><span class="tag-blue">No effect yet</span><span>No current source</span></div></div>
+    <div class="tier-item" data-icon="Lifesteal Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">❤️</span><span class="tier-name">Lifesteal Potion</span><div class="tier-detail"><span class="tag-blue">+5% Lifesteal • 5min</span><span>Snail Boss 30%</span></div></div>
+    <div class="tier-item" data-icon="Defense Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🛡️</span><span class="tier-name">Defense Potion</span><div class="tier-detail"><span class="tag-blue">10% less damage taken • 5min</span><span>Panda Boss 30% • Hippy 30%</span></div></div>
+    <div class="tier-item" data-icon="Swiftness Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">⚡</span><span class="tier-name">Swiftness Potion</span><div class="tier-detail"><span class="tag-blue">+20% Swiftness • 5min</span><span>Snail Boss 30% • Frost Yeti 30%</span></div></div>
+    <div class="tier-item" data-icon="Power Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💪</span><span class="tier-name">Power Potion</span><div class="tier-detail"><span class="tag-red">+15% Power • 5min</span><span>Slime Daddy 30% • Dragon 35%</span></div></div>
+    <div class="tier-item" data-icon="Slayer Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💀</span><span class="tier-name">Slayer Potion</span><div class="tier-detail"><span class="tag-red">+25% Slayer • 5min</span><span>Lion Boss 35% • Rock Golem 30%</span></div></div>
+    <div class="tier-item" data-icon="Tempo Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🌀</span><span class="tier-name">Tempo Potion</span><div class="tier-detail"><span class="tag-purple">+3 Tempo • 5min</span><span>Snake Boss 30%</span></div></div>
+    <div class="tier-item" data-icon="Accuracy Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🎯</span><span class="tier-name">Accuracy Potion</span><div class="tier-detail"><span class="tag-gold">+10% Accuracy • 5min</span><span>Penguin Boss 30% • Dino Boss 30% • Alien Overlord 35%</span></div></div>
+    <div class="tier-item" data-icon="Experience Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">📖</span><span class="tier-name">Experience Potion</span><div class="tier-detail"><span class="tag-green">2x XP • 30min</span><span>SlimeCoin Shop 10 SC</span></div></div>
+    <div class="tier-item" data-icon="Gather Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">⛏️</span><span class="tier-name">Gather Potion</span><div class="tier-detail"><span class="tag-green">2x Gather • 30min</span><span>SlimeCoin Shop 10 SC</span></div></div>
+    <div class="tier-item" data-icon="Gathering Speed Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🚀</span><span class="tier-name">Gathering Speed Potion</span><div class="tier-detail"><span class="tag-blue">+1 Gather Speed • 30min</span><span><a href="wiki/bosses/loch-ness-slime.html#drops">Loch reward pile</a> 1/75 per search</span></div></div>
+    <div class="tier-item" data-icon="Loch Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🦕</span><span class="tier-name">Loch Potion</span><div class="tier-detail"><span class="tag-blue">+100% yield and XP (except Cooking and Scribing XP) • 30min</span><span><a href="wiki/bosses/loch-ness-slime.html#drops">Loch reward pile</a> 1/150 per search</span></div></div>
+    <div class="tier-item" data-icon="Fortune Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">💎</span><span class="tier-name">Fortune Potion</span><div class="tier-detail"><span class="tag-gold">50% 2x Drops • 30min</span><span>SlimeCoin Shop 10 SC</span></div></div>
+    <div class="tier-item" data-icon="Reclaim Potion"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">♻️</span><span class="tier-name">Reclaim Potion</span><div class="tier-detail"><span class="tag-green">50% ammo save • 30min</span><span>Skele Boss 1% • Giant Rat 1% • Spider Queen 1% • Dark Wizard 1% • Bee 1% • Snail Boss 1/90 • Swamp Frog 1/80 • Crocodile 1/90</span></div></div>
+    <div class="tier-item" data-icon="Lucky Duck"><span class="tier-swatch" style="background:rgba(120,120,160,.2);display:flex;align-items:center;justify-content:center;font-size:18px">🦆</span><span class="tier-name">Lucky Duck</span><div class="tier-detail"><span class="tag-blue">+200% Luck • 10min</span><span>Crocodile 1/75 • <a href="wiki/bosses/loch-ness-slime.html#drops">Loch reward pile</a> 1/75 per search</span></div></div>
   </div>
   <!-- AUTOGEN:potions END -->
 </div>
@@ -2029,10 +2053,10 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     <tr><th scope="row"><span class="wisp-cell"><span class="wisp-ic" style="--i:19" role="img" aria-label="Cloud Wisp"></span><span><b>Cloud Wisp <span class="wisp-lvl">Lvl 1,500</span></b><span class="wisp-eff">AFK timer lasts longer +5% &rarr; +25%</span></span></span></th><td class="wisp-num">4h 8m</td><td class="wisp-num">1,883</td><td class="wisp-num">941</td><td class="wisp-num">2,825</td><td class="wisp-num">4,708</td><td class="wisp-num">9,415</td><td class="wisp-num">23,538</td><td class="wisp-num">15,350c</td><td class="wisp-num">26,098,504c</td><td class="wisp-num wisp-mythic">+30%</td></tr>
     <tr><th scope="row"><span class="wisp-cell"><span class="wisp-ic" style="--i:20" role="img" aria-label="Fusion Wisp"></span><span><b>Fusion Wisp <span class="wisp-lvl">Lvl 1,750</span></b><span class="wisp-eff">XP Boost 0.5% &rarr; 2.5%</span></span></span></th><td class="wisp-num">4h 42m</td><td class="wisp-num">2,167</td><td class="wisp-num">1,083</td><td class="wisp-num">3,251</td><td class="wisp-num">5,418</td><td class="wisp-num">10,835</td><td class="wisp-num">27,088</td><td class="wisp-num">19,700c</td><td class="wisp-num">38,658,821c</td><td class="wisp-num wisp-mythic">3%</td></tr>
     <tr><th scope="row"><span class="wisp-cell"><span class="wisp-ic" style="--i:21" role="img" aria-label="Antimatter Wisp"></span><span><b>Antimatter Wisp <span class="wisp-lvl">Lvl 2,000</span></b><span class="wisp-eff">Luck 2% &rarr; 10%</span></span></span></th><td class="wisp-num">5h 18m</td><td class="wisp-num">2,467</td><td class="wisp-num">1,233</td><td class="wisp-num">3,701</td><td class="wisp-num">6,168</td><td class="wisp-num">12,335</td><td class="wisp-num">30,838</td><td class="wisp-num">25,500c</td><td class="wisp-num">57,084,866c</td><td class="wisp-num wisp-mythic">12%</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Ghost Wisp" aria-label="Ghost Wisp"></span><span><b>Ghost Wisp <span class="wisp-lvl">Lvl 2,250</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">5h 53m</td><td class="wisp-num">2,767</td><td class="wisp-num">1,383</td><td class="wisp-num">4,151</td><td class="wisp-num">6,918</td><td class="wisp-num">13,835</td><td class="wisp-num">34,588</td><td class="wisp-num">32,940c</td><td class="wisp-num">83,252,631c</td><td class="wisp-num wisp-mythic">Pending</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Glass Wisp" aria-label="Glass Wisp"></span><span><b>Glass Wisp <span class="wisp-lvl">Lvl 2,500</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">6h 27m</td><td class="wisp-num">3,067</td><td class="wisp-num">1,533</td><td class="wisp-num">4,601</td><td class="wisp-num">7,668</td><td class="wisp-num">15,335</td><td class="wisp-num">38,338</td><td class="wisp-num">42,708c</td><td class="wisp-num">119,643,255c</td><td class="wisp-num wisp-mythic">Pending</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Gummy Wisp" aria-label="Gummy Wisp"></span><span><b>Gummy Wisp <span class="wisp-lvl">Lvl 2,750</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">7h 2m</td><td class="wisp-num">3,367</td><td class="wisp-num">1,683</td><td class="wisp-num">5,051</td><td class="wisp-num">8,418</td><td class="wisp-num">16,835</td><td class="wisp-num">42,088</td><td class="wisp-num">55,356c</td><td class="wisp-num">170,244,476c</td><td class="wisp-num wisp-mythic">Pending</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Holo Wisp" aria-label="Holo Wisp"></span><span><b>Holo Wisp <span class="wisp-lvl">Lvl 3,000</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">7h 35m</td><td class="wisp-num">3,667</td><td class="wisp-num">1,833</td><td class="wisp-num">5,501</td><td class="wisp-num">9,168</td><td class="wisp-num">18,335</td><td class="wisp-num">45,838</td><td class="wisp-num">71,964c</td><td class="wisp-num">241,041,275c</td><td class="wisp-num wisp-mythic">Pending</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Ghost Wisp" aria-label="Ghost Wisp"></span><span><b>Ghost Wisp <span class="wisp-lvl">Lvl 2,250</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">5h 53m</td><td class="wisp-num">2,767</td><td class="wisp-num">1,383</td><td class="wisp-num">4,151</td><td class="wisp-num">6,918</td><td class="wisp-num">13,835</td><td class="wisp-num">34,588</td><td class="wisp-num">32,940c</td><td class="wisp-num">83,252,631c</td><td class="wisp-num wisp-mythic">–</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Glass Wisp" aria-label="Glass Wisp"></span><span><b>Glass Wisp <span class="wisp-lvl">Lvl 2,500</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">6h 27m</td><td class="wisp-num">3,067</td><td class="wisp-num">1,533</td><td class="wisp-num">4,601</td><td class="wisp-num">7,668</td><td class="wisp-num">15,335</td><td class="wisp-num">38,338</td><td class="wisp-num">42,708c</td><td class="wisp-num">119,643,255c</td><td class="wisp-num wisp-mythic">–</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Gummy Wisp" aria-label="Gummy Wisp"></span><span><b>Gummy Wisp <span class="wisp-lvl">Lvl 2,750</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">7h 2m</td><td class="wisp-num">3,367</td><td class="wisp-num">1,683</td><td class="wisp-num">5,051</td><td class="wisp-num">8,418</td><td class="wisp-num">16,835</td><td class="wisp-num">42,088</td><td class="wisp-num">55,356c</td><td class="wisp-num">170,244,476c</td><td class="wisp-num wisp-mythic">–</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Holo Wisp" aria-label="Holo Wisp"></span><span><b>Holo Wisp <span class="wisp-lvl">Lvl 3,000</span></b><span class="wisp-eff">No perk yet</span></span></span></th><td class="wisp-num">7h 35m</td><td class="wisp-num">3,667</td><td class="wisp-num">1,833</td><td class="wisp-num">5,501</td><td class="wisp-num">9,168</td><td class="wisp-num">18,335</td><td class="wisp-num">45,838</td><td class="wisp-num">71,964c</td><td class="wisp-num">241,041,275c</td><td class="wisp-num wisp-mythic">–</td></tr>
   </tbody></table></div>
 
   <div class="sec-head" id="sec-wisp-list"><div class="sec-icon gold">&#x1F43E;</div><div><h2>Every Wisp</h2><p>The bonus each Wisp gives at each rarity</p></div></div>
@@ -2059,10 +2083,10 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     <tr><th scope="row"><span class="wisp-cell"><span class="wisp-ic" style="--i:19" role="img" aria-label="Cloud Wisp"></span><span><b>Cloud Wisp</b><span class="wisp-eff">AFK timer lasts longer</span><small>Lv 1500 &middot; Skilling</small></span></span></th><td class="wisp-num">+5%</td><td class="wisp-num">+10%</td><td class="wisp-num">+15%</td><td class="wisp-num">+20%</td><td class="wisp-num">+25%</td><td class="wisp-num">+30%</td></tr>
     <tr><th scope="row"><span class="wisp-cell"><span class="wisp-ic" style="--i:20" role="img" aria-label="Fusion Wisp"></span><span><b>Fusion Wisp</b><span class="wisp-eff">XP Boost</span><small>Lv 1750 &middot; Any</small></span></span></th><td class="wisp-num">0.5%</td><td class="wisp-num">1%</td><td class="wisp-num">1.5%</td><td class="wisp-num">2%</td><td class="wisp-num">2.5%</td><td class="wisp-num">3%</td></tr>
     <tr><th scope="row"><span class="wisp-cell"><span class="wisp-ic" style="--i:21" role="img" aria-label="Antimatter Wisp"></span><span><b>Antimatter Wisp</b><span class="wisp-eff">Luck</span><small>Lv 2000 &middot; Any</small></span></span></th><td class="wisp-num">2%</td><td class="wisp-num">4%</td><td class="wisp-num">6%</td><td class="wisp-num">8%</td><td class="wisp-num">10%</td><td class="wisp-num">12%</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Ghost Wisp" aria-label="Ghost Wisp"></span><span><b>Ghost Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 2250 &middot; Undecided</small></span></span></th><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Glass Wisp" aria-label="Glass Wisp"></span><span><b>Glass Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 2500 &middot; Undecided</small></span></span></th><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Gummy Wisp" aria-label="Gummy Wisp"></span><span><b>Gummy Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 2750 &middot; Undecided</small></span></span></th><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td></tr>
-    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Holo Wisp" aria-label="Holo Wisp"></span><span><b>Holo Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 3000 &middot; Undecided</small></span></span></th><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td><td class="wisp-num">Pending</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Ghost Wisp" aria-label="Ghost Wisp"></span><span><b>Ghost Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 2250 &middot; Undecided</small></span></span></th><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Glass Wisp" aria-label="Glass Wisp"></span><span><b>Glass Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 2500 &middot; Undecided</small></span></span></th><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Gummy Wisp" aria-label="Gummy Wisp"></span><span><b>Gummy Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 2750 &middot; Undecided</small></span></span></th><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td></tr>
+    <tr><th scope="row"><span class="wisp-cell"><span data-guide-icon data-icon="Holo Wisp" aria-label="Holo Wisp"></span><span><b>Holo Wisp</b><span class="wisp-eff">No perk yet</span><small>Lv 3000 &middot; Undecided</small></span></span></th><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td><td class="wisp-num">–</td></tr>
   </tbody></table></div>
 
   <div class="sec-head" id="sec-lodge-fuel"><div class="sec-icon">🔥</div><div><h2>Lure Fire &amp; Ore Trap</h2><p>Load fuel, collect Fur and upgrade your box</p></div></div>
@@ -2085,9 +2109,10 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
   <div class="card illust-card">
     <div class="illust scene" style="background:linear-gradient(135deg,#0a2a3a,#1a3a4a)">&#x1F3DD;&#xFE0F;&#x26F5;<br>&#x1F30A;</div>
     <div>
-      <p>Islands are <strong>procedurally generated</strong> and arranged in expanding rings (tiers) around the mainland. Higher tiers = higher-level resources, tougher mobs, and rarer drops.</p>
-      <p>Visit a <strong>Slime Statue</strong> on the mainland to fast-travel to charted islands, or sail there from the <strong>Port</strong>.</p>
-      <div class="tip">Each island has a Slime Statue for return teleports. Chart an island by visiting it!</div>
+      <p>The islands form loose rings around the mainland. Higher tiers tend to lie farther out.</p>
+      <p>Sail from the <strong>Port</strong>. Select the island’s <strong>Slime Statue</strong> to chart it. Select it again to open the travel menu. Mainland statues offer fast travel to charted islands.</p>
+      <p>Chart all 65 generated islands and Loch Slime Isle for the Globe Skin.</p>
+      <p>During the Christmas event, the Christmas Island statue unlocks fast travel only. Sign in to save that destination. Frosty’s Isle has no statue. Sail there or ride a mount across from Christmas Island.</p>
     </div>
   </div>
 
@@ -2098,7 +2123,7 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
   </div>
   <!-- AUTOGEN:boat-tiers START -->
   <div class="guide-table-wrap boat-reference boat-tiers" tabindex="0" role="region" aria-label="Boats and upgrade costs"><table class="guide-table"><caption>Boats and upgrade costs</caption><thead><tr><th scope="col">Boat</th><th scope="col">Sailing speed</th><th scope="col">Boost capacity</th><th scope="col">Logs / wood</th><th scope="col">Ores / stone</th></tr></thead><tbody>
-    <tr><th scope="row">Tin Skiff</th><td>9</td><td>100</td><td>Free starter boat</td><td>—</td></tr>
+    <tr><th scope="row">Tin Skiff</th><td>9</td><td>100</td><td>Free starter boat</td><td>–</td></tr>
     <tr><th scope="row">Copper Cutter</th><td>10.6</td><td>118</td><td><div class="boat-material"><span class="guide-item-icon" data-guide-icon data-icon="Oak Logs" aria-hidden="true"></span><span><strong>100</strong> × Oak Logs</span></div></td><td><div class="boat-material"><span class="guide-item-icon" data-guide-icon data-icon="Copper Ore" aria-hidden="true"></span><span><strong>50</strong> × Copper Ore</span></div></td></tr>
     <tr><th scope="row">Quartz Sloop</th><td>12.2</td><td>136</td><td><div class="boat-material"><span class="guide-item-icon" data-guide-icon data-icon="Willow Logs" aria-hidden="true"></span><span><strong>135</strong> × Willow Logs</span></div></td><td><div class="boat-material"><span class="guide-item-icon" data-guide-icon data-icon="Quartz Ore" aria-hidden="true"></span><span><strong>68</strong> × Quartz Ore</span></div></td></tr>
     <tr><th scope="row">Silver Brigantine</th><td>13.8</td><td>155</td><td><div class="boat-material"><span class="guide-item-icon" data-guide-icon data-icon="Palm Logs" aria-hidden="true"></span><span><strong>182</strong> × Palm Logs</span></div></td><td><div class="boat-material"><span class="guide-item-icon" data-guide-icon data-icon="Silver Ore" aria-hidden="true"></span><span><strong>91</strong> × Silver Ore</span></div></td></tr>
@@ -2146,15 +2171,18 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
   </tbody></table></div>
   <!-- AUTOGEN:boat-addons END -->
 
-  <div class="sec-head"><div class="sec-icon gold">&#x1F3AF;</div><div><h2>Tier System</h2><p>All island tiers are open to sail and chart</p></div></div>
+  <div class="sec-head"><div class="sec-icon gold">&#x1F3AF;</div><div><h2>Tier System</h2><p>You can sail to and chart every island tier at Explorer level 1.</p></div></div>
 
+  <div class="card"><p>Each resource has its own gathering requirements. Some island slimes require Explorer level 500 or 750 to fight.</p><p>These level limits apply to standard rare resources in each biome. Themed resources have separate requirements.</p></div>
   <div class="tier-strip">
-    <div class="tier-item"><span class="tier-badge" style="background:#a86a3a;color:#fff">T1-T2</span><span class="tier-name">Tiers 1&ndash;2</span><div class="tier-detail"><span>Open travel</span><span>Resources up to Lv 100</span></div></div>
-    <div class="tier-item"><span class="tier-badge" style="background:#7d8896;color:#fff">T3-T4</span><span class="tier-name">Tiers 3&ndash;4</span><div class="tier-detail"><span>Open travel</span><span>Resources up to Lv 200</span></div></div>
-    <div class="tier-item"><span class="tier-badge" style="background:#c89432;color:#fff">T5-T6</span><span class="tier-name">Tiers 5&ndash;6</span><div class="tier-detail"><span>Open travel</span><span>Resources up to Lv 350</span></div></div>
-    <div class="tier-item"><span class="tier-badge" style="background:#a8324a;color:#fff">T7-T8</span><span class="tier-name">Tiers 7&ndash;8</span><div class="tier-detail"><span>Open travel</span><span>Resources up to Lv 450</span></div></div>
-    <div class="tier-item" style="border-color:rgba(122,58,163,.3)"><span class="tier-badge" style="background:#7a3aa3;color:#fff">T9-T10</span><span class="tier-name">Tiers 9&ndash;10</span><div class="tier-detail"><span>Open travel</span><span>Resources up to Lv 500</span></div></div>
+    <div class="tier-item"><span class="tier-name">T2</span><span class="tier-meta">Up to Lv 270</span></div>
+    <div class="tier-item"><span class="tier-name">T3</span><span class="tier-meta">Up to Lv 325</span></div>
+    <div class="tier-item"><span class="tier-name">T4</span><span class="tier-meta">Up to Lv 400</span></div>
+    <div class="tier-item"><span class="tier-name">T5</span><span class="tier-meta">Up to Lv 450</span></div>
+    <div class="tier-item"><span class="tier-name">T6</span><span class="tier-meta">Up to Lv 2,000</span></div>
   </div>
+
+  <div class="card"><p>For themed resources, check your Woodcutting level for trees, Mining for rocks and Survival for berry bushes.</p><p>Ghost Shore 2,250 · Glass Isle 2,500 · Gummy Grove 2,750 · Holo Harbor 3,000</p></div>
 
   <div class="sec-head" id="sec-sailing-tasks"><div class="sec-icon" style="background:rgba(80,160,232,.08);border-color:rgba(80,160,232,.18)">&#x1F4CB;</div><div><h2>Sailing Master Tasks</h2><p>Balanced island objectives</p></div></div>
   <div class="card">
@@ -2175,8 +2203,8 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     <div class="tier-item"><span class="tier-swatch" style="background:#c69a4f"></span><span class="tier-name">Desert</span><span class="tier-meta">Cactus &bull; Sandstone Block &bull; Yucca Pulp</span></div>
     <div class="tier-item"><span class="tier-swatch" style="background:#7a2a26"></span><span class="tier-name">&#x1F30B; Volcanic</span><span class="tier-meta">Volcanic Tree &bull; Volcanic Logs &bull; Volcanic Ore &bull; Coral Rock</span></div>
     <div class="tier-item"><span class="tier-swatch" style="background:#9b5fa8"></span><span class="tier-name">&#x1F344; Mushroom</span><span class="tier-meta">Shroombark &bull; Spore Crystal &bull; Glow Cap &bull; Candy Spire</span></div>
-    <div class="tier-item" style="border-color:rgba(217,107,159,.2)"><span class="tier-swatch" style="background:#d96b9f"></span><span class="tier-name">Ribbon</span><span class="tier-meta">Ribbon Trees &bull; Candy Trees &bull; Root Trees &bull; Rare at T5+</span></div>
-    <div class="tier-item" style="border-color:rgba(52,92,92,.3)"><span class="tier-swatch" style="background:#345c5c"></span><span class="tier-name">Elder</span><span class="tier-meta">Elder Tree &bull; Astral Tree &bull; Star Ore &bull; Starbloom &bull; Rare at T7+</span></div>
+    <div class="tier-item" style="border-color:rgba(217,107,159,.2)"><span class="tier-swatch" style="background:#d96b9f"></span><span class="tier-name">Ribbon</span><span class="tier-meta">Ribbon Trees &bull; Candy Trees &bull; Root Trees &bull; T4–T6</span></div>
+    <div class="tier-item" style="border-color:rgba(52,92,92,.3)"><span class="tier-swatch" style="background:#345c5c"></span><span class="tier-name">Elder</span><span class="tier-meta">Elder Tree &bull; Astral Tree &bull; Star Ore &bull; Starbloom &bull; T6</span></div>
   </div>
 
   <div class="sec-head" id="sec-island-resources"><div class="sec-icon">&#x1FAA8;</div><div><h2>Biome-Exclusive Resources</h2><p>Only found on islands &bull; Train Woodcutting, Mining, or Survival</p></div></div>
@@ -2197,20 +2225,28 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
   </tbody></table></div>
   <!-- AUTOGEN:island-resources END -->
   <div class="tip">Look for each island’s biome resources after landing. The resource’s own skill requirement still applies even though sailing to the island has no tier lock.</div>
-  <div class="sec-head"><div class="sec-icon red">&#x1F9CA;</div><div><h2>Island Slime Mobs</h2><p>Combat encounters on procgen islands</p></div></div>
+  <div class="sec-head" id="sec-island-slime-mobs"><div class="sec-icon red">&#x1F9CA;</div><div><h2>Island Slimes</h2><p>The Explorer level is for combat. Open a slime to see drop chances.</p></div></div>
 
   <!-- AUTOGEN:bestiary-island START -->
-  <div class="bestiary">
-    <div class="mob-card"><div class="mob-icon">🟩</div><div class="mob-info"><div class="mob-name">Tiny Slime</div><div class="mob-stats"><span>❤️ 80</span><span>T1-T2</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">🐌</div><div class="mob-info"><div class="mob-name">Snail Slime</div><div class="mob-stats"><span>❤️ 108</span><span>T2-T3</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">🐛</div><div class="mob-info"><div class="mob-name">Slime Slug</div><div class="mob-stats"><span>❤️ 207</span><span>T7-T8</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">❄️</div><div class="mob-info"><div class="mob-name">Frost Slime</div><div class="mob-stats"><span>❤️ 240</span><span>T3-T4 • Snow</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">🪨</div><div class="mob-info"><div class="mob-name">Stone Slime</div><div class="mob-stats"><span>❤️ 273</span><span>T4-T5</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">🦔</div><div class="mob-info"><div class="mob-name">Spike Slime</div><div class="mob-stats"><span>❤️ 337</span><span>T8-T9</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">🔥</div><div class="mob-info"><div class="mob-name">Magma Slime</div><div class="mob-stats"><span>❤️ 400</span><span>T5-T6 • Volcanic</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">⬛</div><div class="mob-info"><div class="mob-name">Obsidian Slime</div><div class="mob-stats"><span>❤️ 577</span><span>T6-T7</span></div><div class="mob-loot">Bone</div></div></div>
-    <div class="mob-card"><div class="mob-icon">💪</div><div class="mob-info"><div class="mob-name">Brute Slime</div><div class="mob-stats"><span>❤️ 1,371</span><span>T9-T10</span></div><div class="mob-loot">Bone</div></div></div>
-  </div>
+  <div class="guide-table-wrap island-slimes" tabindex="0" role="region" aria-label="Slimes on generated islands"><table class="guide-table"><caption>Slimes on generated islands</caption><thead><tr><th scope="col">Slime <small>Drop</small></th><th scope="col">HP</th><th scope="col">Explorer</th><th scope="col">Location</th></tr></thead><tbody>
+    <tr><th scope="row"><a href="wiki/creatures/tiny-slime.html">Tiny Slime</a> <small>Bone</small></th><td>80</td><td>1</td><td>T2–T6 <small data-no-wiki>Temperate · Tropical</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/snail-slime.html">Snail Slime</a> <small>Bone</small></th><td>108</td><td>1</td><td>T2–T6 <small data-no-wiki>Temperate · Tropical · Desert</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/slime-slug.html">Slime Slug</a> <small>Bone</small></th><td>207</td><td>1</td><td>T3–T6 <small data-no-wiki>Mushroom</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/frost-slime.html">Frost Slime</a> <small>Bone</small></th><td>240</td><td>1</td><td>T2–T3 <small data-no-wiki>Snow</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/stone-slime.html">Stone Slime</a> <small>Bone</small></th><td>273</td><td>1</td><td>T2, T3, T4, T6 <small data-no-wiki>Desert</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/spike-slime.html">Spike Slime</a> <small>Bone</small></th><td>337</td><td>1</td><td>T3–T6 <small data-no-wiki>Mushroom</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/magma-slime.html">Magma Slime</a> <small>Bone</small></th><td>400</td><td>1</td><td>T3, T4, T6 <small data-no-wiki>Volcanic</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/obsidian-slime.html">Obsidian Slime</a> <small>Bone</small></th><td>577</td><td>1</td><td>T3, T4, T6 <small data-no-wiki>Volcanic · Elder</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/brute-slime.html">Brute Slime</a> <small>Bone</small></th><td>1,371</td><td>1</td><td>T4–T6</td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/puff-slime.html">Puff Slime</a> <small>Slime Shard</small></th><td>2,390</td><td>500</td><td>T5–T6 <small data-no-wiki>Ribbon · Mushroom</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/storm-slime.html">Storm Slime</a> <small>Slime Shard</small></th><td>2,602</td><td>500</td><td>T6 <small data-no-wiki>Elder</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/dino-slime.html">Dino Slime</a> <small>Slime Shard</small></th><td>3,024</td><td>500</td><td>T5–T6 <small data-no-wiki>Tropical</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/geode-slime.html">Geode Slime</a> <small>Slime Shard</small></th><td>3,233</td><td>500</td><td>T6 <small data-no-wiki>Volcanic · Desert</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/relic-slime.html">Relic Slime</a> <small>Slime Shard</small></th><td>3,649</td><td>500</td><td>T5–T6 <small data-no-wiki>Elder · Temperate</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/cobra-slime.html">Cobra Slime</a> <small>Slime Core</small></th><td>6,752</td><td>750</td><td>T6 <small data-no-wiki>Elder · Temperate · Volcanic · Desert</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/chomper-slime.html">Chomper Slime</a> <small>Slime Core</small></th><td>8,177</td><td>750</td><td>T6 <small data-no-wiki>Elder · Temperate · Ribbon</small></td></tr>
+    <tr><th scope="row"><a href="wiki/creatures/tank-slime.html">Tank Slime</a> <small>Slime Core</small></th><td>10,000</td><td>750</td><td>T6 <small data-no-wiki>Temperate · Elder · Tropical · Mushroom</small></td></tr>
+  </tbody></table></div>
   <!-- AUTOGEN:bestiary-island END -->
 
 </div>
@@ -2554,35 +2590,30 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
     <p>Channeling trains <strong>Faith</strong>. After channeling, use the <strong>Channel Vision</strong> window to walk around and collect the orbs that appear. The event panel shows your charge and remaining time; longer charging improves the reward.</p>
   </div>
 
-  <div class="sec-head" id="sec-pet-garden"><div class="sec-icon" style="background:rgba(80,200,120,.1);border-color:rgba(80,200,120,.2)">&#x1F3E1;</div><div><h2>Pet Garden</h2><p>Unlock powerful passive perks</p></div></div>
+  <div class="sec-head" id="sec-pet-garden"><div class="sec-icon" style="background:rgba(80,200,120,.1);border-color:rgba(80,200,120,.2)">&#x1F3E1;</div><div><h2>Pet Garden</h2><p>Slimelet training and companion perks</p></div></div>
   <div class="card">
-    <p style="margin-top:0">Find or craft <strong>Pet Scrolls</strong>, then feed them to an equipped pet in the Pet Garden to unlock charges. Each charge powers a specific perk.</p>
-    <div class="tier-strip">
-      <div class="tier-item" data-icon="Venom Scroll"><span class="tier-swatch" style="background:#7ad46b"></span><span class="tier-name">Venom Scroll &rarr; Auto-loot</span><span class="tier-meta">10 charges &bull; pick up ground drops near you</span></div>
-      <div class="tier-item" data-icon="Frost Scroll"><span class="tier-swatch" style="background:#a8a2aa"></span><span class="tier-name">Frost Scroll &rarr; Pocket Bank</span><span class="tier-meta">5 charges &bull; press B to deposit all items</span></div>
-      <div class="tier-item" data-icon="Gooey Scroll"><span class="tier-swatch" style="background:#9bdd6a"></span><span class="tier-name">Gooey Scroll &rarr; Auto-eat</span><span class="tier-meta">10 charges &bull; eats quick food below 30% HP</span></div>
-      <div class="tier-item" data-icon="Stone Scroll"><span class="tier-swatch" style="background:#8ee0ff"></span><span class="tier-name">Stone Scroll &rarr; Teleport</span><span class="tier-meta">2 charges &bull; press T + click big map</span></div>
-      <div class="tier-item" data-icon="Dragon Scroll"><span class="tier-swatch" style="background:#ff8040"></span><span class="tier-name">Dragon Scroll &rarr; Combat Overload</span><span class="tier-meta">1 charge &bull; press X for 2x damage</span></div>
-      <div class="tier-item" data-icon="Skele Scroll"><span class="tier-swatch" style="background:#d8d8f0"></span><span class="tier-name">Skele/Bone Scroll &rarr; Alch</span><span class="tier-meta">3 charges &bull; right-click a bag item to Alch it for 1.5x coins</span></div>
-      <div class="tier-item" data-icon="Spider Scroll"><span class="tier-swatch" style="background:#8b4789"></span><span class="tier-name">Spider Scroll &rarr; Pocket Horse</span><span class="tier-meta">3 charges &bull; press H to mount anywhere</span></div>
-      <div class="tier-item" data-icon="Wizard Scroll"><span class="tier-swatch" style="background:#b078ff"></span><span class="tier-name">Wizard Scroll &rarr; Frenzy Surge</span><span class="tier-meta">3 charges &bull; press F for 2.5x frenzy chance</span></div>
-      <div class="tier-item" data-icon="Alien Scroll"><span class="tier-swatch" style="background:#5ee0ff"></span><span class="tier-name">Alien Scroll &rarr; Comet Shower</span><span class="tier-meta">10 charges &bull; press P for meteors + party buff</span></div>
-      <div class="tier-item" data-icon="Rat Scroll"><span class="tier-swatch"></span><span class="tier-name">Rat Scroll → Def Shred</span><span class="tier-meta">5 charges • R: reduce a target’s defence</span></div>
-      <div class="tier-item" data-icon="Flower Scroll"><span class="tier-swatch"></span><span class="tier-name">Flower Scroll → Pet Call</span><span class="tier-meta">3 charges • C: pets empower your next hits</span></div>
-      <div class="tier-item" data-icon="Swamp Scroll"><span class="tier-swatch"></span><span class="tier-name">Swamp Scroll → Giga Mode</span><span class="tier-meta">3 charges • V: grow and scatter nearby mobs</span></div>
-    </div>
-    <p style="margin-bottom:6px;margin-top:10px"><strong style="color:#7af0ff">How pets work:</strong></p>
-    <ul style="margin:6px 0 8px 22px;padding:0;line-height:1.7">
-      <li>Pets are bought from the <strong>Task Board &rarr; Pet Garden</strong> with <strong>Slime Coin</strong> (cheap, currently the only currency).</li>
-      <li>You can <strong>own up to 12 pets</strong> but only <strong>1 can be equipped</strong> at a time. Unequipped pets stay in the garden and slowly gather stuff for you.</li>
-      <li>To unlock a perk, equip a pet and feed it a scroll. There are <strong>12 charge perks total</strong> - see them under the pets tab in the emote panel.</li>
-      <li>Pets <strong>don&rsquo;t die</strong> if hunger/happiness hits 0. On level-up they have a chance to save you a scroll.</li>
-      <li><strong>Release a pet</strong> to sell it back - no coin loss currently.</li>
-      <li><strong>Resource scrolls</strong> (Woodcut/Mining/Fishing) feed your pet&rsquo;s skilling levels. Pets also gain a little XP passively when you gather.</li>
-      <li>Pet <strong>traits</strong> (Lumberjack, Angler, Miner, Flat, Hardy&hellip;) are mostly cosmetic right now - stats were stripped. Lumberjack-style traits may grant 2x scroll bonuses in a future update.</li>
-    </ul>
-    <p><a href="#sec-boss-scrolls">All boss-scroll recipes, levels and ingredients</a> are listed under Scribing.</p>
-    <p style="margin-top:8px;font-size:12px;color:#9bb"><strong>Resource scrolls:</strong> Lumber Scroll I-XI, Mining Scroll I-XI, and Fishing Scroll I-XI are crafted from 1 Blank Scroll + 50 matching resources. Feeding them grants pet skill XP by tier.</p>
+    <p>Talk to Farmer Sprout to hatch your first slimelet for free. The Garden holds 12 slimelets. Equip one as your companion to use perks.</p>
+    <p>Feed <a href="#sec-boss-scrolls">boss scrolls</a> to any slimelet. Feeding raises its Power and adds charges to a shared pool. Your active companion’s Power affects the chance to save a charge.</p>
+    <!-- AUTOGEN:pet-perks START -->
+  <div class="guide-table-wrap" tabindex="0" role="region" aria-label="Companion perks"><table class="guide-table"><caption>Companion perks</caption><thead><tr><th scope="col">Scroll</th><th scope="col">Charges</th><th scope="col">Perk</th><th scope="col">Default key</th><th scope="col">Effect</th></tr></thead><tbody>
+    <tr><th scope="row">Hippo Scroll</th><td>10</td><td>Auto-buff</td><td>Automatic</td><td>Drinks your chosen potions when their effects expire</td></tr>
+    <tr><th scope="row">Venom Scroll</th><td>10</td><td>Auto-loot</td><td>Automatic</td><td>Drops within 4u auto-pickup</td></tr>
+    <tr><th scope="row">Frost Scroll</th><td>5</td><td>Pocket Bank</td><td><kbd>B</kbd></td><td>Deposit stackables anywhere</td></tr>
+    <tr><th scope="row">Gooey Scroll</th><td>10</td><td>Auto-eat</td><td>Automatic</td><td>Eats quick food when HP&lt;30%</td></tr>
+    <tr><th scope="row">Stone Scroll</th><td>2</td><td>Teleport</td><td><kbd>T</kbd></td><td>T jumps to cursor; over the map, T jumps to the map cursor</td></tr>
+    <tr><th scope="row">Dragon Scroll</th><td>1</td><td>Combat Overload</td><td><kbd>X</kbd></td><td>2× damage for 10s (120s CD)</td></tr>
+    <tr><th scope="row">Skele Scroll or Bone Scroll</th><td>3</td><td>Alch</td><td>Right-click</td><td>Right-click a bag item to Alch it for 1.5x coins</td></tr>
+    <tr><th scope="row">Spider Scroll</th><td>3</td><td>Pocket Horse</td><td><kbd>H</kbd></td><td>Mount your horse anywhere</td></tr>
+    <tr><th scope="row">Wizard Scroll</th><td>3</td><td>Frenzy Surge</td><td><kbd>F</kbd></td><td>2.5× frenzy chance 10 min</td></tr>
+    <tr><th scope="row">Alien Scroll</th><td>10</td><td>Comet Shower</td><td><kbd>P</kbd></td><td>Arm a comet cursor, then click to call meteors + 30% dmg/spd 10s</td></tr>
+    <tr><th scope="row">Swamp Scroll</th><td>3</td><td>Giga Mode</td><td><kbd>V</kbd></td><td>Grow huge + stomp nearby enemies for 1% max HP</td></tr>
+    <tr><th scope="row">Flower Scroll</th><td>3</td><td>Pet Call</td><td><kbd>C</kbd></td><td>Your pets empower your next hits one-by-one</td></tr>
+    <tr><th scope="row">Rat Scroll</th><td>5</td><td>Def Shred</td><td><kbd>R</kbd></td><td>Fling a rat-slime → target -30% defence, stacks, permanent</td></tr>
+    <tr><th scope="row">Croc Scroll</th><td>2</td><td>Croc Jaws</td><td><kbd>J</kbd></td><td>Kill gear you pick up is salvaged for 5 min (right-click to choose rarities)</td></tr>
+  </tbody></table></div>
+  <!-- AUTOGEN:pet-perks END -->
+    <p>Each worker needs Tree Meat in the shared trough. Plant Magic Seeds for a gathering XP bonus. Feed <a href="#sec-resource-scrolls">resource scrolls</a> to train a slimelet’s skills. A matching nature doubles XP from Lumber, Mining and Fishing scrolls. Hunting scrolls give fixed XP.</p>
+    <p>See <a href="wiki/topics/pet-garden.html">Pet Garden</a> for care, food, natures and scroll XP.</p>
   </div>
 
   <div class="sec-head" id="sec-enhancement-tip"><div class="sec-icon">✦</div><div><h2>SlimePower Enhancement</h2><p>SP20 cap • SP10 floor • permanent SP15+</p></div></div>
@@ -2719,7 +2750,7 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
 
     <div class="card faq-card">
       <div class="faq-q"><span class="faq-topic topic-items">Special Drops</span><span>What do Magic Seeds, Bird Nests, Eggplants, Golden Fish, and Uncut Gems do?</span></div>
-      <div class="faq-a"><strong>Magic Seeds</strong> go in the Pet Garden and keep pets full for 10 hours each. <strong>Bird Nests</strong> combine with Health Potions from the store to make Enhanced Health Potions. <strong>Eggplants</strong> are legendary survival food that heal 500 HP, and can also be sold or composted. <strong>Golden Fish</strong> can be fed to friendly sea life you meet while sailing. <strong>Uncut Gems</strong> are used by Cap'n Bubbles to reroll sailing contracts.</div>
+      <div class="faq-a">Plant <strong>Magic Seeds</strong> in the <a href="#sec-pet-garden">Pet Garden</a> for +10% gathering XP for 10 hours per seed. Combine a <strong>Bird Nest</strong> with a Health Potion to make an Enhanced Health Potion. Eat <a href="wiki/items/eggplant.html">Eggplants</a> to restore HP, sell them or use them as compost. Feed <strong>Golden Fish</strong> to dolphins and whales for gifts. Spend <strong>Uncut Gems</strong> at Cap'n Bubbles to reroll unlocked sailing contracts.</div>
     </div>
 
     <div class="card faq-card">
@@ -2739,7 +2770,7 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
 
     <div class="card faq-card">
       <div class="faq-q"><span class="faq-topic topic-ranged">Arrows</span><span>Do I need arrows for ranged?</span></div>
-      <div class="faq-a">Arrows are optional currently, but they improve your ranged damage when crafted and equipped.</div>
+      <div class="faq-a">Equip arrows for bonus Ranged damage.</div>
     </div>
 
     <div class="card faq-card">
@@ -2779,12 +2810,12 @@ skilling = (Fishing + Mining + Woodcutting + Cooking + Survival
 
     <div class="card faq-card">
       <div class="faq-q"><span class="faq-topic topic-pets">Perks</span><span>How do I use pet perks?</span></div>
-      <div class="faq-a">Feed boss scrolls to an equipped pet, then use the pet tab in the emote panel. Pet perks include Pocket Bank, Auto-eat, Teleport, Frenzy Surge, and more.</div>
+      <div class="faq-a">Feed boss scrolls to any slimelet, equip a companion and open the pet tab in the emote panel. Pet perks include Pocket Bank, Auto-eat, Teleport, Frenzy Surge, and more.</div>
     </div>
 
     <div class="card faq-card">
       <div class="faq-q"><span class="faq-topic topic-pets">Bank</span><span>How do I bank from a node?</span></div>
-      <div class="faq-a">Unlock the <strong>Pocket Bank</strong> pet perk, then press <kbd>B</kbd> to deposit all items.</div>
+      <div class="faq-a">Unlock the <strong>Pocket Bank</strong> pet perk, then press <kbd>B</kbd> to deposit stackable items.</div>
     </div>
 
     <div class="card faq-card">
@@ -2903,16 +2934,25 @@ document.addEventListener("click",e=>{
   }
 });
 /* Deep-link: guide.html?embed#sec-woodcutting → switch to gather tab, scroll to section */
-function _handleHash(){
+function _handleHash({initial=false}={}){
   const h=location.hash.replace("#","");if(!h)return;
   const el=document.getElementById(h);if(!el)return;
   const panel=el.closest(".tab-content");
   if(panel){const tabName=panel.id.replace("tab-","");_switchTab(tabName);}
   const collapse=el.closest(".skill-collapse");
   if(collapse){collapse.classList.add("is-open");const row=document.querySelector('.skill-row[data-skill="'+collapse.id+'"]');row?.classList.add("is-open");row?.setAttribute("aria-expanded","true");}
-  setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),100);
+  if(initial){
+    // The deferred search and wiki bars change the height above the tabs.
+    document.addEventListener("DOMContentLoaded",()=>{
+      updateNavHeight();
+      requestAnimationFrame(()=>el.scrollIntoView({behavior:"instant",block:"start"}));
+    },{once:true});
+    return;
+  }
+  const instant = panel?.id==="tab-food" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(()=>el.scrollIntoView({behavior:instant?"instant":"smooth",block:"start"}),100);
 }
-_handleHash();
+_handleHash({initial:true});
 window.addEventListener("hashchange",_handleHash);
 // Handle repeated links too: clicking the same fragment must reveal a hidden tab again.
 document.addEventListener("click",e=>{
@@ -3124,7 +3164,7 @@ fetch("icons.json").then(r=>r.ok?r.json():null).then(data=>{
     if(!swatch||(!label&&!row.dataset.icon))return;
     let name=label?.textContent.trim()||row.dataset.icon;
     name=name.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}]+\s*/u,"");
-    name=name.replace(/^Lv\d+\s*[-–—]\s*/,"");
+    name=name.replace(/^Lv\d+\s*[-–]\s*/,"");
     if(name.includes("→"))name=name.split("→").pop().trim();
     // Exact item names win: Pineapple is a crop, Pineapple Berry is a separate item.
     const key=row.dataset.icon||(data[name]?name:aliases[name]);

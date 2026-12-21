@@ -58,7 +58,6 @@ function _path(points) {
 export function lineChart(data, { width = 600, height = 240, color = "#50e878", label = "" } = {}) {
   if (!data?.length) return _emptyState(width, height, "No data yet - graphs fill in after a few snapshots.");
   const pad = { l: 60, r: 20, t: 22, b: 32 };
-  const w = width - pad.l - pad.r;
   const h = height - pad.t - pad.b;
   const ts = data.map(d => +new Date(d.t));
   const vs = data.map(d => +d.v);
@@ -73,10 +72,6 @@ export function lineChart(data, { width = 600, height = 240, color = "#50e878", 
   }
   const tSpan = Math.max(1, t1 - t0);
   const vSpan = Math.max(1, vmax - vmin);
-  const points = data.map((d, i) => [
-    pad.l + ((+new Date(d.t) - t0) / tSpan) * w,
-    pad.t + h - ((+d.v - vmin) / vSpan) * h,
-  ]);
 
   /* Y-axis ticks: 4 evenly spaced. */
   const yTicks = [];
@@ -91,6 +86,13 @@ export function lineChart(data, { width = 600, height = 240, color = "#50e878", 
     yTicks.length = 1;
     yTicks[0] = { y: pad.t + h / 2, label: nfShort(vs[0]) };
   }
+  // Leave space for large XP totals at 13px monospace, including the tick gap.
+  for (const { label } of yTicks) pad.l = Math.max(pad.l, 10 + label.length * 8);
+  const w = width - pad.l - pad.r;
+  const points = data.map(d => [
+    pad.l + ((+new Date(d.t) - t0) / tSpan) * w,
+    pad.t + h - ((+d.v - vmin) / vSpan) * h,
+  ]);
   /* X-axis ticks: ~5 dates evenly spaced. */
   const xTicks = [];
   const NX = Math.min(5, data.length);
