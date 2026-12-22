@@ -1,5 +1,20 @@
 [
   {
+    "version": "v2341",
+    "date": "2026-12-22",
+    "title": "Boss remakes and arenas",
+    "entries": [
+      "Remade Swamp Frog, Skele Slime and his crowslimes.",
+      "New arenas for Frog, Skele, Snake, Croc and Rock Golem.",
+      "Improved Dino, Lion, Wizard, Yeti, Crypt, Dojo, and Snail arenas.",
+      "Try any Wisp and rarity in the DPS calculator, even if you don’t own it.",
+      "Added Indonesian translations for clues and challenges.",
+      "Fixed clickboxes for Slime Daddy and other bosses.",
+      "Fixed chat names staying green when a skin changed while connecting.",
+      "Optimized SlimeFoot fight when throwing objects or many players attacking."
+    ]
+  },
+  {
     "version": "v2340",
     "date": "2026-12-22",
     "title": "Chat, Refresh Charms and boss remakes",
