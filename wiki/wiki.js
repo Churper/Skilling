@@ -15,9 +15,16 @@
   const status = results.querySelector('.search-status');
   let catalog;
   let pending;
+  let timer;
   let serial = 0;
-  function closeSearch() { results.hidden = true; input.setAttribute('aria-expanded', 'false'); }
-  async function search() {
+  function closeSearch() {
+    clearTimeout(timer);
+    serial++;
+    results.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+  }
+  async function search(openFirst = false) {
+    clearTimeout(timer);
     const request = ++serial;
     const query = normal(input.value);
     if (!query) { closeSearch(); return; }
@@ -29,7 +36,7 @@
         pending ||= fetch(`${root}search.json`, { cache: 'no-cache' }).then(response => {
           if (!response.ok) throw new Error('Search index unavailable');
           return response.json();
-        });
+        }).finally(() => { pending = null; });
         catalog = await pending;
       }
       if (request !== serial) return;
@@ -58,29 +65,38 @@
         const kind = document.createElement('small'); kind.textContent = entry.kind;
         copy.append(title, kind); link.append(art, copy); resultLinks.append(link);
       }
+      if (openFirst && document.activeElement === input) resultLinks.firstElementChild?.click();
     } catch {
       if (request !== serial) return;
-      pending = null;
       status.textContent = 'Search could not load. Browse the category directory or try again.';
       resultLinks.replaceChildren();
       const link = document.createElement('a'); link.href = `${root}categories/index.html`; link.textContent = 'Browse all categories'; resultLinks.append(link);
     }
   }
-  let timer;
-  input.addEventListener('input', () => { clearTimeout(timer); serial++; timer = setTimeout(search, 100); });
-  input.addEventListener('focus', () => { if (input.value) search(); });
+  input.addEventListener('input', () => {
+    closeSearch();
+    resultLinks.replaceChildren();
+    if (input.value) timer = setTimeout(search, 100);
+  });
+  input.addEventListener('focus', () => { if (input.value && results.hidden) search(); });
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest('input,textarea,select,[contenteditable]')) { event.preventDefault(); input.focus(); }
-    if (event.key === 'Escape') { closeSearch(); if (results.contains(event.target)) input.focus(); }
+    if (event.key === 'Escape') { if (results.contains(event.target)) input.focus(); closeSearch(); return; }
+    if (event.key === 'Enter' && event.target === input && !event.isComposing) {
+      event.preventDefault();
+      if (results.hidden || !resultLinks.firstElementChild) search(true);
+      else resultLinks.firstElementChild.click();
+      return;
+    }
     if (results.hidden || !(event.target === input || results.contains(event.target))) return;
     const links = [...resultLinks.querySelectorAll('a')];
     if (!links.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       const index = links.indexOf(event.target);
-      links[(index + (event.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
+      const next = event.key === 'ArrowDown' ? index + 1 : (index < 0 ? -1 : index - 1);
+      links[(next + links.length) % links.length].focus();
     }
-    if (event.key === 'Enter' && event.target === input) { event.preventDefault(); links[0].click(); }
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.site-search')) closeSearch(); });
   document.querySelector('.menu-toggle').addEventListener('click', event => {

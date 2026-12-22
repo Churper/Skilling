@@ -1,5 +1,24 @@
 [
   {
+    "version": "v2340",
+    "date": "2026-12-22",
+    "title": "Chat, Refresh Charms and boss remakes",
+    "entries": [
+      "Drag the top of chat to make it taller/shorter or right click to reset it.",
+      "Refresh Charms try again if the first attempt gets lost from connection issues.",
+      "Higher tier ores and fish added to Waterlogged Log, Sea Rock and Tangled Net loot.",
+      "SlimeFoot can throw trees, rocks and bushes on higher tier islands.",
+      "Added wiki guides for Pet Call and all 13 other pet scroll abilities.",
+      "Remade the Dragon, Slime Daddy, and Rat boss models.",
+      "New arenas for Dragon, Hippo, Giant Rat and Bee and Slime Daddy.",
+      "Other combat styles can now deal 10% damage to Slime Daddy’s small slimes.",
+      "Fixed pets ignoring saved Auto-loot filters after login.",
+      "Fixed loot pickups failing after reconnecting during a boss fight.",
+      "Fixed delayed rewards when switching accounts during a gear change.",
+      "Fixed boss loot remaining invisible after a temporary connection sync issue."
+    ]
+  },
+  {
     "version": "v2339",
     "date": "2026-12-20",
     "title": "Bee and Wizard remodels, banking and Loot Logs",
