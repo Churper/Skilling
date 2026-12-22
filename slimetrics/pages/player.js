@@ -317,7 +317,8 @@ function wire($page, NAME, _state, loadPanels) {
   const btn = $page.querySelector("#st-update");
   if (btn) btn.addEventListener("click", async () => {
     btn.disabled = true; btn.textContent = "Updating…";
-    const r = await api.requestUpdate(NAME);
+    // Network failures and HTTP errors use the same manual retry as a refusal.
+    const r = await api.requestUpdate(NAME).catch(() => null);
     if (r?.ok && r.snapshotted) {
       btn.textContent = "Snapshot taken - reloading";
       bustCache();

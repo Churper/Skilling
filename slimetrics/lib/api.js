@@ -20,7 +20,8 @@ const HEADERS = {
    older than the entry's own TTL. All storage access is guarded so private
    mode / quota / disabled storage degrade gracefully to memory-only. */
 const _cache = new Map();   // key → { ts, data, expiry }
-const _inflight = new Map();
+let _pendingReads = new Map();
+const _pendingUpdates = new Map();
 const _SS_PREFIX = "st:rpc:";
 const LOOT_RPC = "slimetrics_player_loot";
 const OVERVIEW_RPC = "slimetrics_player_overview";
@@ -62,7 +63,8 @@ async function rpc(name, args = {}, { ttlMs = 60_000 } = {}) {
     if (ss) { _cache.set(key, ss); hit = ss; }
   }
   if (hit && hit.expiry > now) return hit.data;
-  if (_inflight.has(key)) return _inflight.get(key);
+  const pending = ttlMs > 0 ? _pendingReads : _pendingUpdates;
+  if (pending.has(key)) return pending.get(key);
   const p = (async () => {
     try {
       const res = await fetch(REST_URL + name, {
@@ -80,6 +82,7 @@ async function rpc(name, args = {}, { ttlMs = 60_000 } = {}) {
         // An exclusion can arrive while this older public log is in flight.
         const latest = name === LOOT_RPC && _cache.get(key);
         if (latest?.withheld && latest.expiry > Date.now()) return latest.data;
+        if (pending !== _pendingReads) return data;
         if (name === OVERVIEW_RPC && data?.ok && data.loot_log !== undefined)
           syncLootVisibility(args, data.loot_log, now);
         const ent = { ts: now, data, expiry: now + ttlMs };
@@ -88,14 +91,17 @@ async function rpc(name, args = {}, { ttlMs = 60_000 } = {}) {
       }
       return data;
     } finally {
-      _inflight.delete(key);
+      pending.delete(key);
     }
   })();
-  _inflight.set(key, p);
+  pending.set(key, p);
   return p;
 }
 
 export function bustCache() {
+  // Reads started before the snapshot can finish for their callers, but
+  // cannot fill either cache or remove a newer read. Keep writes deduplicated.
+  _pendingReads = new Map();
   _cache.clear();
   try {
     for (let i = sessionStorage.length - 1; i >= 0; i--) {
