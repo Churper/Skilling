@@ -1,5 +1,30 @@
 [
   {
+    "version": "v2342",
+    "date": "2026-12-23",
+    "title": "Boss remakes and fixes",
+    "entries": [
+      "Remade the Rock Golem, Spider Boss and Frost Yeti models.",
+      "Widened the Spider Boss’s arena.",
+      "The Spider Boss backs away less when using melee.",
+      "Improved visuals of the ground in Alien boss.",
+      "Skele’s falling skulls land deeper in the ground.",
+      "Potions you pick up stack in your Bamboo Jug if it already holds that potion.",
+      "Thinner shoreline foam and smoother ripples around Snake.",
+      "Dying cancels the Spider Boss’s swing or pounce.",
+      "Melee swings no longer stutter when the Spider Boss backs away.",
+      "Leaving Rock Golem’s arena cancels his prayer attack.",
+      "Fixed Lion and his statues sometimes failing to appear.",
+      "Slimes now wade in Snake’s arena.",
+      "Yeti braziers accept freshly chopped logs.",
+      "Croc Jaws pickups no longer stall Pocket Bank or boss travel.",
+      "Ordinary Solar and Lunar gear now follows your Auto-loot rarity setting.",
+      "Gathering resumes on reconnect with an active Refresh Charm.",
+      "Closing the DPS calculator no longer clears your presets.",
+      "Replaced the Task Board’s default Windows scrollbar."
+    ]
+  },
+  {
     "version": "v2341",
     "date": "2026-12-22",
     "title": "Boss remakes and arenas",
