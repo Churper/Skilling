@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2343">
+  <link rel="stylesheet" href="./style.css?v=2344">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
@@ -1067,6 +1067,7 @@
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Background FPS</span><span class="stg-hint">Throttle rendering when window is unfocused</span></span><span class="stg-ctrl"><select id="setting-bg-fps" class="stg-sel"><option value="0">Disabled</option><option value="1">1 fps</option><option value="5">5 fps</option><option value="10">10 fps</option><option value="15">15 fps</option><option value="30">30 fps</option></select></span></div>
           <label class="stg-row" hidden><span class="stg-label">Reduced Particles</span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-reduced-particles"><span class="stg-tog-track"></span></label></span></label>
           <div class="stg-section-title">Performance</div>
+          <div class="stg-row"><span class="stg-label">Graphics</span><span class="stg-ctrl"><select id="setting-graphics-preset" class="stg-sel"><option value="default" selected>Default</option><option value="fast">Fast</option><option value="potato">Potato (Minimum Everything)</option><option value="custom" hidden>Custom</option></select></span></div>
           <div class="stg-row"><span class="stg-label">Render Scale</span><span class="stg-ctrl"><select id="setting-dpr" class="stg-sel"><option value="0.5">0.5x (Fast)</option><option value="0.75">0.75x</option><option value="1" selected>1x (Default)</option><option value="1.5">1.5x</option><option value="2">2x (Sharp)</option></select></span></div>
           <div class="stg-row"><span class="stg-label">Render Distance</span><span class="stg-ctrl"><select id="setting-render-dist" class="stg-sel"><option value="0">Potato (1 chunk)</option><option value="1" selected>Normal (3×3)</option><option value="2">Extra (5×5)</option><option value="3">GTX (7×7)</option><option value="4">NASA (9×9)</option><option value="5">Don't (11×11)</option><option value="6">Stop (13×13)</option><option value="7">RIP (15×15)</option></select></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">Lighting Quality</span><span class="stg-hint">Ultra adds hero light for player and key NPCs</span></span><span class="stg-ctrl"><select id="setting-light-quality" class="stg-sel"><option value="max">Max (Cinematic)</option><option value="ultra" selected>Ultra (Default)</option><option value="high">High</option><option value="low">Low (Perf)</option><option value="off">Off (No Lights)</option></select></span></div>
@@ -1087,7 +1088,6 @@
             <div class="stg-row"><span class="stg-label">Disable Click Marks</span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-no-ground-fx"><span class="stg-tog-track"></span></label></span></div>
             <div class="stg-row"><span class="stg-label">Disable Shoreline Foam</span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-no-foam"><span class="stg-tog-track"></span></label></span></div>
           </div>
-          <button type="button" id="setting-potato-btn" class="stg-reset-btn" style="background:rgba(255,100,40,.15);color:#ff6428;border-color:rgba(255,100,40,.3)">&#x1F954; Potato Mode (Minimum Everything)</button>
           <button type="button" id="setting-sys-check" class="stg-reset-btn" style="background:rgba(80,180,255,.12);color:#8fd3ff;border-color:rgba(80,180,255,.3)">&#x1F50D; Check System (GPU / WebGL)</button>
           <div id="setting-sys-result" style="display:none;margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);font-size:12px;line-height:1.6"></div>
           <button type="button" id="setting-defaults-btn" class="stg-reset-btn">Reset to Defaults</button>
@@ -2035,6 +2035,6 @@
       <div id="changelog-body" class="changelog-body ui-scroll-thin" tabindex="0"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2343"></script>
+  <script type="module" src="./main.js?v=2344"></script>
 </body>
 </html>
