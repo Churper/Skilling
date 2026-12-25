@@ -1,5 +1,21 @@
 [
   {
+    "version": "v2344",
+    "date": "2026-12-25",
+    "title": "Slow login, Golden Fish and phone fixes",
+    "entries": [
+      "Golden Fish drop from deep-sea shoals again.",
+      "Fixed the Bank, mail and shop refusing every click after a slow login.",
+      "Refine, nametags and Wisps now work on gear you just withdrew.",
+      "Fixed boss animations after you reconnect to your party.",
+      "New Graphics setting: Default, Fast or Potato.",
+      "Fixed the brightness with Lighting on Low or Off.",
+      "Fixed hidden, cut-off and overlapping buttons on phones.",
+      "Sharper Signature pictures.",
+      "Updated boss and monster pictures on the wiki."
+    ]
+  },
+  {
     "version": "v2343",
     "date": "2026-12-25",
     "title": "Boss, charm and banking fixes",
