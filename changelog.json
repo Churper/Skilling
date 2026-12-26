@@ -1,5 +1,31 @@
 [
   {
+    "version": "v2347",
+    "date": "2026-12-26",
+    "title": "Boss icons, XP tables and gold skill capes",
+    "entries": [
+      "New Slimetrics icons for all 21 bosses.",
+      "The wiki has XP tables, interactive graphs and a level calculator for every skill.",
+      "Return to the same solo boss after refreshing to collect drops before they expire.",
+      "The game reconnects if kill reports stall and the server stops responding.",
+      "Wisp Bag symbols are a little smaller. Plain bags have their slime eyes back.",
+      "Upgrade a trimmed skill cape to (g) at level 3,000 with the skill Master.",
+      "Capes sit lower in Worn and no longer get cut off in the Bag.",
+      "All trimmed skill capes stay with you on PvP death.",
+      "Account-bound gear no longer shows a sell price.",
+      "Gathering along island shores now counts toward the right Explorer task.",
+      "A failed download no longer uses a Dojo attempt or starts a Crypt run.",
+      "Fixed invisible bosses attacking after a failed download.",
+      "Fixed missing ground after quickly returning to an area.",
+      "Reduced the pause when entering the Pet Garden.",
+      "“Graphics paused” stays visible while the game restores the picture.",
+      "Islands reappear on both maps after graphics recovery.",
+      "Loch, Christmas and Frosty island maps no longer wait for missing images.",
+      "SlimePower interface has a new layout on landscape phones.",
+      "Guest registration explains how progress carries over and what happens to the guest login."
+    ]
+  },
+  {
     "version": "v2346",
     "date": "2026-12-26",
     "title": "Skill milestones, Wisp Bags and Photo Mode",

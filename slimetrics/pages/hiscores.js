@@ -9,27 +9,27 @@ import { bossKeyForKc, bossSpriteHtml, renderBossSprites } from "../lib/bossSpri
 const PAGE_SIZE = 50;
 const BOSS_KCS = [
   { id: "boss_kc", label: "Total Boss KC", icon: "👑" },
-  { id: "snake_kc", label: "Snake", bossKey: bossKeyForKc("snake_kc") },
-  { id: "golem_kc", label: "Golem", bossKey: bossKeyForKc("golem_kc") },
-  { id: "slime_daddy_kc", label: "Slime Daddy", bossKey: bossKeyForKc("slime_daddy_kc") },
-  { id: "penguin_kc", label: "Penguin", bossKey: bossKeyForKc("penguin_kc") },
-  { id: "cave_slime_kc", label: "Cave Slime", bossKey: bossKeyForKc("cave_slime_kc") },
-  { id: "yeti_kc", label: "Yeti", bossKey: bossKeyForKc("yeti_kc") },
-  { id: "dragon_kc", label: "Dragon", bossKey: bossKeyForKc("dragon_kc") },
-  { id: "skele_kc", label: "Skele", bossKey: bossKeyForKc("skele_kc") },
-  { id: "spider_kc", label: "Spider", bossKey: bossKeyForKc("spider_kc") },
-  { id: "wizard_kc", label: "Wizard", bossKey: bossKeyForKc("wizard_kc") },
-  { id: "alien_kc", label: "Alien", bossKey: bossKeyForKc("alien_kc") },
-  { id: "bee_kc", label: "Bee", bossKey: bossKeyForKc("bee_kc") },
-  { id: "croc_kc", label: "Crocodile", icon: "🐊" },
-  { id: "snail_kc", label: "Snail Boss", bossKey: bossKeyForKc("snail_kc") },
-  { id: "hippo_kc", label: "Hippy", bossKey: bossKeyForKc("hippo_kc") },
-  { id: "dino_kc", label: "Dino", bossKey: bossKeyForKc("dino_kc") },
-  { id: "panda_kc", label: "Panda", bossKey: bossKeyForKc("panda_kc") },
-  { id: "lion_kc", label: "Lion", bossKey: bossKeyForKc("lion_kc") },
-  { id: "slimefoot_kc", label: "SlimeFoot", bossKey: bossKeyForKc("slimefoot_kc") },
-  { id: "frog_kc", label: "Frog", bossKey: bossKeyForKc("frog_kc") },
-  { id: "rat_kc", label: "Rat", bossKey: bossKeyForKc("rat_kc") },
+  { id: "snake_kc", label: "Snake" },
+  { id: "golem_kc", label: "Golem" },
+  { id: "slime_daddy_kc", label: "Slime Daddy" },
+  { id: "penguin_kc", label: "Penguin" },
+  { id: "cave_slime_kc", label: "Cave Slime" },
+  { id: "yeti_kc", label: "Yeti" },
+  { id: "dragon_kc", label: "Dragon" },
+  { id: "skele_kc", label: "Skele" },
+  { id: "spider_kc", label: "Spider" },
+  { id: "wizard_kc", label: "Wizard" },
+  { id: "alien_kc", label: "Alien" },
+  { id: "bee_kc", label: "Bee" },
+  { id: "croc_kc", label: "Crocodile" },
+  { id: "snail_kc", label: "Snail Boss" },
+  { id: "hippo_kc", label: "Hippy" },
+  { id: "dino_kc", label: "Dino" },
+  { id: "panda_kc", label: "Panda" },
+  { id: "lion_kc", label: "Lion" },
+  { id: "slimefoot_kc", label: "SlimeFoot" },
+  { id: "frog_kc", label: "Frog" },
+  { id: "rat_kc", label: "Rat" },
 ];
 const BOSS_KC_BY_ID = Object.fromEntries(BOSS_KCS.map(b => [b.id, b]));
 
@@ -41,7 +41,8 @@ function hiscoreLabel(id) {
   return `${skillLabel(id)} XP leaderboard`;
 }
 function categoryIcon(s) {
-  if (s.bossKey) return bossSpriteHtml(s.bossKey, "is-pill");
+  const key = bossKeyForKc(s.id);
+  if (key) return bossSpriteHtml(key, "is-pill");
   return `<span class="st-pill-emoji">${escapeHtml(s.icon || "")}</span>`;
 }
 

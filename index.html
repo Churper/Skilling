@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2346">
+  <link rel="stylesheet" href="./style.css?v=2347">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
@@ -1233,52 +1233,58 @@
   </div>
   <!-- Star Enhancement overlay -->
   <div id="ui-star-overlay" class="ui-star-overlay" hidden>
-    <div class="ui-star-modal">
+    <div class="ui-star-modal" role="dialog" aria-label="SlimePower" aria-modal="true">
       <div class="ui-star-header">
+        <span id="ui-star-level" class="ui-star-level"></span>
+        <p id="ui-star-result" class="ui-star-result" aria-live="polite" aria-atomic="true"></p>
         <span class="ui-star-title">SlimePower</span>
-        <button type="button" id="ui-star-close" class="ui-bank-close-btn">&times;</button>
+        <button type="button" id="ui-star-close" aria-label="Close" class="ui-bank-close-btn">&times;</button>
       </div>
-      <div class="ui-star-body">
-        <div class="ui-star-item-display">
-          <span id="ui-star-item-icon" class="ui-star-item-icon"></span>
-          <span id="ui-star-item-name" class="ui-star-item-name"></span>
+      <div class="ui-star-body ui-scroll-thin">
+        <div class="ui-star-details">
+          <div class="ui-star-item-display">
+            <span id="ui-star-item-icon" class="ui-star-item-icon"></span>
+            <span id="ui-star-item-name" class="ui-star-item-name"></span>
+            <div id="ui-star-stars" class="ui-star-stars" aria-hidden="true"></div>
+          </div>
+          <div class="ui-star-bonuses">
+            <div class="ui-star-stat-row"><span>Attack</span><span id="ui-star-atk" class="ui-star-stat-val"></span></div>
+            <div class="ui-star-stat-row"><span>Defense</span><span id="ui-star-def" class="ui-star-stat-val"></span></div>
+          </div>
+          <div class="ui-star-divider"></div>
+          <div class="ui-star-stat-row"><span>Your Coins</span><span id="ui-star-coins" class="ui-star-coins-val"></span></div>
+          <div class="ui-star-stat-row"><span>Cost</span><span id="ui-star-cost" class="ui-star-cost-val"></span></div>
+          <div class="ui-star-stat-row"><span>Success</span><span id="ui-star-chance" class="ui-star-chance-val"></span></div>
+          <div class="ui-star-stat-row"><span>Downgrade -2</span><span id="ui-star-destroy" class="ui-star-destroy-val"></span></div>
+          <div class="ui-star-stat-row"><span>Downgrade -1</span><span id="ui-star-downgrade" class="ui-star-downgrade-val"></span></div>
+          <p id="ui-star-progress" class="ui-star-progress" aria-live="polite" hidden></p>
         </div>
-        <div id="ui-star-stars" class="ui-star-stars"></div>
-        <div class="ui-star-stat-row"><span>Attack</span><span id="ui-star-atk" class="ui-star-stat-val"></span></div>
-        <div class="ui-star-stat-row"><span>Defense</span><span id="ui-star-def" class="ui-star-stat-val"></span></div>
-        <div class="ui-star-divider"></div>
-        <div class="ui-star-stat-row"><span>Your Coins</span><span id="ui-star-coins" class="ui-star-coins-val"></span></div>
-        <div class="ui-star-stat-row"><span>Cost</span><span id="ui-star-cost" class="ui-star-cost-val"></span></div>
-        <div class="ui-star-stat-row"><span>Success</span><span id="ui-star-chance" class="ui-star-chance-val"></span></div>
-        <div class="ui-star-stat-row"><span>Downgrade -2</span><span id="ui-star-destroy" class="ui-star-destroy-val"></span></div>
-        <div class="ui-star-stat-row"><span>Downgrade -1</span><span id="ui-star-downgrade" class="ui-star-downgrade-val"></span></div>
-        <p id="ui-star-progress" class="ui-star-progress" aria-live="polite" hidden></p>
-        <div class="ui-star-divider"></div>
-        <div class="ui-sp-crate">
-          <div class="ui-sp-crate-pointer"></div>
-          <div class="ui-sp-crate-strip" id="ui-sp-strip"></div>
-        </div>
-        <div class="ui-star-actions">
-          <button type="button" id="ui-star-enhance-btn" class="ui-star-enhance-btn">SlimePower</button>
-        </div>
-        <div id="ui-star-auto" class="ui-star-auto" hidden>
-          <div class="ui-star-auto-grid">
-            <div class="ui-star-auto-cell">
-              <label class="ui-star-auto-cap" for="ui-star-auto-target">Auto to</label>
-              <select id="ui-star-auto-target" class="ui-star-auto-target"></select>
-            </div>
-            <div class="ui-star-auto-cell ui-star-auto-spendcell">
-              <label class="ui-star-auto-cap" for="ui-star-auto-spend">Max spend</label>
-              <div class="ui-star-auto-spendinput">
-                <input id="ui-star-auto-spend" class="ui-star-auto-spend" type="number" min="0" step="1" inputmode="numeric" placeholder="∞">
-                <span class="ui-star-auto-unit">c</span>
+        <div class="ui-star-controls">
+          <div class="ui-sp-crate">
+            <div class="ui-sp-crate-pointer"></div>
+            <div class="ui-sp-crate-strip" id="ui-sp-strip"></div>
+          </div>
+          <div id="ui-star-auto" class="ui-star-auto ui-star-auto-first" hidden>
+            <div class="ui-star-auto-grid">
+              <div class="ui-star-auto-cell">
+                <label class="ui-star-auto-cap" for="ui-star-auto-target">Auto to</label>
+                <select id="ui-star-auto-target" class="ui-star-auto-target"></select>
+              </div>
+              <div class="ui-star-auto-cell ui-star-auto-spendcell">
+                <label class="ui-star-auto-cap" for="ui-star-auto-spend">Max spend</label>
+                <div class="ui-star-auto-spendinput">
+                  <input id="ui-star-auto-spend" class="ui-star-auto-spend" type="number" min="0" step="1" inputmode="numeric" placeholder="∞">
+                  <span class="ui-star-auto-unit">c</span>
+                </div>
               </div>
             </div>
+            <button type="button" id="ui-star-auto-btn" class="ui-star-auto-btn">Auto ⭐</button>
           </div>
-          <button type="button" id="ui-star-auto-btn" class="ui-star-auto-btn">Auto ⭐</button>
+          <button type="button" id="ui-star-unequip-btn" class="ui-star-unequip-btn" hidden>Unequip Item</button>
+          <div class="ui-star-actions">
+            <button type="button" id="ui-star-enhance-btn" class="ui-star-enhance-btn">SlimePower</button>
+          </div>
         </div>
-        <button type="button" id="ui-star-unequip-btn" class="ui-star-unequip-btn" hidden>Unequip Item</button>
-        <p id="ui-star-result" class="ui-star-result"></p>
       </div>
     </div>
   </div>
@@ -2046,6 +2052,6 @@
       <div id="changelog-body" class="changelog-body ui-scroll-thin" tabindex="0"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2346"></script>
+  <script type="module" src="./main.js?v=2347"></script>
 </body>
 </html>

@@ -1,0 +1,116 @@
+#skill-xp {
+  max-width: 1100px;
+  font-variant-numeric: tabular-nums;
+}
+#skill-xp [hidden] { display: none }
+#skill-xp :is(input:not([type=checkbox]),select,button) {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 11px;
+  color: var(--text);
+  background: var(--panel);
+  font: inherit;
+  line-height: 1.4;
+}
+#skill-xp :is(input,select,button,#xp-plot):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+#skill-xp button:hover:not(:disabled) { background: var(--raised) }
+#skill-xp button:disabled { opacity: .45; cursor: default }
+#skill-xp select { cursor: pointer }
+#skill-xp label { font-size: 14px; color: var(--muted) }
+#skill-xp .xp-inputs { display: grid; grid-template-columns: 1.1fr .8fr 1.4fr .8fr; gap: 14px; margin: 1.2rem 0 }
+#skill-xp .xp-inputs :is(input,select) { display: block; font-size: 16px; width: 100%; margin-top: 4px }
+#xp-error { color: var(--red) }
+#xp-results {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+  margin: 0 0 19px;
+}
+#xp-results dt { color: var(--muted); font-size: 14px }
+#xp-results dd { margin: 2px 0 0; font-size: clamp(17px, 2vw, 23px); line-height: 1.3; font-weight: 650 }
+#xp-remaining { color: var(--green) }
+#skill-xp :is(.xp-toolbar,.xp-options,.xp-directory,.xp-pages,#xp-readout) {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#skill-xp .xp-toolbar [role=group] { display: flex }
+#skill-xp .xp-toolbar button:first-child { border-radius: 5px 0 0 5px }
+#skill-xp .xp-toolbar button:last-child { border-radius: 0 5px 5px 0; margin-left: -1px }
+#skill-xp .xp-toolbar button[aria-pressed=true] { background: #2b402e; border-color: #76a56c; color: var(--green); position: relative; font-weight: 600 }
+#skill-xp #xp-readout { margin: 15px 0 4px; justify-content: flex-start; font-size: 14px; gap: 4px 18px }
+#xp-primary { color: var(--green) }
+#xp-other { color: var(--gold) }
+#xp-readout span::before { content: ""; display: inline-block; width: 20px; border-top: 3px solid; margin-right: 6px; vertical-align: middle }
+#xp-readout #xp-other::before { border-top: 2px dashed }
+#xp-plot { display: block; width: 100%; height: clamp(230px, 32vh, 360px); overflow: visible; cursor: crosshair; touch-action: pan-y }
+#xp-lines text { fill: var(--muted); font-size: 12px; font-family: inherit }
+#xp-lines line { stroke: var(--line); stroke-width: 1 }
+#xp-lines polygon { fill: var(--green); opacity: .085 }
+#xp-lines polyline { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linejoin: round }
+#xp-lines .xp-dashed { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 7 5 }
+#xp-marker circle { fill: var(--green); stroke: var(--bg); stroke-width: 2 }
+#skill-xp .xp-options { color: var(--muted); font-size: 13px }
+#skill-xp .xp-toolbar label { display: flex; align-items: center; gap: 7px; color: var(--text); cursor: pointer }
+#skill-xp .xp-toolbar label { margin-left: auto }
+#xp-compare { accent-color: var(--green); margin: 0; width: 17px; height: 17px }
+#skill-xp #xp-description { font-size: 14px; margin: 10px 0 0 }
+#skill-xp .xp-directory { margin-top: 24px; border-top: 1px solid var(--line); padding: 17px 0 }
+#skill-xp .xp-directory h2 { margin: 0; border: none; padding: 0 }
+#skill-xp #xp-jump { font-size: 16px; margin-left: 6px; width: 6em }
+#skill-xp .xp-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 15px; line-height: 1.4 }
+#skill-xp .xp-table :is(th,td) { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right }
+#skill-xp .xp-table th:first-child { text-align: left }
+#skill-xp .xp-table thead th { font-weight: 600; color: var(--muted); background: var(--panel) }
+#skill-xp .xp-table tbody th { padding-block: 0 }
+#skill-xp .xp-table button { border: 0; padding: 9px 0; text-align: left; color: var(--green); background: transparent; width: 100% }
+#skill-xp .xp-table button:hover { text-decoration: underline }
+#skill-xp .xp-table tr[aria-current] { background: #283b2a; color: var(--green); font-weight: 600 }
+#skill-xp .xp-pages { margin: 14px 0 26px; font-size: 14px }
+@media (max-width: 760px) {
+  #skill-xp .xp-inputs { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 10px }
+  #skill-xp .xp-inputs :is(input,select) { padding: 8px 6px }
+  #xp-results { gap: 11px 14px }
+  #xp-results dt { font-size: 13px }
+  #skill-xp .xp-table { font-size: 13px }
+  #skill-xp .xp-table :is(th,td) { padding-inline: 4px }
+  #skill-xp .xp-pages { font-size: 13px; gap: 4px }
+  #skill-xp .xp-pages button { padding-inline: 7px }
+}
+@media (max-width: 600px) {
+  #skill-xp #xp-readout { display: grid; line-height: 1.35 }
+  #skill-xp .xp-toolbar select { font-size: 14px; padding: 8px 5px }
+  #skill-xp .xp-toolbar label { margin: 0 }
+  #skill-xp .xp-toolbar [role=group] { width: 100% }
+  #skill-xp .xp-toolbar button { flex: 1 }
+  #skill-xp .xp-table { font-size: clamp(11px,3.2vw,14px) }
+  #skill-xp .xp-table thead th { font-size: 12px; vertical-align: bottom }
+  #skill-xp .xp-table :is(th,td) { padding-inline: 3px }
+  #skill-xp .xp-table td { white-space: nowrap }
+  #xp-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #xp-results div:first-child { grid-column: 1 / -1 }
+  #xp-results dd { font-size: clamp(14px,3.8vw,18px) }
+  #xp-results #xp-remaining { font-size: 22px }
+  #xp-lines text { font-size: 11px }
+}
+@media (max-width: 460px) {
+  #skill-xp #xp-levels { font-size: 13px; display: block }
+  #skill-xp noscript .xp-table { font-size: 11px }
+  #skill-xp #xp-levels tbody tr { display: grid; grid-template-columns: 48px 1fr; border-bottom: 1px solid var(--line); padding: 8px 0 }
+  #skill-xp #xp-levels thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  #skill-xp #xp-levels tbody { display: block }
+  #skill-xp #xp-levels tbody :is(th,td) { border: none; padding: 2px }
+  #skill-xp #xp-levels tbody th { grid-row: 1 / 4; align-self: center }
+  #skill-xp #xp-levels tbody td { display: flex; justify-content: space-between; gap: 4px }
+  #xp-rows td::before { color: var(--muted); font-size: 12px }
+  #xp-rows td:nth-child(2)::before { content:'Total XP' }
+  #xp-rows td:nth-child(3)::before { content:'From previous' }
+  #xp-rows td:last-child::before { content:'To next' }
+  #skill-xp .xp-pages { font-size: 12px }
+}
