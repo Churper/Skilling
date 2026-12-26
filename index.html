@@ -27,10 +27,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2345">
+  <link rel="stylesheet" href="./style.css?v=2346">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
+  <div id="photo-hint" hidden>
+    <span id="photo-tip" role="status"></span>
+    <button type="button" id="photo-done">Done</button>
+  </div>
+  <div id="photo-result" hidden>
+    <a id="photo-save" download="Slimeville.png"><img alt="">Save photo</a>
+    <button type="button" id="photo-dismiss" aria-label="Dismiss photo">×</button>
+  </div>
   <div id="minimap-wrap" style="display:none"><canvas id="minimap" width="200" height="200"></canvas><button id="mm-close-btn" title="Close">&#x2715;</button><div class="mm-compass-btns"><button class="mm-dir" data-dir="N">N</button><button class="mm-dir" data-dir="E">E</button><button class="mm-dir" data-dir="S">S</button><button class="mm-dir" data-dir="W">W</button><button class="mm-dir mm-mode" data-dir="MODE" title="Toggle map (M)">+</button></div><div class="mm-zoom"><button type="button" id="mm-zoom-in" class="mm-zoom-btn" title="Zoom in" aria-label="Zoom in">+</button><input type="range" id="mm-zoom-slider" class="mm-zoom-slider" min="0" max="1000" value="500" step="1" aria-label="Map zoom" orient="vertical"><button type="button" id="mm-zoom-out" class="mm-zoom-btn" title="Zoom out" aria-label="Zoom out">&#x2212;</button></div><div class="mm-resize-handle"></div><div id="mm-res-panel"><div id="mm-res-toggle">🔍 Resources</div><div id="mm-res-list"></div></div><div class="mm-toolbar-grouped"><div class="mm-cluster"><div id="mm-minlv-toggle" class="filter"><span class="lbl-tag">Min Lv</span><select id="mm-res-min-lv-top" style="display:none"><option value="1">All</option><option value="20">20+</option><option value="50">50+</option><option value="80">80+</option><option value="120">120+</option><option value="170">170+</option><option value="200">200+</option><option value="270">270+</option><option value="350">350+</option><option value="400">400+</option><option value="450">450+</option><option value="500">500+</option></select><button class="mm-pick-btn" data-for="mm-res-min-lv-top">All</button></div><div id="mm-maxtier-toggle" class="filter"><span class="lbl-tag">Tier</span><select id="mm-max-tier" style="display:none"><option value="0">All</option><option value="1">T1</option><option value="2">T2</option><option value="3">T3</option><option value="4">T4</option><option value="5">T5</option><option value="6">T6</option></select><button class="mm-pick-btn" data-for="mm-max-tier">All</button></div><div class="mm-teleport-cluster"><button type="button" id="mm-teleport-arm" class="mm-teleport-btn" aria-label="Pin teleport targeting" title="Pin teleport">&#x1F4CD;</button></div></div><div class="mm-cluster"><label id="mm-players-toggle" class="seg"><span class="glyph">👥</span><span class="mm-players-lbl">Players</span><input type="checkbox" id="mm-players-cb" checked hidden></label><label id="mm-names-toggle" class="seg"><span class="glyph">📍</span>Names<input type="checkbox" id="mm-names-cb" checked hidden></label><label id="mm-icons-toggle" class="seg" title="Show all resource icons"><span class="glyph">🗺️</span>Icons<input type="checkbox" id="mm-icons-cb" hidden><input type="checkbox" id="mm-showall-cb" hidden></label></div></div></div>
   <div id="webgl-fallback" style="display:none;position:fixed;inset:0;background:#1a1a2e;color:#e0e0e0;font-family:sans-serif;z-index:9999;padding:20vh 10vw;text-align:center">
     <h1 style="color:#e8c44a;margin-bottom:16px">WebGL Not Supported</h1>
@@ -209,6 +217,7 @@
     </div>
   </div>
   <div id="ui-root" hidden>
+    <button type="button" id="ui-photo-launcher" hidden aria-label="Photo Mode" title="Photo Mode"><span aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" aria-hidden="true"><path d="M3 8h4.4l2.3-3.6h8.6l2.3 3.6H25q2 0 2 2v12q0 2-2 2H3q-2 0-2-2V10q0-2 2-2Z" fill="#6acabe" stroke="#0d484d" stroke-width="1.45"/><path d="M3 11h22" stroke="#339c98" stroke-width="2"/><circle cx="14" cy="15.4" r="6.15" fill="#16364c" stroke="#cefff2" stroke-width="1.6"/><circle cx="15.6" cy="13.7" r="2.1" fill="#85d6ff"/><circle cx="23" cy="10" r="1.25" fill="#fff1a1"/></svg></span></button>
     <div id="ui-hp-bar" aria-label="Player health">
       <div id="ui-hp-bar-fill"></div>
       <div id="ui-hp-bar-overhealth"></div>
@@ -967,6 +976,7 @@
           <div class="stg-row" data-search="loot log popup notification"><span class="stg-label-block"><span class="stg-label">New loot log item popups</span><span class="stg-hint">Show a popup when you receive an item for the first time.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-collection-log-popups"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row" data-search="notepad notes note pad jot memo scratch"><span class="stg-label-block"><span class="stg-label">Notepad HUD</span><span class="stg-hint">Show a draggable chip that pops out a notepad. Notes are saved on this device.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-notepad-hud"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row" data-search="status log history messages feed record"><span class="stg-label-block"><span class="stg-label">Status Log HUD</span><span class="stg-hint">Show a draggable chip that pops out a history of your status messages. Kept on this device.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-status-log-hud"><span class="stg-tog-track"></span></label></span></div>
+          <div class="stg-row" data-search="photo mode camera screenshot"><span class="stg-label-block"><span class="stg-label">Photo Mode HUD</span><span class="stg-hint">Show a draggable camera button. Tap it to hide the interface. Hold either edge or press Esc to bring it back.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-photo-hud" aria-label="Photo Mode HUD"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row" data-search="quick gear emoji icon badge emblem fire preset equip best dock button"><span class="stg-label-block"><span class="stg-label">Quick Gear Icon</span><span class="stg-hint">Show the active Quick Gear emoji-or B for Equip Best-on the Equip button.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-quick-gear-dock-emblem"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row" data-search="unequip all backpack worn gear equipment panel bag empty strip remove"><span class="stg-label-block"><span class="stg-label">Unequip All Button</span><span class="stg-hint">Show a backpack button beside DPS in the equipment panel. One click empties your worn gear into your bag.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-unequip-all-btn"><span class="stg-tog-track"></span></label></span></div>
           <div class="stg-row"><span class="stg-label-block"><span class="stg-label">World Hover Tooltips</span><span class="stg-hint">Show information when hovering or clicking enemies, resources, and world objects.</span></span><span class="stg-ctrl"><label class="stg-tog"><input type="checkbox" id="setting-world-tooltips" checked><span class="stg-tog-track"></span></label></span></div>
@@ -1201,6 +1211,7 @@
             <div class="stg-row ui-hotkey-row" data-hotkey-action="nearby_actions"><span class="stg-label">Nearby Actions</span><span class="stg-ctrl"><button type="button" class="ui-hotkey-set-btn stg-keycap">Set</button><kbd class="ui-hotkey-display stg-keycap">-</kbd></span></div>
             <div class="stg-row ui-hotkey-row" data-hotkey-action="notepad"><span class="stg-label">Notepad</span><span class="stg-ctrl"><button type="button" class="ui-hotkey-set-btn stg-keycap">Set</button><kbd class="ui-hotkey-display stg-keycap">-</kbd></span></div>
             <div class="stg-row ui-hotkey-row" data-hotkey-action="status_log"><span class="stg-label">Status Log</span><span class="stg-ctrl"><button type="button" class="ui-hotkey-set-btn stg-keycap">Set</button><kbd class="ui-hotkey-display stg-keycap">-</kbd></span></div>
+            <div class="stg-row ui-hotkey-row" data-hotkey-action="photo_mode" data-search="camera screenshot"><span class="stg-label">Photo Mode</span><span class="stg-ctrl"><button type="button" class="ui-hotkey-set-btn stg-keycap">Set</button><kbd class="ui-hotkey-display stg-keycap">-</kbd></span></div>
             <div class="stg-row ui-hotkey-row" data-hotkey-action="quest_tracker"><span class="stg-label">Quest Tracker</span><span class="stg-ctrl"><button type="button" class="ui-hotkey-set-btn stg-keycap">Set</button><kbd class="ui-hotkey-display stg-keycap">-</kbd></span></div>
           </div>
         </div>
@@ -2035,6 +2046,6 @@
       <div id="changelog-body" class="changelog-body ui-scroll-thin" tabindex="0"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2345"></script>
+  <script type="module" src="./main.js?v=2346"></script>
 </body>
 </html>
