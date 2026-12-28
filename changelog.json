@@ -1,5 +1,20 @@
 [
   {
+    "version": "v2349",
+    "date": "2026-12-28",
+    "title": "XP tracking, loot history and screenshots",
+    "entries": [
+      "Track multiple skills at once in XP Tracker.",
+      "Fixed the sidebar hiding the floating skill tracker.",
+      "New loot history syncs between browser and desktop.",
+      "Fixed missing shortcuts and panels after collapsing the sidebar.",
+      "Chat narrows to fit beside the sidebar.",
+      "Windows screenshots capture the full game window.",
+      "Right-click the camera to open your screenshots folder.",
+      "Click the refresh icon to restart and update the Windows client."
+    ]
+  },
+  {
     "version": "v2348",
     "date": "2026-12-28",
     "title": "Windows client, sidebar and faster travel",
