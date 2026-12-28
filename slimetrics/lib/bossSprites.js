@@ -2092,6 +2092,10 @@ export function bossKeyForKc(id) {
   return Object.hasOwn(KC_TO_BOSS_KEY, id) ? KC_TO_BOSS_KEY[id] : null;
 }
 
+export function kcForBossKey(key) {
+  return Object.keys(KC_TO_BOSS_KEY).find(column => KC_TO_BOSS_KEY[column] === key);
+}
+
 // The activity feed, encounter names and leaderboard columns use different
 // spellings. Keep the aliases here so other canvas users see the same art.
 const BOSS_ALIASES = {

@@ -1,0 +1,14 @@
+{
+  "name": "Slimeville",
+  "short_name": "Slimeville",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1e1e1e",
+  "background_color": "#142237",
+  "icons": [
+    { "src": "slimeville-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "slimeville-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

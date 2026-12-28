@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="manifest" href="./slimeville.webmanifest">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -27,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&family=Nunito:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2347">
+  <link rel="stylesheet" href="./style.css?v=2348">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Skilling 3D"></canvas>
@@ -88,6 +89,9 @@
   </form>
   <!-- Start Menu -->
   <div id="start-menu">
+    <a id="start-download-btn" href="/download/" target="_blank" rel="noopener noreferrer" title="Download for Windows" aria-label="Download for Windows">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+    </a>
     <button type="button" id="start-music-mute" title="Mute login music" aria-label="Mute login music" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M11 4 6 8H3v8h3l5 4Z"/>
@@ -886,10 +890,13 @@
           <div class="stg-row"><span class="stg-label">Name</span><span class="stg-ctrl"><input type="text" id="setting-name" class="stg-txt" maxlength="16" placeholder="Slime1234" spellcheck="false" autocomplete="off"></span></div>
           <div class="stg-row"><span class="stg-label">Language</span><span class="stg-ctrl"><select id="setting-language" class="stg-sel"><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option><option value="ja">日本語</option><option value="zh">中文</option></select></span></div>
           <div class="stg-row"><span class="stg-label">Font</span><span class="stg-ctrl"><select id="setting-ui-font" class="stg-sel"><option value="game">Slimeville</option><option value="system">Device default</option></select></span></div>
-          <div class="stg-row"><span class="stg-label">Server</span><span class="stg-ctrl"><span id="setting-connection" class="stg-pill stg-pill-ok"><span class="stg-led"></span>--</span></span></div>
           <div id="setting-account-info" class="stg-row"><span id="setting-account-label" class="stg-label">Guest</span><span class="stg-ctrl"><button type="button" id="setting-account-btn" class="stg-btn">Register</button></span></div>
           <div id="setting-changepw-row" class="stg-row" hidden><span class="stg-label">Password</span><span class="stg-ctrl"><button type="button" id="setting-changepw-btn" class="stg-btn">Change Password</button></span></div>
           <div class="stg-row"><span class="stg-label">Invite Friends</span><span class="stg-ctrl"><button type="button" id="setting-invite-btn" class="stg-btn">&#x1F381; Invite</button></span></div>
+          <div class="stg-row" id="setting-download-row" data-search="windows client desktop app download installer PC launcher">
+            <span class="stg-label">Windows client</span>
+            <span class="stg-ctrl"><a id="setting-download-btn" class="stg-btn" href="/download/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Download</a></span>
+          </div>
           <button type="button" id="setting-home-tp-btn" class="stg-reset-btn" style="background:rgba(140,120,230,.14);color:#c8b8ff;border-color:rgba(140,120,230,.40)">&#x1F3E0; Home Teleport <span id="setting-home-tp-cd" style="font-size:11px;opacity:.7;margin-left:6px"></span></button>
           <button type="button" id="setting-slimetrics-btn" class="stg-reset-btn" style="background:rgba(80,232,120,.12);color:#79f0b2;border-color:rgba(80,232,120,.4)">&#x1F9EA; Slimetrics</button>
           <div class="stg-log-actions">
@@ -2052,6 +2059,7 @@
       <div id="changelog-body" class="changelog-body ui-scroll-thin" tabindex="0"></div>
     </div>
   </div>
-  <script type="module" src="./main.js?v=2347"></script>
+  <script type="module" src="./main.js?v=2348"></script>
+<header id="q529-launch-title" aria-hidden="true"><img src="/apple-touch-icon.png" alt=""><span>Slimeville</span></header>
 </body>
 </html>

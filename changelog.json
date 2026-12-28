@@ -1,5 +1,17 @@
 [
   {
+    "version": "v2348",
+    "date": "2026-12-28",
+    "title": "Windows client, sidebar and faster travel",
+    "entries": [
+      "New SlimeVille desktop client released for Windows. Features also available in browser.",
+      "Added an optional sidebar with trackers, notes, Highscores, screenshots and more. Press F8 to show or hide it.",
+      "Shortened a pause when returning to an island or the Ville.",
+      "Improved memory use when revisiting caves.",
+      "Fixed a graphics error when leaving an island after the display recovered."
+    ]
+  },
+  {
     "version": "v2347",
     "date": "2026-12-26",
     "title": "Boss icons, XP tables and gold skill capes",

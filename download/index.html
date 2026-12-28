@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slimeville for Windows</title>
+<link rel="icon" href="../apple-touch-icon.png">
+<style>
+@font-face{font-family:Nunito;src:url(../fonts/nunito-var-latin.woff2);font-weight:200 1000;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../fonts/fredokaone-400-latin.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 72% 630px at 64% 18%,#1d405a 0%,transparent 78%),linear-gradient(155deg,#112235,#0a101c 56%,#090d16);color:#f2f7ff;min-height:100vh;font:600 16px/1.52 Nunito,system-ui,sans-serif}
+main,header,footer{width:min(1140px,90%);margin:auto}
+
+header,nav,.home,footer,.primary,.links,.links a{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{padding:22px 0}
+nav{gap:26px;font-size:15px}
+a{color:#94d4ff;text-decoration:none;font-weight:800}
+a:hover{text-decoration:underline;text-underline-offset:4px;color:#c1e9ff}
+a:focus-visible,summary:focus-visible{outline:2px solid #ffc766;outline-offset:5px;border-radius:4px}
+.home{color:white;gap:10px;font:400 21px Fredoka,system-ui}
+.home img{margin-top:-6px}
+.home:hover{text-decoration:none}
+nav a:first-child{color:#b3c8d7}
+.hero{display:grid;grid-template-columns:minmax(352px, .82fr) minmax(0,1.38fr);gap:clamp(32px,4vw,64px);align-items:center;margin:clamp(30px,5vh,75px) 0 clamp(52px,8vh,102px)}
+h1,h2{font:400 34px/1.15 Fredoka,system-ui;margin:0}
+.hero>div{text-align:center;min-width:0}h1{font-size:clamp(26px,2.35vw,32px);letter-spacing:.1px}.lead,.primary,.meta,.note{margin-inline:auto}
+.start-title{display:block;width:100%;margin:0 auto 3px;overflow:visible}
+.sv-word{font:400 97px Fredoka;letter-spacing:2px}
+p{margin:0;color:#b3c8db}
+.lead{margin:21px auto 24px;font-size:17px;max-width:38ch;color:#cfdeed;text-wrap:balance}
+.primary{border:0;gap:13px;justify-content:center;border-radius:11px;padding:15px 22px;color:#fff;text-shadow:0 2px 0 #133956;background:linear-gradient(#349be1,#237cbe);box-shadow:inset 0 1px 1px #8dd9ff77,0 4px 0 #164b76,0 7px 21px #02081260;font:400 20px Fredoka,system-ui;cursor:default}
+.meta{font-size:14px;margin:14px auto 16px;color:#a3bcd0;font-weight:700}
+.portable{display:block;margin:18px auto 0;padding:4px 8px;border:0;background:none;color:#8acfff;font:800 15px Nunito,system-ui;cursor:pointer}
+.portable:hover{text-decoration:underline}.portable:focus-visible{outline:2px solid #ffc766;border-radius:4px}
+.portable:not([hidden])+.meta{margin-top:6px}
+.note{font-size:14px;max-width:45ch;color:#afc2d3;text-wrap:balance}
+.note b{color:#d3e2ec;font-weight:800}
+figure{margin:0;min-width:0;position:relative}
+figure img{width:100%;display:block;border-radius:10px;outline:1px solid #c1def535;box-shadow:0 20px 55px #03081292}
+figure a{cursor:zoom-in;display:block}
+.links{margin-top:23px;gap:20px;flex-wrap:wrap;font-size:15px;justify-content:center;position:relative}
+.links a{gap:7px}
+.links a:first-child{color:#77e2af}
+.faq{max-width:858px;margin:auto}
+details{border-top:1px solid #9cbdd12e}
+details:last-of-type{border-bottom:1px solid #9cbdd12e}
+summary{display:flex;justify-content:space-between;gap:12px;padding:17px 0;cursor:pointer;list-style:none;font-size:17px;font-weight:800}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#91b5d0;font-size:22px;line-height:1;font-weight:600}
+details[open] summary:after{content:'−'}summary:hover{color:#94d4ff}
+details p{padding:0 30px 20px 0;max-width:79ch}
+footer{padding:42px 0 26px;font-size:14px;color:#8fa7bb}
+@media(max-width:950px){
+.hero{gap:30px;grid-template-columns:320px 1fr}.lead{font-size:16px}.links{font-size:14px;gap:13px}
+}
+@media(max-width:820px){
+ main,header,footer{max-width:640px}.hero{display:flex;flex-direction:column;gap:32px;margin:28px 0 40px}
+ .hero>div{text-align:center;width:100%}.start-title{width:min(402px,95%);margin:0 auto 4px}
+ .lead,.primary,.meta,.note{margin-inline:auto}.lead{margin-block:16px 22px}.links{margin-top:18px}h1{font-size:27px}
+}
+@media(max-width:520px){
+ header{padding-block:18px 0}nav{font-size:14px;gap:12px}nav a:first-child{display:none}.home{font-size:19px;gap:7px}
+ .primary{font-size:18px}.start-title{width:94%}.hero{margin-top:34px}
+ summary{font-size:16px}.note,.meta{font-size:13px}footer{font-size:12px}.links{font-size:13px}
+}
+[hidden]{display:none!important}
+.primary:enabled{cursor:pointer}
+.primary:enabled:hover{filter:brightness(1.1)}
+.primary:focus-visible{outline:2px solid white;outline-offset:5px}
+.primary:disabled{opacity:.72}
+#verify{scroll-margin-top:16px}
+#verify:target{border-color:#77e2af}
+#verify p{padding:0 0 16px}
+#files{display:flex;flex-wrap:wrap;gap:8px 22px}
+#hashes{overflow-wrap:anywhere;font:14px/1.5 monospace;color:#b5cada}
+#status{overflow-wrap:anywhere}
+
+</style><script defer src="download.js"></script></head>
+<body>
+
+<header>
+<a class="home" href="/"><img src="../apple-touch-icon.png" width="32" height="32" alt="">Slimeville</a>
+<nav><a href="#questions">Questions</a><a href="/">Play in browser &nbsp;→</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<h1><svg class="start-title" viewBox="92 15 576 138" role="img" aria-label="SlimeVille">
+      <defs>
+        <path id="sv-arc" d="M 10 128 Q 380 92 750 128" fill="none"></path>
+        <clipPath id="sv-shade-a"><path d="M 10 72 Q 380 34 750 72 L 750 220 L 10 220 Z"></path></clipPath>
+        <clipPath id="sv-shade-b"><path d="M 10 86 Q 380 48 750 86 L 750 220 L 10 220 Z"></path></clipPath>
+        <clipPath id="sv-shade-c"><path d="M 10 100 Q 380 62 750 100 L 750 220 L 10 220 Z"></path></clipPath>
+        <clipPath id="sv-shade-d"><path d="M 10 114 Q 380 76 750 114 L 750 220 L 10 220 Z"></path></clipPath>
+      </defs>
+
+      <text class="sv-word" fill="#020604" stroke="#020604" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,6)"><textPath href="#sv-arc" startOffset="50%" text-anchor="middle">SlimeVille</textPath></text>
+
+      <text class="sv-word" fill="#020604" stroke="#020604" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><textPath href="#sv-arc" startOffset="50%" text-anchor="middle">SlimeVille</textPath></text>
+
+      <text class="sv-word" fill="#43bb61"><textPath href="#sv-arc" startOffset="50%" text-anchor="middle">SlimeVille</textPath></text>
+
+      <text class="sv-word" fill="#3ba955" opacity="0.45" clip-path="url(#sv-shade-a)"><textPath href="#sv-arc" startOffset="50%" text-anchor="middle">SlimeVille</textPath></text>
+      <text class="sv-word" fill="#33994b" opacity="0.45" clip-path="url(#sv-shade-b)"><textPath href="#sv-arc" startOffset="50%" text-anchor="middle">SlimeVille</textPath></text>
+      <text class="sv-word" fill="#2b8941" opacity="0.45" clip-path="url(#sv-shade-c)"><textPath href="#sv-arc" startOffset="50%" text-anchor="middle">SlimeVille</textPath></text>
+      <text class="sv-word" fill="#247a38" opacity="0.45" clip-path="url(#sv-shade-d)"><textPath href="#sv-arc" startOffset="50%" text-anchor="middle">SlimeVille</textPath></text>
+    </svg>for Windows</h1>
+<p class="lead">Track loot and XP, save screenshots and switch between two accounts in one window.</p>
+<button id="download" class="primary" type="button" disabled><svg aria-hidden="true" width="21" height="21" viewBox="0 0 20 20" fill="currentColor"><path d="M8 1h4v8h4l-6 6-6-6h4zM2 13h2v3h12v-3h2v5H2z"/></svg>Download for Windows</button>
+<button id="portable" class="portable" type="button" hidden>Portable version (.exe)</button>
+<p class="meta" id="status" role="status">64-bit Windows &nbsp;·&nbsp; MSI installer &nbsp;·&nbsp; Automatic updates</p>
+<p class="note"><span id="warning" hidden>Windows may show <b>Unknown publisher</b> because the download is unsigned.</span> <a href="#verify">Verify the download</a></p>
+</div>
+<figure>
+<a href="client.png" target="_blank" rel="noopener noreferrer"><img src="client.png" width="2254" height="1470" style="height:auto" alt="Enlarge the game view in the Swamp Frog arena with Highscores open."></a>
+<figcaption class="links">
+<a id="source" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span>Source code</span></a>
+<a href="#verify"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 5v6q0 6 9 11 9-5 9-11V5zM8 12l3 3 5-6"/></svg>Build &amp; verify</a>
+</figcaption></figure>
+</section>
+<section class="faq" id="questions" aria-label="Questions">
+<details><summary>Can I use my existing character?</summary><p>Yes. Sign in with the same Slimeville account you use in your browser. If you play as a guest, register that character in your browser first. The Windows app has its own sign-in.</p></details>
+<details><summary>Can I use the sidebar in my browser?</summary><p>Yes. Press F8 or search for Sidebar in Settings. You can open tools like Loot Tracker, Highscores and Notepad beside the game and collapse them when you need the space.</p></details>
+<details><summary>What do I need to install?</summary><p>You need 64-bit Windows, .NET Framework 4.8, the Microsoft Edge WebView2 Runtime and an internet connection. The installer sets up Slimeville for your Windows account.</p></details>
+<details id="portable-help" hidden><summary>How do I use the portable version?</summary><p>Save Slimeville-Portable.exe in a writable folder you control and open it to play. Keep its name unchanged. To move it, close Slimeville and move the EXE and the Slimeville Data folder together. That folder contains your sign-in data. Keep it private. You may need to sign in again on another PC.</p></details>
+<details><summary>How do updates work?</summary><p>The game loads from Slimeville each time you open it. The Windows client checks for updates when it starts and every two hours while you play. It checks the update signature and files before applying the update on your next launch.</p></details>
+<details id="verify">
+<summary>How can I check my download or build the app?</summary>
+<p>When you use either download button, this page checks Slimeville’s signed release details and compares the file with its expected hash before saving it. Windows checks the publisher separately.</p>
+<p>Want to check the file yourself? Follow the <a href="https://github.com/Churper/Slimeville-Client#check-your-download-optional">optional PowerShell steps</a>. You can also <a href="https://github.com/Churper/Slimeville-Client#read-the-code">read the code</a> or <a href="https://github.com/Churper/Slimeville-Client#build-from-source">build the Windows app</a> without installing it.</p>
+<p id="files" hidden><a id="release-source" hidden></a><a id="zip">Windows source (.zip)</a><a id="receipt">receipt.json</a><a id="signature">receipt.sig</a></p>
+<p id="hashes" hidden></p>
+</details>
+</section>
+</main>
+<footer><span>© Slimeville Online</span><a href="/">Back to the game</a></footer>
+</body></html>
