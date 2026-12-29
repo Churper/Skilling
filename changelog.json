@@ -1,5 +1,19 @@
 [
   {
+    "version": "v2351",
+    "date": "2026-12-29",
+    "title": "Pet perks, photos and the Windows client",
+    "entries": [
+      "Pop out Auto Ring Bell, Auto Attack Nearest, Auto-eat and Auto-loot from Pets.",
+      "Penguin Scroll and Dino Scroll now give 1 charge each, down from 3.",
+      "Ironslimes can use the Photo Booth with another slime and keep their own strip.",
+      "The Photo Booth respects each slime’s armor setting.",
+      "Fixed pet transparency in photos, in the Pet Garden and while following you.",
+      "The Windows title bar and Camera controls stay visible while taking photos.",
+      "Main and Alt each remember your screenshot folder and automatic screenshot settings in the Windows client."
+    ]
+  },
+  {
     "version": "v2350",
     "date": "2026-12-29",
     "title": "Photo Booth, Camera and scroll abilities",
