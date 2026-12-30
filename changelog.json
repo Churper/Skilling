@@ -1,5 +1,27 @@
 [
   {
+    "version": "v2352",
+    "date": "2026-12-30",
+    "title": "Photo Frames, Copy Machine and photo fixes",
+    "entries": [
+      "Hang a photo or strip from your Bag or Picture Book in a Photo Frame for 3 Cozy Coupons.",
+      "Buy a Copy Machine for 3 Cozy Coupons. Copy up to 10 photos or strips from your Bag free each day.",
+      "Right-click or long-press an open photo or strip to save it at full size.",
+      "Fixed the Camera refusing to save photos in Safari and on iPhone and iPad.",
+      "Fixed photos in your Bag, Bank and Picture Book failing to load after a few minutes.",
+      "Fixed photo and photo strip broadcasts that stopped opening until you reopened chat.",
+      "Photo strips load faster with less stutter when you log in.",
+      "New Camera photos look a little clearer.",
+      "Fixed your expression resetting when the other slime changed Photo Booth settings.",
+      "Fixed see-through skins turning solid in Photo Booth pictures.",
+      "Fixed the dark crystals in the Prism Point backdrop.",
+      "Fixed missed melee hits on SlimeFoot. Bow and magic attacks keep firing while your Bag syncs.",
+      "Click a pet perk’s emoji to pop it out. Use ON/OFF to pause or resume it.",
+      "Fixed dragging the edges or corners to resize the Windows client.",
+      "Fixed clicks becoming offset in the Windows client."
+    ]
+  },
+  {
     "version": "v2351",
     "date": "2026-12-29",
     "title": "Pet perks, photos and the Windows client",

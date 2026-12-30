@@ -6,6 +6,15 @@
     <description>New releases of SlimeVille, a free browser MMO.</description>
     <language>en</language>
     <item>
+      <guid isPermaLink="false">slimeville:v2352</guid>
+      <title>v2352: Photo Frames, Copy Machine and photo fixes</title>
+      <link>https://slimeville.online/#v2352</link>
+      <pubDate>Wed, 30 Dec 2026 05:00:00 GMT</pubDate>
+      <category>update</category>
+      <description>Hang a photo or strip from your Bag or Picture Book in a Photo Frame for 3 Cozy Coupons. Buy a Copy Machine for 3 Cozy Coupons. Copy up to 10 photos or strips from your Bag free each day. Right-click or long-press an open photo or strip to save it at full size. Fixed the Camera refusing to save photos in Safari and on iPhone and iPad. Fixed photos in your Bag, Bank and Picture Book failing to load after a few minutes. Fixed photo and photo strip broadcasts that stopped opening until you reopened chat. Photo strips load faster with less stutter when you log in. New Camera photos look a little clearer. Fixed your expression resetting when the other slime changed Photo Booth settings. Fixed see-through skins turning solid in Photo Booth pictures. Fixed the dark crystals in the Prism Point backdrop. Fixed missed melee hits on SlimeFoot. Bow and magic attacks keep firing while your Bag syncs. Click a pet perk’s emoji to pop it out. Use ON/OFF to pause or resume it. Fixed dragging the edges or corners to resize the Windows client. Fixed clicks becoming offset in the Windows client.</description>
+      <content:encoded>&lt;ul&gt;&lt;li&gt;Hang a photo or strip from your Bag or Picture Book in a Photo Frame for 3 Cozy Coupons.&lt;/li&gt;&lt;li&gt;Buy a Copy Machine for 3 Cozy Coupons. Copy up to 10 photos or strips from your Bag free each day.&lt;/li&gt;&lt;li&gt;Right-click or long-press an open photo or strip to save it at full size.&lt;/li&gt;&lt;li&gt;Fixed the Camera refusing to save photos in Safari and on iPhone and iPad.&lt;/li&gt;&lt;li&gt;Fixed photos in your Bag, Bank and Picture Book failing to load after a few minutes.&lt;/li&gt;&lt;li&gt;Fixed photo and photo strip broadcasts that stopped opening until you reopened chat.&lt;/li&gt;&lt;li&gt;Photo strips load faster with less stutter when you log in.&lt;/li&gt;&lt;li&gt;New Camera photos look a little clearer.&lt;/li&gt;&lt;li&gt;Fixed your expression resetting when the other slime changed Photo Booth settings.&lt;/li&gt;&lt;li&gt;Fixed see-through skins turning solid in Photo Booth pictures.&lt;/li&gt;&lt;li&gt;Fixed the dark crystals in the Prism Point backdrop.&lt;/li&gt;&lt;li&gt;Fixed missed melee hits on SlimeFoot. Bow and magic attacks keep firing while your Bag syncs.&lt;/li&gt;&lt;li&gt;Click a pet perk’s emoji to pop it out. Use ON/OFF to pause or resume it.&lt;/li&gt;&lt;li&gt;Fixed dragging the edges or corners to resize the Windows client.&lt;/li&gt;&lt;li&gt;Fixed clicks becoming offset in the Windows client.&lt;/li&gt;&lt;/ul&gt;</content:encoded>
+    </item>
+    <item>
       <guid isPermaLink="false">slimeville:v2351</guid>
       <title>v2351: Pet perks, photos and the Windows client</title>
       <link>https://slimeville.online/#v2351</link>
@@ -445,15 +454,6 @@
       <category>update</category>
       <description>Loch gives 40% less XP, with four catches per fishing spot and two per hedgehog. Fixed bank withdrawals skipping empty bag slots. Fixed potion timers restoring incorrectly after logging in. Fixed Loch Gem XP missing from combined worn bonuses and broadcasts. Fixed ammo save text missing from imbued Snail Cape broadcasts.</description>
       <content:encoded>&lt;ul&gt;&lt;li&gt;Loch gives 40% less XP, with four catches per fishing spot and two per hedgehog.&lt;/li&gt;&lt;li&gt;Fixed bank withdrawals skipping empty bag slots.&lt;/li&gt;&lt;li&gt;Fixed potion timers restoring incorrectly after logging in.&lt;/li&gt;&lt;li&gt;Fixed Loch Gem XP missing from combined worn bonuses and broadcasts.&lt;/li&gt;&lt;li&gt;Fixed ammo save text missing from imbued Snail Cape broadcasts.&lt;/li&gt;&lt;/ul&gt;</content:encoded>
-    </item>
-    <item>
-      <guid isPermaLink="false">slimeville:v2302</guid>
-      <title>v2302: Loch XP and Wisp Swaps</title>
-      <link>https://slimeville.online/#v2302</link>
-      <pubDate>Sun, 01 Nov 2026 05:01:00 GMT</pubDate>
-      <category>update</category>
-      <description>You can swap Wisps on locked gear. Loch Potion lasts 30 minutes. Reduced Loch Ness ending kill XP drop in teams. Moved half of Loch Ness head-gathering XP into loading and gathering ammunition. Loch Ness's HP bar says Defeated on a kill and shows his remaining HP when he retreats. Depleted Thorn resources pay their remaining items and XP promptly.</description>
-      <content:encoded>&lt;ul&gt;&lt;li&gt;You can swap Wisps on locked gear.&lt;/li&gt;&lt;li&gt;Loch Potion lasts 30 minutes.&lt;/li&gt;&lt;li&gt;Reduced Loch Ness ending kill XP drop in teams.&lt;/li&gt;&lt;li&gt;Moved half of Loch Ness head-gathering XP into loading and gathering ammunition.&lt;/li&gt;&lt;li&gt;Loch Ness's HP bar says Defeated on a kill and shows his remaining HP when he retreats.&lt;/li&gt;&lt;li&gt;Depleted Thorn resources pay their remaining items and XP promptly.&lt;/li&gt;&lt;/ul&gt;</content:encoded>
     </item>
   </channel>
 </rss>
