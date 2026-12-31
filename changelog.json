@@ -1,5 +1,17 @@
 [
   {
+    "version": "v2354",
+    "date": "2026-12-31",
+    "title": "Login hotfix and Picture Book",
+    "entries": [
+      "Fixed a login loop when loot history filled the browser and added a button to log in to another account.",
+      "Right-click and fill your Picture Book inside the Bank.",
+      "Fixed the Camera showing up in Loot instead of the Photos tab.",
+      "Hover over a photo for a sharper preview.",
+      "Party Popper confetti falls more smoothly."
+    ]
+  },
+  {
     "version": "v2353",
     "date": "2026-12-31",
     "title": "New Year Firework and Party Popper",
