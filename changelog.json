@@ -1,5 +1,23 @@
 [
   {
+    "version": "v2353",
+    "date": "2026-12-31",
+    "title": "New Year Firework and Party Popper",
+    "entries": [
+      "Added the New Year Firework. Light it for a show and earn 20 SC. Will expire soon, so use them up!",
+      "Added the Party Popper weapon skin and Party Blower face item.",
+      "Party hosts get SC without waiting after fast boss kills.",
+      "Fixed getting stuck outside the next boss when you back out before your rewards arrive.",
+      "Hover over a skill in the XP Tracker to see time left, or choose which stats stay visible.",
+      "Broadcast XP trackers from the sidebar.",
+      "Broadcast boss kill count from the highscores or with !kc dragon in chat.",
+      "Get a free Picture Book with your Camera or first photo deposit.",
+      "Fixed photos and the Picture Book covering the Windows title bar.",
+      "Improved caching and display on recently viewed pictures.",
+      "Fixed three Christmas weapon skins looking like plain weapons to other players."
+    ]
+  },
+  {
     "version": "v2352",
     "date": "2026-12-30",
     "title": "Photo Frames, Copy Machine and photo fixes",

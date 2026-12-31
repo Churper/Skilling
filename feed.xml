@@ -6,6 +6,15 @@
     <description>New releases of SlimeVille, a free browser MMO.</description>
     <language>en</language>
     <item>
+      <guid isPermaLink="false">slimeville:v2353</guid>
+      <title>v2353: New Year Firework and Party Popper</title>
+      <link>https://slimeville.online/#v2353</link>
+      <pubDate>Thu, 31 Dec 2026 05:00:00 GMT</pubDate>
+      <category>update</category>
+      <description>Added the New Year Firework. Light it for a show and earn 20 SC. Will expire soon, so use them up! Added the Party Popper weapon skin and Party Blower face item. Party hosts get SC without waiting after fast boss kills. Fixed getting stuck outside the next boss when you back out before your rewards arrive. Hover over a skill in the XP Tracker to see time left, or choose which stats stay visible. Broadcast XP trackers from the sidebar. Broadcast boss kill count from the highscores or with !kc dragon in chat. Get a free Picture Book with your Camera or first photo deposit. Fixed photos and the Picture Book covering the Windows title bar. Improved caching and display on recently viewed pictures. Fixed three Christmas weapon skins looking like plain weapons to other players.</description>
+      <content:encoded>&lt;ul&gt;&lt;li&gt;Added the New Year Firework. Light it for a show and earn 20 SC. Will expire soon, so use them up!&lt;/li&gt;&lt;li&gt;Added the Party Popper weapon skin and Party Blower face item.&lt;/li&gt;&lt;li&gt;Party hosts get SC without waiting after fast boss kills.&lt;/li&gt;&lt;li&gt;Fixed getting stuck outside the next boss when you back out before your rewards arrive.&lt;/li&gt;&lt;li&gt;Hover over a skill in the XP Tracker to see time left, or choose which stats stay visible.&lt;/li&gt;&lt;li&gt;Broadcast XP trackers from the sidebar.&lt;/li&gt;&lt;li&gt;Broadcast boss kill count from the highscores or with !kc dragon in chat.&lt;/li&gt;&lt;li&gt;Get a free Picture Book with your Camera or first photo deposit.&lt;/li&gt;&lt;li&gt;Fixed photos and the Picture Book covering the Windows title bar.&lt;/li&gt;&lt;li&gt;Improved caching and display on recently viewed pictures.&lt;/li&gt;&lt;li&gt;Fixed three Christmas weapon skins looking like plain weapons to other players.&lt;/li&gt;&lt;/ul&gt;</content:encoded>
+    </item>
+    <item>
       <guid isPermaLink="false">slimeville:v2352</guid>
       <title>v2352: Photo Frames, Copy Machine and photo fixes</title>
       <link>https://slimeville.online/#v2352</link>
@@ -445,15 +454,6 @@
       <category>update</category>
       <description>ScapeLikes votes now let you play a round of plinko. Loch Gem is now 1/500, with an option to sacrifice your loot rolls for a 3x chance. Boss, Crypt and Explorer SC reset together at 5:00 AM EST / 10:00 UTC Daily boss SC caps are now 20 for Hippy and Snail, 25 for Bee and Frog, and 30 for Crocodile. Hippo Scroll gives Auto-buff: pick potions to automatically drink when they expire, using 1 charge each. Fixed pocket banking getting stuck while farming bosses. Gathering keeps going when new potions wear off.</description>
       <content:encoded>&lt;ul&gt;&lt;li&gt;ScapeLikes votes now let you play a round of plinko.&lt;/li&gt;&lt;li&gt;Loch Gem is now 1/500, with an option to sacrifice your loot rolls for a 3x chance.&lt;/li&gt;&lt;li&gt;Boss, Crypt and Explorer SC reset together at 5:00 AM EST / 10:00 UTC&lt;/li&gt;&lt;li&gt;Daily boss SC caps are now 20 for Hippy and Snail, 25 for Bee and Frog, and 30 for Crocodile.&lt;/li&gt;&lt;li&gt;Hippo Scroll gives Auto-buff: pick potions to automatically drink when they expire, using 1 charge each.&lt;/li&gt;&lt;li&gt;Fixed pocket banking getting stuck while farming bosses.&lt;/li&gt;&lt;li&gt;Gathering keeps going when new potions wear off.&lt;/li&gt;&lt;/ul&gt;</content:encoded>
-    </item>
-    <item>
-      <guid isPermaLink="false">slimeville:v2303</guid>
-      <title>v2303: Loch XP and Catching</title>
-      <link>https://slimeville.online/#v2303</link>
-      <pubDate>Mon, 02 Nov 2026 05:00:00 GMT</pubDate>
-      <category>update</category>
-      <description>Loch gives 40% less XP, with four catches per fishing spot and two per hedgehog. Fixed bank withdrawals skipping empty bag slots. Fixed potion timers restoring incorrectly after logging in. Fixed Loch Gem XP missing from combined worn bonuses and broadcasts. Fixed ammo save text missing from imbued Snail Cape broadcasts.</description>
-      <content:encoded>&lt;ul&gt;&lt;li&gt;Loch gives 40% less XP, with four catches per fishing spot and two per hedgehog.&lt;/li&gt;&lt;li&gt;Fixed bank withdrawals skipping empty bag slots.&lt;/li&gt;&lt;li&gt;Fixed potion timers restoring incorrectly after logging in.&lt;/li&gt;&lt;li&gt;Fixed Loch Gem XP missing from combined worn bonuses and broadcasts.&lt;/li&gt;&lt;li&gt;Fixed ammo save text missing from imbued Snail Cape broadcasts.&lt;/li&gt;&lt;/ul&gt;</content:encoded>
     </item>
   </channel>
 </rss>
